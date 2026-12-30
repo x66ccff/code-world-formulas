@@ -1,0 +1,97 @@
+{
+  "benchmark_name": "WorldLoop-Bench-32",
+  "source_corpus_size": 3183,
+  "cutoff_date": "2026-09-22",
+  "n_families": 8,
+  "n_tasks": 32,
+  "families": [
+    {
+      "family_id": "F1",
+      "name": "Hydrodynamic Wave Dispersion",
+      "governing_law": "Airy & Capillary-Gravity Finite-Depth Dispersion w^2 = g*k*tanh(k*h)",
+      "tasks": [
+        {"id": "F1.1", "repo": "axeldinh/Fluid-Simulation", "fn": "waveK(w, g, h)", "loop_steps": 40, "type": "implicit_transcendental_root"},
+        {"id": "F1.2", "repo": "apekshik/anywater", "fn": "phaseSpeed(w, h)", "loop_steps": 24, "type": "implicit_transcendental_root"},
+        {"id": "F1.3", "repo": "Noniv/web-ocean", "fn": "capillaryGravityK(w, h, Bo)", "loop_steps": 32, "type": "coupled_dispersion_root"},
+        {"id": "F1.4", "repo": "axeldinh/Fluid-Simulation", "fn": "pistonGain(w, g, h)", "loop_steps": 40, "type": "coupled_wavemaker_transfer"}
+      ]
+    },
+    {
+      "family_id": "F2",
+      "name": "Interface Geometric & Fresnel Optics",
+      "governing_law": "Fermat Least-Time 3D Snell Quartic & Dielectric Fresnel Equations",
+      "tasks": [
+        {"id": "F2.1", "repo": "ScottieFox/caustic-volume", "fn": "lampDirWater(R, H, D, eta)", "loop_steps": 3, "type": "irreducible_quartic_root"},
+        {"id": "F2.2", "repo": "aarontran321/paper-boat", "fn": "underScene_snellAngle(R, H, D, eta)", "loop_steps": 4, "type": "underwater_snell_cone"},
+        {"id": "F2.3", "repo": "MtrXPL/one-marble-one-shader", "fn": "clockworkOil_deflect(impact, eta)", "loop_steps": 2, "type": "dual_interface_droplet_refraction"},
+        {"id": "F2.4", "repo": "ZWD11/house-plan-designer", "fn": "dielectricFresnel(cosThetaI, eta)", "loop_steps": 1, "type": "exact_unpolarized_fresnel_surrogate"}
+      ]
+    },
+    {
+      "family_id": "F3",
+      "name": "Spherical Atmospheric Radiative Transfer",
+      "governing_law": "Beer-Lambert Spherical Chord Integrals (US Std Atmos Ozone Tent + Rayleigh/Mie)",
+      "tasks": [
+        {"id": "F3.1", "repo": "StarKnightt/sky-islands", "fn": "odS_ozone(h0, mu, h_oz, dh)", "loop_steps": 12, "type": "spherical_piecewise_tent_integral"},
+        {"id": "F3.2", "repo": "jrpj2010/unjo-no-oto", "fn": "transmittance_chapman(h0, mu, H)", "loop_steps": 64, "type": "spherical_chapman_exponential_integral"},
+        {"id": "F3.3", "repo": "arsrelate/arrow-over-black-sand", "fn": "sunT_rgb(h0, mu)", "loop_steps": 14, "type": "coupled_rayleigh_mie_ozone_transmittance"},
+        {"id": "F3.4", "repo": "BryanDacMonald/weather-cloudscape", "fn": "aurora_column(sE, uAur)", "loop_steps": 18, "type": "spherical_auroral_gaussian_shell_integral"}
+      ]
+    },
+    {
+      "family_id": "F4",
+      "name": "Quantum Planck Blackbody & Band Quadrature",
+      "governing_law": "Planck Bose-Einstein Spectral Radiance Integrated over CIE-1931 & LWIR Bands",
+      "tasks": [
+        {"id": "F4.1", "repo": "theanandprasad/web-blackhole", "fn": "blackbody_xy(T)", "loop_steps": 201, "type": "planck_cie1931_chromaticity_integral"},
+        {"id": "F4.2", "repo": "theanandprasad/web-blackhole", "fn": "blackbody_Y(T)", "loop_steps": 201, "type": "planck_photopic_luminance_integral"},
+        {"id": "F4.3", "repo": "yithong1216/ocean-mob-sim", "fn": "planckBand_LWIR(T)", "loop_steps": 40, "type": "planck_lwir_8_14um_band_integral"},
+        {"id": "F4.4", "repo": "Hitanorain/event-horizon", "fn": "dopplerDiskRGB(T, g_doppler)", "loop_steps": 100, "type": "relativistic_beamed_blackbody_color"}
+      ]
+    },
+    {
+      "family_id": "F5",
+      "name": "Relativistic Black-Hole Null Geodesics",
+      "governing_law": "Schwarzschild Metric Null Geodesic Elliptic Deflection & Periastron ODEs",
+      "tasks": [
+        {"id": "F5.1", "repo": "kenzohikari/3d-black-hole-simulator", "fn": "tracePhotonRay_deflection(b_over_rs)", "loop_steps": 160, "type": "elliptic_photon_deflection_integral"},
+        {"id": "F5.2", "repo": "kenzohikari/3d-black-hole-simulator", "fn": "tracePhotonRay_minR(b_over_rs)", "loop_steps": 160, "type": "cubic_periastron_turning_point"},
+        {"id": "F5.3", "repo": "theanandprasad/web-blackhole", "fn": "traceRay_timeDelay(b_over_rs, R0)", "loop_steps": 120, "type": "shapiro_relativistic_time_delay_integral"},
+        {"id": "F5.4", "repo": "Hitanorain/event-horizon", "fn": "diskPrimaryImpact(r_emit, sinTheta)", "loop_steps": 80, "type": "lensed_accretion_ring_impact_map"}
+      ]
+    },
+    {
+      "family_id": "F6",
+      "name": "Spectral Wave Moments & Volumetric Scattering",
+      "governing_law": "JONSWAP Wind-Wave Spectral Energy Moments & Multi-Octave HG/Lorentz Scattering",
+      "tasks": [
+        {"id": "F6.1", "repo": "yithong1216/ocean-mob-sim", "fn": "seaWindHs(U, Fkm, gamma)", "loop_steps": 800, "type": "jonswap_m0_significant_wave_height_integral"},
+        {"id": "F6.2", "repo": "yithong1216/ocean-mob-sim", "fn": "seaWindTz(U, Fkm, gamma)", "loop_steps": 800, "type": "jonswap_m2_zero_crossing_period_integral"},
+        {"id": "F6.3", "repo": "arsrelate/arrow-over-black-sand", "fn": "airGlow_radial(d_perp, b0, dist)", "loop_steps": 4, "type": "multiscale_lorentz_line_integral"},
+        {"id": "F6.4", "repo": "deathknowing-boop/yunque", "fn": "lightCloud_multiscatter(tau, cosT)", "loop_steps": 4, "type": "multi_octave_henyey_greenstein_attenuation"}
+      ]
+    },
+    {
+      "family_id": "F7",
+      "name": "Nonlinear Aerodynamic Drag Ballistics",
+      "governing_law": "2D Newtonian Projectile ODE under Coupled Quadratic Fluid Drag & Gravity",
+      "tasks": [
+        {"id": "F7.1", "repo": "x66ccff/Bpex", "fn": "grenadeDrop2D(v0, pitch, X, kappa)", "loop_steps": 120, "type": "non_integrable_2d_quadratic_drag_drop"},
+        {"id": "F7.2", "repo": "x66ccff/Bpex", "fn": "grenadeTOF2D(v0, pitch, X, kappa)", "loop_steps": 120, "type": "non_integrable_2d_quadratic_drag_tof"},
+        {"id": "F7.3", "repo": "wquguru/fable52-fps-repro", "fn": "impactSpeed2D(v0, pitch, X, kappa)", "loop_steps": 90, "type": "non_integrable_2d_quadratic_drag_speed"},
+        {"id": "F7.4", "repo": "MisterRat/PCE-842_Patrol_Craft", "fn": "leadAimPitch(v0, X, dY, kappa)", "loop_steps": 100, "type": "inverse_ballistic_aim_angle"}
+      ]
+    },
+    {
+      "family_id": "F8",
+      "name": "Celestial Kepler & Wave-Diffraction Transcendentals",
+      "governing_law": "Elliptic/Hyperbolic Kepler Conservation & Fresnel/Bessel Wave Integrals",
+      "tasks": [
+        {"id": "F8.1", "repo": "j10leblanc/EERS2Simulation", "fn": "solveKepler(M, e)", "loop_steps": 40, "type": "elliptic_kepler_root"},
+        {"id": "F8.2", "repo": "w00l23/solar-system", "fn": "keplerOut(M, e)", "loop_steps": 40, "type": "hyperbolic_escape_kepler_root"},
+        {"id": "F8.3", "repo": "xun73/multi-source-diffraction-simulator", "fn": "fresnelF(x)", "loop_steps": 64, "type": "fresnel_diffraction_auxiliary_integral"},
+        {"id": "F8.4", "repo": "debo-flow/Schrodinger-Equation-Solver", "fn": "_besselI0(x)", "loop_steps": 64, "type": "modified_bessel_quadrature"}
+      ]
+    }
+  ]
+}
