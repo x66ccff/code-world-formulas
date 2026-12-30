@@ -2,7 +2,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![Benchmark](https://img.shields.io/badge/Benchmark-32%20Kernels%20%7C%208%20Domains-2563EB.svg)](data/benchmark_manifest.json)
 
 Official code, certified closed-form formulas, and benchmark suite for **Discovering Efficient Formulas from Code World Models** (Kai Ruan, Hao Sun).
 
