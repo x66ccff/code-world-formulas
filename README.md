@@ -7,7 +7,7 @@
 Official code, IEEE-754 binary32-certified closed-form surrogates, and 32-kernel benchmark suite for [**Discovering Efficient Formulas from Code World Models**](https://arxiv.org/abs/2612.47064) (Kai Ruan, Hao Sun).
 
 <p align="center">
-  <img src="assets/overview.png" width="100%" alt="Method overview, ozone horizon fidelity, and 20-kernel cost-accuracy shift">
+  <img src="assets/overview.png" width="100%" alt="Method overview, ozone horizon fidelity, and 21-kernel cost-accuracy shift">
 </p>
 
 ## Overview
@@ -19,11 +19,11 @@ We mine **3,183 single-entry HTML repositories** from GitHub (plus an unbiased s
 1. **Continuum reference synthesis** from extracted simulation loops (converged adaptive quadrature & DOP853),
 2. **Delta-Gamma dependency screening** (ROC-AUC 0.990) of similarity and cancellation-free chord invariants,
 3. **Zero-oracle active committee boundary sampling** along singular manifolds (8× oracle query reduction),
-4. **Asymptotic-envelope symbolic search** (`PySR` / `PSRN` + trust-region least-squares polish), **outward-rounded IEEE-754 binary32 interval certification** (`±4 ULP`, `eps_safe = 1e-4`), and cross-repository symbolic memory.
+4. **Iterative neuro-symbolic feature construction & candidate inheritance** (`PySR` / `PSRN` with 60 s Miles Cranmer tuning + trust-region least-squares polish), **outward-rounded IEEE-754 binary32 interval certification** (`±4 ULP`, `eps_safe = 1e-4`), and cross-repository symbolic memory.
 
-Across all **32 physical kernels**, our certified closed forms match the verbatim loops' overall continuum accuracy (**88.66 vs. 89.17 dB**) at **23.8× lower geometric-mean ALU cost** with **100% binary32 pole safety**, strictly outperforming every symbolic and classical baseline across all 8 domains and all 32 tasks:
-- **Regime I (20 discretization-limited loops + 2 GLSL FP32-overflow rescues = 68.8%):** **44.2×** geometric-mean ALU cut while *improving* mean 32-bit continuum accuracy over verbatim loops by **+33 dB** (60.23 → 93.36 dB).
-- **Regime II (9 over-iterated loops + 1 exact algebraic control):** **7.3×** ALU compression at **86.03 dB** mean fidelity, while automatically flagging the already-exact Fresnel control as do-not-replace.
+Across all **32 physical kernels**, our certified closed forms **surpass even the verbatim loops' overall continuum accuracy (107.03 vs. 89.17 dB)** at **22.6× lower geometric-mean ALU cost** with **100% binary32 pole safety**, strictly outperforming every symbolic and classical baseline across all 8 domains and all 32 tasks:
+- **Regime I (21 discretization-limited loops + 2 GLSL FP32-overflow rescues = 71.9%):** **36.9×** geometric-mean ALU cut while *improving* mean 32-bit continuum accuracy over verbatim loops by **+47 dB** (62.62 → 109.83 dB).
+- **Regime II (8 over-iterated loops + 1 exact algebraic control):** **8.0×** ALU compression at **106.20 dB** mean fidelity, while automatically flagging the already-exact Fresnel control as do-not-replace.
 
 ## Code-to-Formula Distillation Examples
 
@@ -37,19 +37,19 @@ Across all **32 physical kernels**, our certified closed forms match the verbati
 
 | Domain / Regime | Loop ALU | Ours ALU | ALU Cut | Loop32 (dB) | Classical (dB) | Raw SR (dB) | PySR+$\Phi$ 60s (dB) | LLM-SR (dB) | Ours FP32 (dB) | Binary32 Safe |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wave Dispersion | 832.2 | 34.5 | 25.6× | 154.66 | 53.68 | 35.58 | 62.35 | 43.94 | **78.00** | 100% |
-| Drag Ballistics | 3,182.0 | 58.0 | 38.0× | 51.47 | 59.67 | 29.45 | 51.97 | 54.48 | **65.49** | 100% |
-| Interface Optics | 73.2 | 37.2 | 1.8× | 90.53 | 55.37 | 30.67 | 58.86 | 39.83 | **63.64** | 100% |
-| Orbital Fresnel | 1,358.0 | 44.0 | 9.7× | 126.72 | 63.75 | 51.33 | 64.68 | 46.24 | **87.42** | 100% |
-| Atmospheric Sky | 720.0 | 87.8 | 8.9× | 54.71 | 69.22 | 32.78 | 74.97 | 45.65 | **107.84** | 100% |
+| Wave Dispersion | 832.2 | 34.0 | 25.4× | 154.66 | 53.68 | 35.58 | 62.35 | 43.94 | **94.06** | 100% |
+| Drag Ballistics | 3,182.0 | 81.8 | 26.9× | 51.47 | 59.67 | 29.45 | 51.97 | 54.48 | **91.40** | 100% |
+| Interface Optics | 73.2 | 37.8 | 1.7× | 90.53 | 55.37 | 30.67 | 58.86 | 39.83 | **88.08** | 100% |
+| Orbital Fresnel | 1,358.0 | 41.8 | 10.1× | 126.72 | 63.75 | 51.33 | 64.68 | 46.24 | **128.29** | 100% |
+| Atmospheric Sky | 720.0 | 66.0 | 10.4× | 54.71 | 69.22 | 32.78 | 74.97 | 45.65 | **131.75** | 100% |
 | Thermal Planck | 3,043.5 | 27.2 | 90.0× | 103.98 | 44.03 | 58.27 | 83.86 | 78.94 | **108.78** | 100% |
-| Photon Geodesics | 4,200.0 | 27.0 | 153.4× | 44.84 | 56.75 | 52.14 | 83.43 | 53.79 | **96.91** | 100% |
-| Ocean Spectra | 20,899.2 | 61.5 | 49.3× | 112.18 | 22.19 | 40.13 | 86.48 | 57.65 | **101.19** | 100% |
-| *Regime I: Discretized (20)* | *6,529.6* | *50.2* | *47.0×* | *60.23* | *55.29* | *43.46* | *75.60* | *55.72* | ***93.36*** | *100%* |
-| *Regime I: GLSL Ovf. (2)* | *663.5* | *25.0* | *23.8×* | *NaN* | *59.87* | *43.31* | *65.61* | *45.92* | ***73.70*** | *100%* |
-| *Regime II: Converged (9)* | *587.0* | *47.6* | *7.3×* | *145.86* | *48.38* | *38.15* | *64.14* | *48.89* | ***86.03*** | *100%* |
+| Photon Geodesics | 4,200.0 | 27.5 | 150.8× | 44.84 | 56.75 | 52.14 | 83.43 | 53.79 | **102.00** | 100% |
+| Ocean Spectra | 20,899.2 | 77.2 | 40.3× | 112.18 | 22.19 | 40.13 | 86.48 | 57.65 | **111.92** | 100% |
+| *Regime I: Discretized (21)* | *6,221.1* | *49.4* | *38.7×* | *62.62* | *55.82* | *43.20* | *75.10* | *55.19* | ***109.83*** | *100%* |
+| *Regime I: GLSL Ovf. (2)* | *663.5* | *26.5* | *22.4×* | *NaN* | *59.87* | *43.31* | *65.61* | *45.92* | ***110.50*** | *100%* |
+| *Regime II: Converged (8)* | *654.1* | *57.0* | *8.0×* | *150.28* | *46.12* | *38.17* | *64.02* | *49.43* | ***106.20*** | *100%* |
 | *Regime II: Exact Control (1)* | *30.0* | *26.0* | *1.2×* | *157.76* | *37.73* | *22.39* | *45.95* | *35.88* | ***48.12*** | *100%* |
-| **Overall (32 Kernels)** | **4,288.5** | **47.2** | **23.8×** | **89.17** | **53.08** | **41.29** | **70.83** *(75% safe)* | **52.56** | **88.66** | **100%** |
+| **Overall (32 Kernels)** | **4,288.5** | **49.2** | **22.6×** | **89.17** | **53.08** | **41.29** | **70.83** *(75% safe)* | **52.56** | **107.03** | **100%** |
 
 ## Quickstart
 
@@ -108,7 +108,7 @@ python benchmarks/run_live_v2_verify.py
 ```text
 code-world-formulas/
 ├── assets/                   # Overview and verbatim code-to-formula figures
-├── benchmarks/               # 8-domain suites, 60s PySR/AAA/LUT/Herbie baselines, ablations & WebGL2 checks
+├── benchmarks/               # 8-domain suites, 60s PySR/AAA/LUT/Herbie baselines, multi-round boost scripts & WebGL2 checks
 ├── data/                     # 32-kernel manifest, 3,183-world & N=100 audit summaries, certified results JSONs
 ├── src/
 │   ├── formulas.py           # NumPy float32/float64 implementations of exact-asymptotics flagship surrogates

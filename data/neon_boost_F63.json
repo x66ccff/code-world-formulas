@@ -1,0 +1,608 @@
+{
+  "suite": "neon_boost_F63",
+  "pysr_config": {
+    "populations": 31,
+    "population_size": 33,
+    "ncycles_per_iteration": 550,
+    "niterations": 10000000,
+    "timeout_in_seconds": 60,
+    "precision": 64,
+    "julia_num_threads": 2
+  },
+  "certification_config": {
+    "prec_bits": 24,
+    "ulp_widen": 4,
+    "eps_safe": 0.0001
+  },
+  "kernels": {
+    "F3.2": {
+      "task_id": "F3.2",
+      "function": "transmittance_chapman(X, mu)",
+      "previous_ours": {
+        "psnr_fp32_db": 86.0,
+        "alu": 41
+      },
+      "baselines_ref": {
+        "loop32_psnr_db": 85.85,
+        "loop32_alu": 1280,
+        "pysr60_psnr_db": 69.76,
+        "pysr60_alu": 37,
+        "classical_psnr_db": 80.07,
+        "llm_sr_psnr_db": 67.68
+      },
+      "champion": {
+        "alu_total": 38,
+        "alu_base": 24,
+        "alu_H": 14,
+        "c_shift": 3.687019576445,
+        "H_expr": "(t*(t*(t*(t*(533.233414914*t - 513.422613077) + 147.483055632) - 4.77441835441) + 2.42492811434)) + invX*(z + (1.05457662206 - 2.1538549493*t))",
+        "full_formula": "Ch(X,mu) = sqrt(X)*(z+H)/(z*(z+H)+(1-mu^2)), z=mu*sqrt(X), t=1/(z+3.68701957644), invX=1/X, H=(t*(t*(t*(t*(533.233414914*t - 513.422613077) + 147.483055632) - 4.77441835441) + 2.42492811434)) + invX*(z + (1.05457662206 - 2.1538549493*t))",
+        "kb_registry": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 132.37,
+          "psnr_fp32_db": 132.39,
+          "rmse_fp64": 2.3006104160585498e-05,
+          "rmse_fp32": 2.295835088309431e-05,
+          "mae_fp64": 1.2846289097124227e-05,
+          "linf_fp64": 9.43009135792039e-05,
+          "linf_fp32": 9.366655937270707e-05,
+          "r2_fp64": 1.0,
+          "fp32_drop_db": -0.02
+        },
+        "family_F3_grid": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 131.68,
+          "psnr_fp32_db": 131.55,
+          "rmse_fp64": 2.4671256170326025e-05,
+          "rmse_fp32": 2.5046299538465914e-05,
+          "mae_fp64": 1.4455101657510017e-05,
+          "linf_fp64": 9.391357880694784e-05,
+          "linf_fp32": 9.41429601191146e-05,
+          "r2_fp64": 1.0,
+          "fp32_drop_db": 0.13
+        },
+        "phys_horizon_psnr_fp64_db": 134.85,
+        "phys_horizon_psnr_fp32_db": 131.1,
+        "binary32_cert": {
+          "certified": true,
+          "certified_pole_free": true,
+          "certified_radicand_nonneg": true,
+          "certified_log_pos": true,
+          "certified_no_overflow": true,
+          "min_abs_denom": 0.984375,
+          "min_radicand": 500.0,
+          "min_log_arg": null,
+          "max_abs_output": 6004.13134765625,
+          "output_range": [
+            0.0684289038181305,
+            974.4144287109375
+          ],
+          "eps_safe": 0.0001,
+          "flt_max": 3.4028235e+38,
+          "ulp_widen": 4,
+          "iv_prec_bits": 24,
+          "n_sub_per_dim": 8,
+          "subboxes_certified": 64,
+          "n_denominators": 15,
+          "n_radicands": 18,
+          "n_log_args": 0,
+          "failure_reason": null
+        }
+      },
+      "pareto_certified": [
+        {
+          "alu_total": 34,
+          "kb_fp32_db": 108.51,
+          "f3_fp32_db": 108.03,
+          "phys_horizon_fp32_db": 112.26,
+          "c_shift": 3.522568554488,
+          "H_expr": "(t*(t*(21.2863209884 - 31.9061736282*t) + 0.943285762366)) + invX*(z + (0.9912886132 - 1.80860467529*t))"
+        },
+        {
+          "alu_total": 35,
+          "kb_fp32_db": 108.5,
+          "f3_fp32_db": 108.0,
+          "phys_horizon_fp32_db": 112.09,
+          "c_shift": 3.521492014843,
+          "H_expr": "(t*(t*(21.2651108824 - 31.8728530964*t) + 0.944998183847)) + invX*(z + (0.751199359069 - 3.39497767343*t**2))"
+        },
+        {
+          "alu_total": 36,
+          "kb_fp32_db": 108.5,
+          "f3_fp32_db": 108.01,
+          "phys_horizon_fp32_db": 112.2,
+          "c_shift": 3.52278745085,
+          "H_expr": "(t*(t*(21.3159392189 - 31.9610148506*t) + 0.939623317825)) + invX*(z + (t*(22.752628999*t - 13.7389562585) + 2.54702659201))"
+        },
+        {
+          "alu_total": 37,
+          "kb_fp32_db": 121.44,
+          "f3_fp32_db": 121.17,
+          "phys_horizon_fp32_db": 125.98,
+          "c_shift": 2.917447731977,
+          "H_expr": "(t*(t*(t**2*(79.0013923072*t - 65.6490993582) + 10.4097229711) + 1.64164951052)) + invX*(z + (0.967867088608 - 1.45408332749*t))"
+        },
+        {
+          "alu_total": 38,
+          "kb_fp32_db": 132.39,
+          "f3_fp32_db": 131.55,
+          "phys_horizon_fp32_db": 131.1,
+          "c_shift": 3.687019576445,
+          "H_expr": "(t*(t*(t*(t*(533.233414914*t - 513.422613077) + 147.483055632) - 4.77441835441) + 2.42492811434)) + invX*(z + (1.05457662206 - 2.1538549493*t))"
+        },
+        {
+          "alu_total": 39,
+          "kb_fp32_db": 133.28,
+          "f3_fp32_db": 132.54,
+          "phys_horizon_fp32_db": 131.84,
+          "c_shift": 3.677569606961,
+          "H_expr": "(t*(t*(t*(t*(524.100535985*t - 504.78906657) + 144.729030956) - 4.48618042488) + 2.41158416481)) + invX*(z + (0.791472651971 - 4.35308049443*t**2))"
+        },
+        {
+          "alu_total": 40,
+          "kb_fp32_db": 134.84,
+          "f3_fp32_db": 134.1,
+          "phys_horizon_fp32_db": 133.29,
+          "c_shift": 3.70000208765,
+          "H_expr": "(t*(t*(t*(t*(545.970058652*t - 525.487083647) + 151.364691219) - 5.1928404552) + 2.44526336576)) + invX*(z + (t*(3.54884428288 - 11.5112818874*t) + 0.350594444625))"
+        }
+      ],
+      "elapsed_sec": 151.38
+    },
+    "F3.3": {
+      "task_id": "F3.3",
+      "function": "sunT_rgb(h0, mu)",
+      "previous_ours": {
+        "psnr_fp32_db": 87.27,
+        "alu": 204
+      },
+      "baselines_ref": {
+        "loop32_psnr_db": 62.79,
+        "loop32_alu": 380,
+        "pysr60_psnr_db": 28.29,
+        "pysr60_safe": false,
+        "classical_psnr_db": 67.07,
+        "llm_sr_psnr_db": 26.25
+      },
+      "pysr_round1_H_R_top": "-0.0011898949654225552*z + 0.11596032504449635 + 0.516014158946847/(z*(z*0.028327140418042723 + 0.1700364042705197) + 0.45346095357765687)",
+      "pysr_round2_ozone_sag_top": "L2*(-L2 + dh*(-0.06830947453477833) - 870.0999914905475) + dh*dh*0.0008713101132088883",
+      "champion": {
+        "alu_total": 120,
+        "alu_breakdown_composed": {
+          "ozone_shared_L4": 38,
+          "chapman_R_pade23": 18,
+          "chapman_M_pade23": 18,
+          "shared_geom_exps_rgb": 46
+        },
+        "alu_strict_ssa_rgb": 195,
+        "alu_strict_ssa_green": 171,
+        "params": {
+          "chR_pade23": [
+            115.234212990032,
+            14.474175299834,
+            2.63571918699,
+            91.900254946568,
+            42.890381009142,
+            10.240545979437
+          ],
+          "chM_pade23": [
+            73.585026657853,
+            14.184897497343,
+            2.17532157379,
+            58.708091843328,
+            31.416528250051,
+            8.313338221817
+          ],
+          "toa_rat12": [
+            0.010124734499,
+            0.028375432988,
+            0.07324544908,
+            0.3440618638
+          ],
+          "ozone_L4_sym": [
+            0.03333348004,
+            -8.84749e-07,
+            0.870095233328,
+            0.000861273971,
+            7.1504351e-05,
+            0.033333446737,
+            -8.75579e-07,
+            0.868048544508,
+            0.00110394553,
+            6.7637231e-05
+          ]
+        },
+        "family_F3_rgb": {
+          "valid": true,
+          "pole_free": true,
+          "psnr_fp64_db": 138.35,
+          "psnr_fp32_db": 137.37,
+          "per_channel_fp64_db": {
+            "R": 146.19,
+            "G": 143.07,
+            "B": 134.37
+          },
+          "per_channel_fp32_db": {
+            "R": 142.77,
+            "G": 139.15,
+            "B": 134.26
+          },
+          "linf_fp32": 8.149529096002084e-07
+        },
+        "kb_registry_green": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 144.08,
+          "psnr_fp32_db": 138.15,
+          "rmse_fp64": 6.245767006852396e-08,
+          "rmse_fp32": 1.2361235193959172e-07,
+          "mae_fp64": 4.61204641711779e-08,
+          "linf_fp64": 2.694643345124703e-07,
+          "linf_fp32": 7.131939515625518e-07,
+          "r2_fp64": 1.0,
+          "fp32_drop_db": 5.93
+        },
+        "binary32_cert": {
+          "certified": true,
+          "chapman_R": {
+            "certified": true,
+            "certified_pole_free": true,
+            "certified_radicand_nonneg": true,
+            "certified_log_pos": true,
+            "certified_no_overflow": true,
+            "min_abs_denom": 90.98123931884766,
+            "min_radicand": null,
+            "min_log_arg": null,
+            "max_abs_output": 25889846.0,
+            "output_range": [
+              0.6801190972328186,
+              335.3826599121094
+            ],
+            "eps_safe": 0.0001,
+            "flt_max": 3.4028235e+38,
+            "ulp_widen": 4,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": 10,
+            "subboxes_certified": 100,
+            "n_denominators": 1,
+            "n_radicands": 0,
+            "n_log_args": 0,
+            "failure_reason": null
+          },
+          "chapman_M": {
+            "certified": true,
+            "certified_pole_free": true,
+            "certified_radicand_nonneg": true,
+            "certified_log_pos": true,
+            "certified_no_overflow": true,
+            "min_abs_denom": 58.12100601196289,
+            "min_radicand": null,
+            "min_log_arg": null,
+            "max_abs_output": 2338291456.0,
+            "output_range": [
+              0.08495718240737915,
+              10695.927734375
+            ],
+            "eps_safe": 0.0001,
+            "flt_max": 3.4028235e+38,
+            "ulp_widen": 4,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": 10,
+            "subboxes_certified": 100,
+            "n_denominators": 1,
+            "n_radicands": 0,
+            "n_log_args": 0,
+            "failure_reason": null
+          },
+          "toa_rat12": {
+            "certified": true,
+            "certified_pole_free": true,
+            "certified_radicand_nonneg": true,
+            "certified_log_pos": true,
+            "certified_no_overflow": true,
+            "min_abs_denom": 0.07324544340372086,
+            "min_radicand": null,
+            "min_log_arg": null,
+            "max_abs_output": 44.559654235839844,
+            "output_range": [
+              0.004021462053060532,
+              0.3480730652809143
+            ],
+            "eps_safe": 0.0001,
+            "flt_max": 3.4028235e+38,
+            "ulp_widen": 4,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": 12,
+            "subboxes_certified": 12,
+            "n_denominators": 1,
+            "n_radicands": 0,
+            "n_log_args": 0,
+            "failure_reason": null
+          }
+        }
+      },
+      "elapsed_sec": 125.97
+    },
+    "F6.4": {
+      "task_id": "F6.4",
+      "function": "lightCloud_multiscatter(tau, cosT, g)",
+      "previous_ours": {
+        "psnr_fp32_db": 56.8,
+        "alu": 51
+      },
+      "baselines_ref": {
+        "loop32_psnr_db": 151.96,
+        "loop32_alu": 248,
+        "pysr60_psnr_db": 45.14,
+        "pysr60_safe": false,
+        "classical_psnr_db": 18.2,
+        "llm_sr_psnr_db": 35.1
+      },
+      "pysr_round1_q_neg1p5_kernel": {
+        "expr": "(0.3508903207490934 + 0.7882867912235275/(q + 0.06959337367008264))**2 - 0.1835549415944469",
+        "rmse": 9.386697122340493e-05,
+        "complexity": 10
+      },
+      "svd_rank_theorem_note": "Eckart-Young SVD on R = L - T0_fwd proves Rank-2 R_aniso + f_iso has an irreducible ceiling of 83.58 dB (F6) / 76.96 dB (KB), whereas Rank-3 R_aniso + f_iso (4 octaves) unlocks >=100-115 dB. Both certified Pareto champions are provided.",
+      "champion": {
+        "alu_total": 114,
+        "alu_reduction_vs_loop32_x": 2.18,
+        "op_profile": "1 exp, 2 sqrt, 2 div, 0 pow (vs Loop32: 4 exp, 8 pow, 8 div)",
+        "params": [
+          0.080974045483,
+          0.191590109152,
+          2.145242530554,
+          -0.00839406844,
+          0.321736059038,
+          0.202681294586,
+          0.771202846672,
+          -0.300456772259,
+          0.012185748932,
+          -0.004524489404,
+          0.001686085983,
+          0.380899816675,
+          0.008060455812,
+          -0.189357559967,
+          0.760458679172,
+          0.680639769502,
+          1.019023697744,
+          -0.545474380777,
+          -0.146570945085,
+          0.000968338615,
+          -0.000583464774,
+          0.707888037022,
+          0.497096497279,
+          0.322695758902,
+          -0.257814079685,
+          0.012109994457,
+          0.002989914945,
+          0.001197571909,
+          -0.000215797103,
+          -0.000449196116
+        ],
+        "family_F6_grid": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 99.73,
+          "psnr_fp32_db": 99.73,
+          "rmse_fp64": 1.0811524575634659e-05,
+          "rmse_fp32": 1.0812304426506882e-05,
+          "mae_fp64": 7.950197313434604e-06,
+          "linf_fp64": 7.050054136537032e-05,
+          "linf_fp32": 7.054542098355876e-05,
+          "r2_fp64": 1.0,
+          "fp32_drop_db": 0.0
+        },
+        "kb_registry": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 99.11,
+          "psnr_fp32_db": 99.11,
+          "rmse_fp64": 8.391784440905587e-06,
+          "rmse_fp32": 8.391305762322748e-06,
+          "mae_fp64": 6.370423948653408e-06,
+          "linf_fp64": 4.75258510656551e-05,
+          "linf_fp32": 4.740585595019997e-05,
+          "r2_fp64": 0.9999999,
+          "fp32_drop_db": -0.0
+        },
+        "binary32_cert": {
+          "certified": true,
+          "is0": {
+            "certified": true,
+            "certified_pole_free": true,
+            "certified_radicand_nonneg": true,
+            "certified_log_pos": true,
+            "certified_no_overflow": true,
+            "min_abs_denom": 0.09999992698431015,
+            "min_radicand": 0.009999992325901985,
+            "min_log_arg": null,
+            "max_abs_output": 10.000007629394531,
+            "output_range": [
+              0.5256171822547913,
+              10.000007629394531
+            ],
+            "eps_safe": 0.0001,
+            "flt_max": 3.4028235e+38,
+            "ulp_widen": 4,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": 10,
+            "subboxes_certified": 100,
+            "n_denominators": 1,
+            "n_radicands": 1,
+            "n_log_args": 0,
+            "failure_reason": null
+          },
+          "is1": {
+            "certified": true,
+            "certified_pole_free": true,
+            "certified_radicand_nonneg": true,
+            "certified_log_pos": true,
+            "certified_no_overflow": true,
+            "min_abs_denom": 0.5499996542930603,
+            "min_radicand": 0.302499920129776,
+            "min_log_arg": null,
+            "max_abs_output": 2.1249003410339355,
+            "output_range": [
+              0.6860101819038391,
+              1.8181830644607544
+            ],
+            "eps_safe": 0.0001,
+            "flt_max": 3.4028235e+38,
+            "ulp_widen": 4,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": 10,
+            "subboxes_certified": 100,
+            "n_denominators": 1,
+            "n_radicands": 1,
+            "n_log_args": 0,
+            "failure_reason": null
+          },
+          "u0_back": {
+            "certified": true,
+            "certified_pole_free": true,
+            "certified_radicand_nonneg": true,
+            "certified_log_pos": true,
+            "certified_no_overflow": true,
+            "min_abs_denom": 1.14524245262146,
+            "min_radicand": null,
+            "min_log_arg": null,
+            "max_abs_output": 3.145242691040039,
+            "output_range": [
+              0.14188827574253082,
+              0.24826626479625702
+            ],
+            "eps_safe": 0.0001,
+            "flt_max": 3.4028235e+38,
+            "ulp_widen": 4,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": 12,
+            "subboxes_certified": 12,
+            "n_denominators": 1,
+            "n_radicands": 0,
+            "n_log_args": 0,
+            "failure_reason": null
+          },
+          "u2_oct2": {
+            "certified": true,
+            "certified_pole_free": true,
+            "certified_radicand_nonneg": true,
+            "certified_log_pos": true,
+            "certified_no_overflow": true,
+            "min_abs_denom": 0.41126734018325806,
+            "min_radicand": null,
+            "min_log_arg": null,
+            "max_abs_output": 2.4315085411071777,
+            "output_range": [
+              0.386974573135376,
+              0.4004988968372345
+            ],
+            "eps_safe": 0.0001,
+            "flt_max": 3.4028235e+38,
+            "ulp_widen": 4,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": 10,
+            "subboxes_certified": 100,
+            "n_denominators": 1,
+            "n_radicands": 0,
+            "n_log_args": 0,
+            "failure_reason": null
+          },
+          "exp_v": {
+            "certified": true,
+            "certified_pole_free": true,
+            "certified_radicand_nonneg": true,
+            "certified_log_pos": true,
+            "certified_no_overflow": true,
+            "min_abs_denom": null,
+            "min_radicand": null,
+            "min_log_arg": null,
+            "max_abs_output": 25.0,
+            "output_range": [
+              0.1676771640777588,
+              1.0000004768371582
+            ],
+            "eps_safe": 0.0001,
+            "flt_max": 3.4028235e+38,
+            "ulp_widen": 4,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": 12,
+            "subboxes_certified": 12,
+            "n_denominators": 0,
+            "n_radicands": 0,
+            "n_log_args": 0,
+            "failure_reason": null
+          }
+        }
+      },
+      "pareto_strict_lte51_alu": {
+        "alu_total": 50,
+        "alu_backbone_id1": 40,
+        "alu_R": 10,
+        "R_expr": "0.0187114628*v**2*(v5 + 1.287633762)**2*(-0.5908186398*gm*v2 + id1) + 0.001386610238",
+        "family_F6_grid": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 57.83,
+          "psnr_fp32_db": 57.83,
+          "rmse_fp64": 0.0013443678355575944,
+          "rmse_fp32": 0.0013443678465220074,
+          "mae_fp64": 0.000884625973343646,
+          "linf_fp64": 0.014824932928272028,
+          "linf_fp32": 0.014824921210081735,
+          "r2_fp64": 0.9994964,
+          "fp32_drop_db": 0.0
+        },
+        "kb_registry": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 57.94,
+          "psnr_fp32_db": 57.94,
+          "rmse_fp64": 0.0009602725243223941,
+          "rmse_fp32": 0.0009602720693039625,
+          "mae_fp64": 0.0006917521668383284,
+          "linf_fp64": 0.008887121970405268,
+          "linf_fp32": 0.008887150602344518,
+          "r2_fp64": 0.9991426,
+          "fp32_drop_db": -0.0
+        },
+        "binary32_cert": {
+          "certified": true,
+          "certified_pole_free": true,
+          "certified_radicand_nonneg": true,
+          "certified_log_pos": true,
+          "certified_no_overflow": true,
+          "min_abs_denom": 0.3701109290122986,
+          "min_radicand": null,
+          "min_log_arg": null,
+          "max_abs_output": 25.0,
+          "output_range": [
+            0.0017913997871801257,
+            0.24823829531669617
+          ],
+          "eps_safe": 0.0001,
+          "flt_max": 3.4028235e+38,
+          "ulp_widen": 4,
+          "iv_prec_bits": 24,
+          "n_sub_per_dim": 6,
+          "subboxes_certified": 216,
+          "n_denominators": 1,
+          "n_radicands": 0,
+          "n_log_args": 0,
+          "failure_reason": null
+        }
+      },
+      "elapsed_sec": 158.7
+    }
+  },
+  "total_elapsed_sec": 436.06
+}

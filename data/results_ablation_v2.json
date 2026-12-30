@@ -4190,15 +4190,15 @@
       "Full_Method_Certified": {
         "n_kernels": 32,
         "mean_fp32_psnr_db": {
-          "mean": 88.66,
+          "mean": 107.03,
           "ci95": 0.0
         },
         "median_fp32_psnr_db": {
-          "mean": 85.68,
+          "mean": 101.9,
           "ci95": 0.0
         },
         "mean_alu": {
-          "mean": 47.2,
+          "mean": 49.2,
           "ci95": 0.0
         },
         "strict_pole_safe_rate_pct": {
@@ -4250,7 +4250,7 @@
           "ci95": 0.0,
           "n": 1
         },
-        "delta_vs_full_db": -16.93
+        "delta_vs_full_db": -35.3
       },
       "minus_Active_SobolCheb": {
         "n_kernels": 32,
@@ -4294,7 +4294,7 @@
           "ci95": 0.0,
           "n": 1
         },
-        "delta_vs_full_db": -24.46
+        "delta_vs_full_db": -42.83
       },
       "minus_Sufficiency": {
         "n_kernels": 32,
@@ -4338,7 +4338,7 @@
           "ci95": 0.0,
           "n": 1
         },
-        "delta_vs_full_db": -72.77
+        "delta_vs_full_db": -91.14
       },
       "minus_Memory_16transfer_pairs": {
         "n_pairs": 16,
@@ -4406,7 +4406,7 @@
           "ci95": 0.0,
           "n": 1
         },
-        "delta_vs_full_db": -17.83
+        "delta_vs_full_db": -36.2
       },
       "Raw_SR_Unreduced": {
         "n_kernels": 32,
