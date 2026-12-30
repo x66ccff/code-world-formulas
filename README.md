@@ -1,9 +1,10 @@
 # Discovering Efficient Formulas from Code World Models
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.47064-b31b1b.svg)](https://arxiv.org/abs/2612.47064)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 
-Official code, certified closed-form formulas, and benchmark suite for **Discovering Efficient Formulas from Code World Models** (Kai Ruan, Hao Sun).
+Official code, certified closed-form formulas, and benchmark suite for [**Discovering Efficient Formulas from Code World Models**](https://arxiv.org/abs/2612.47064) (Kai Ruan, Hao Sun).
 
 <p align="center">
   <img src="assets/overview.png" width="100%" alt="Method overview, ozone horizon fidelity, and 18-kernel cost-accuracy shift">
@@ -108,8 +109,12 @@ If you find this work useful, please cite:
 
 ```bibtex
 @article{ruan2026codeworldformulas,
-  title   = {Discovering Efficient Formulas from Code World Models},
-  author  = {Ruan, Kai and Sun, Hao},
-  year    = {2026}
+  title         = {Discovering Efficient Formulas from Code World Models},
+  author        = {Ruan, Kai and Sun, Hao},
+  journal       = {arXiv preprint arXiv:2612.47064},
+  year          = {2026},
+  eprint        = {2612.47064},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.47064}
 }
 ```
