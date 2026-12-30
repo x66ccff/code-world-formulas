@@ -32,7 +32,7 @@ import sympy as sp
 warnings.filterwarnings("ignore")
 
 PSRN_REPO_PATH = os.environ.get("PSRN_REPO_PATH", "")
-if PSRN_REPO_PATH and PSRN_REPO_PATH not in sys.path and os.path.isdir(PSRN_REPO_PATH):
+if PSRN_REPO_PATH not in sys.path and os.path.isdir(PSRN_REPO_PATH):
     sys.path.insert(0, PSRN_REPO_PATH)
 
 
@@ -295,6 +295,545 @@ def verify_interval_denominator_positive(
         "min_interval_lower_bound": min_lower,
         "subboxes_certified": checked,
     }
+
+
+def _fl32_outward_iv(val: Any, flt_max: float = 3.4028235e38) -> Any:
+    """Enclose a numeric literal in its exact IEEE-754 binary32 outward interval [fl32_down(c), fl32_up(c)]."""
+    old_mp_prec = mp.mp.prec
+    try:
+        mp.mp.prec = 80
+        if isinstance(val, sp.Rational):
+            c_exact = mp.mpf(int(val.p)) / mp.mpf(int(val.q))
+        elif isinstance(val, sp.Number):
+            c_exact = mp.mpf(str(val))
+        else:
+            c_exact = mp.mpf(str(val))
+        if not mp.isfinite(c_exact) or abs(c_exact) > mp.mpf(flt_max):
+            return mp.iv.mpf([-math.inf, math.inf])
+        f32 = np.float32(float(c_exact))
+        if not np.isfinite(f32):
+            return mp.iv.mpf([-math.inf, math.inf])
+        f32_exact = mp.mpf(float(f32))
+        if f32_exact == c_exact:
+            lo = hi = float(f32)
+        elif f32_exact < c_exact:
+            lo = float(f32)
+            hi = float(np.nextafter(f32, np.float32(np.inf)))
+        else:
+            hi = float(f32)
+            lo = float(np.nextafter(f32, np.float32(-np.inf)))
+        return mp.iv.mpf([lo, hi])
+    finally:
+        mp.mp.prec = old_mp_prec
+
+
+def _widen_iv_ulp_fp32(
+    iv_val: Any,
+    ulp_widen: int = 4,
+    flt_max: float = 3.4028235e38,
+    clamp_nonneg: bool = False,
+) -> Any:
+    """Widen an mpmath.iv interval outward by +/- ulp_widen * ULP_fp32 per OpenGL ES 3.0 §4.5.1."""
+    a = float(iv_val.a)
+    b = float(iv_val.b)
+    if (not math.isfinite(a)) or (not math.isfinite(b)):
+        return mp.iv.mpf([-math.inf, math.inf])
+    if abs(a) >= flt_max or abs(b) >= flt_max:
+        return mp.iv.mpf([-math.inf, math.inf])
+    if ulp_widen <= 0:
+        return iv_val
+    fa = np.float32(a)
+    fb = np.float32(b)
+    tiny_sub = float(np.finfo(np.float32).smallest_subnormal)
+    ulp_a = max(abs(float(np.nextafter(fa, np.float32(-np.inf))) - float(fa)), tiny_sub)
+    ulp_b = max(abs(float(np.nextafter(fb, np.float32(np.inf))) - float(fb)), tiny_sub)
+    a_new = a - ulp_widen * ulp_a
+    b_new = b + ulp_widen * ulp_b
+    if clamp_nonneg and a_new < 0.0:
+        a_new = 0.0
+    return mp.iv.mpf([a_new, b_new])
+
+
+def certify_interval_binary32(
+    expr_str: str,
+    var_bounds: Any,
+    eps_safe: float = 1e-4,
+    n_sub: int = 8,
+    flt_max: float = 3.4028235e38,
+    ulp_widen: int = 4,
+    max_refine_depth: int = 4,
+) -> Dict[str, Any]:
+    """
+    Sound IEEE-754 binary32 outward-rounded interval-arithmetic certification (`mpmath.iv`, prec=24):
+      1. Encloses every numeric literal `c` in `[fl32_down(c), fl32_up(c)]`.
+      2. Widens elementary transcendental outputs (`log`, `exp`, `sqrt`, `sin`, `cos`, `tanh`, `atan`, etc.)
+         by `+/- ulp_widen * ULP_fp32` (OpenGL ES 3.0 §4.5.1 / GPU SFU budget).
+      3. Certifies on every sub-box `I_b` partitioning `var_bounds`:
+         - `inf |q^#_fp32(I_b)| >= eps_safe` for every divisor `q` (pole & subnormal blowup freedom),
+         - `inf r^#_fp32(I_b) >= 0` for every radicand `r` (real-valued sqrt/root safety),
+         - `inf a_log^#_fp32(I_b) >= eps_safe` for every `log` argument `a_log`,
+         - `sup |f^#_fp32(I_b)| < flt_max` on all intermediate and final values (overflow freedom).
+    """
+    if isinstance(var_bounds, dict):
+        items = [(str(k), float(v[0]), float(v[1])) for k, v in var_bounds.items()]
+    else:
+        items = [(str(k), float(lo), float(hi)) for k, lo, hi in var_bounds]
+
+    var_names = [it[0] for it in items]
+    ld = {v: sp.Symbol(v, real=True) for v in var_names}
+    # Support standard aliases (ln -> log, Abs -> abs)
+    ld.update({"ln": sp.log, "Abs": sp.Abs})
+    expr = sp.sympify(expr_str, locals=ld)
+
+    # Pre-check that expression only references declared variables
+    unknown_syms = {str(s) for s in expr.free_symbols} - set(var_names)
+    if unknown_syms:
+        return {
+            "certified": False,
+            "certified_pole_free": False,
+            "certified_radicand_nonneg": False,
+            "certified_log_pos": False,
+            "certified_no_overflow": False,
+            "min_abs_denom": None,
+            "min_radicand": None,
+            "min_log_arg": None,
+            "max_abs_output": float("inf"),
+            "output_range": [-float("inf"), float("inf")],
+            "eps_safe": eps_safe,
+            "flt_max": flt_max,
+            "ulp_widen": ulp_widen,
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": n_sub,
+            "subboxes_certified": 0,
+            "n_denominators": 0,
+            "n_radicands": 0,
+            "n_log_args": 0,
+            "failure_reason": f"unknown_symbols:{sorted(unknown_syms)}",
+        }
+
+    # Count structural hazard sites in AST
+    n_denoms = 0
+    n_rads = 0
+    n_logs = 0
+
+    def _count_ast(node):
+        nonlocal n_denoms, n_rads, n_logs
+        if isinstance(node, sp.Pow) and node.exp.is_Number:
+            ev = float(node.exp)
+            if ev < 0.0:
+                n_denoms += 1
+            if abs(ev - round(ev)) > 1e-12:
+                n_rads += 1
+        elif isinstance(node, sp.Function):
+            fn = node.func.__name__.lower()
+            if fn == "sqrt":
+                n_rads += 1
+            elif fn in ("log", "ln", "log10"):
+                n_logs += 1
+        for a in node.args:
+            _count_ast(a)
+
+    _count_ast(expr)
+
+    old_iv_prec = mp.iv.prec
+    try:
+        mp.iv.prec = 24
+
+        # Cache constant enclosures under prec=24
+        const_cache: Dict[Any, Any] = {}
+
+        def _get_const(node):
+            if node not in const_cache:
+                const_cache[node] = _fl32_outward_iv(node, flt_max=flt_max)
+            return const_cache[node]
+
+        def _iv_abs_min(iv_v) -> float:
+            a, b = float(iv_v.a), float(iv_v.b)
+            if not (math.isfinite(a) and math.isfinite(b)):
+                return 0.0
+            if a <= 0.0 <= b:
+                return 0.0
+            return min(abs(a), abs(b))
+
+        def _iv_abs_max(iv_v) -> float:
+            a, b = float(iv_v.a), float(iv_v.b)
+            if not (math.isfinite(a) and math.isfinite(b)):
+                return float("inf")
+            return max(abs(a), abs(b))
+
+        def _eval_monotone_inc(fn_mp, arg_iv, domain_lo: Optional[float] = None, domain_hi: Optional[float] = None):
+            a, b = float(arg_iv.a), float(arg_iv.b)
+            if domain_lo is not None and a < domain_lo:
+                return None
+            if domain_hi is not None and b > domain_hi:
+                return None
+            old_p = mp.mp.prec
+            try:
+                mp.mp.prec = 80
+                ylo = fn_mp(mp.mpf(a))
+                yhi = fn_mp(mp.mpf(b))
+                iv_lo = _fl32_outward_iv(ylo, flt_max=flt_max)
+                iv_hi = _fl32_outward_iv(yhi, flt_max=flt_max)
+                res = mp.iv.mpf([float(iv_lo.a), float(iv_hi.b)])
+            finally:
+                mp.mp.prec = old_p
+            return _widen_iv_ulp_fp32(res, ulp_widen=ulp_widen, flt_max=flt_max)
+
+        def _eval_box(box_intervals: Sequence[Tuple[float, float]]) -> Dict[str, Any]:
+            env = {v: mp.iv.mpf([lo, hi]) for v, (lo, hi) in zip(var_names, box_intervals)}
+            box_min_denom = float("inf")
+            box_min_rad = float("inf")
+            box_min_log = float("inf")
+            box_max_abs = 0.0
+            fail_reason: Optional[str] = None
+
+            def _walk(node):
+                nonlocal box_min_denom, box_min_rad, box_min_log, box_max_abs, fail_reason
+                if fail_reason is not None:
+                    return mp.iv.mpf([0.0, 0.0])
+
+                if isinstance(node, sp.Symbol):
+                    res = env[str(node)]
+                elif node.is_Number or node in (sp.pi, sp.E):
+                    val = float(node.evalf(30)) if node in (sp.pi, sp.E) else node
+                    res = _get_const(val)
+                elif isinstance(node, sp.Add):
+                    acc = mp.iv.mpf([0.0, 0.0])
+                    for a in node.args:
+                        acc = acc + _walk(a)
+                        if fail_reason is not None:
+                            return acc
+                    res = acc
+                elif isinstance(node, sp.Mul):
+                    acc = mp.iv.mpf([1.0, 1.0])
+                    for a in node.args:
+                        acc = acc * _walk(a)
+                        if fail_reason is not None:
+                            return acc
+                    res = acc
+                elif isinstance(node, sp.Pow):
+                    base = _walk(node.base)
+                    if fail_reason is not None:
+                        return base
+                    if node.exp.is_Number:
+                        ev = float(node.exp)
+                        if ev < 0.0:
+                            # Division / negative power: check base (or base**(-ev)) away from 0
+                            is_int = abs(ev - round(ev)) < 1e-12
+                            if is_int:
+                                p_pos = int(round(-ev))
+                                denom = base if p_pos == 1 else (base ** p_pos)
+                            else:
+                                r_lo = float(base.a)
+                                box_min_rad = min(box_min_rad, r_lo)
+                                if r_lo < 0.0:
+                                    fail_reason = f"radicand_violation:inf(r)={r_lo:.3e}<0"
+                                    return mp.iv.mpf([0.0, 0.0])
+                                if abs(ev + 0.5) < 1e-12:
+                                    denom = _widen_iv_ulp_fp32(mp.iv.sqrt(base), ulp_widen=ulp_widen, flt_max=flt_max, clamp_nonneg=True)
+                                elif r_lo <= 0.0:
+                                    fail_reason = f"pole_violation:inf|q|=0.000e+00<{eps_safe:.1e}"
+                                    return mp.iv.mpf([0.0, 0.0])
+                                else:
+                                    denom = _widen_iv_ulp_fp32(mp.iv.exp(_fl32_outward_iv(-ev, flt_max) * mp.iv.log(base)), ulp_widen=ulp_widen, flt_max=flt_max)
+                            d_min = _iv_abs_min(denom)
+                            box_min_denom = min(box_min_denom, d_min)
+                            if d_min < eps_safe:
+                                fail_reason = f"pole_violation:inf|q|={d_min:.3e}<{eps_safe:.1e}"
+                                return mp.iv.mpf([0.0, 0.0])
+                            res = mp.iv.mpf([1.0, 1.0]) / denom
+                        elif ev == 0.0:
+                            res = mp.iv.mpf([1.0, 1.0])
+                        elif abs(ev - round(ev)) < 1e-12:
+                            res = base ** int(round(ev))
+                        elif abs(ev - 0.5) < 1e-12:
+                            r_lo = float(base.a)
+                            box_min_rad = min(box_min_rad, r_lo)
+                            if r_lo < 0.0:
+                                fail_reason = f"radicand_violation:inf(r)={r_lo:.3e}<0"
+                                return mp.iv.mpf([0.0, 0.0])
+                            res = _widen_iv_ulp_fp32(mp.iv.sqrt(base), ulp_widen=ulp_widen, flt_max=flt_max, clamp_nonneg=True)
+                        else:
+                            r_lo = float(base.a)
+                            box_min_rad = min(box_min_rad, r_lo)
+                            if r_lo < 0.0:
+                                fail_reason = f"frac_pow_radicand_violation:inf(r)={r_lo:.3e}<0"
+                                return mp.iv.mpf([0.0, 0.0])
+                            if r_lo == 0.0 and ev > 0.0:
+                                # Monotone increasing on [0, b]
+                                res = _eval_monotone_inc(lambda z: z ** mp.mpf(str(ev)), base, domain_lo=0.0)
+                                if res is None:
+                                    fail_reason = "frac_pow_domain_violation"
+                                    return mp.iv.mpf([0.0, 0.0])
+                            else:
+                                res = _widen_iv_ulp_fp32(mp.iv.exp(_fl32_outward_iv(ev, flt_max) * mp.iv.log(base)), ulp_widen=ulp_widen, flt_max=flt_max)
+                    else:
+                        exp_iv = _walk(node.exp)
+                        if fail_reason is not None:
+                            return exp_iv
+                        r_lo = float(base.a)
+                        box_min_rad = min(box_min_rad, r_lo)
+                        if r_lo < eps_safe:
+                            fail_reason = f"pow_base_nonpos:{r_lo:.3e}"
+                            return mp.iv.mpf([0.0, 0.0])
+                        res = _widen_iv_ulp_fp32(mp.iv.exp(exp_iv * mp.iv.log(base)), ulp_widen=ulp_widen, flt_max=flt_max)
+                elif isinstance(node, sp.Abs):
+                    arg = _walk(node.args[0])
+                    if fail_reason is not None:
+                        return arg
+                    a, b = float(arg.a), float(arg.b)
+                    if a <= 0.0 <= b:
+                        res = mp.iv.mpf([0.0, max(-a, b)])
+                    else:
+                        res = mp.iv.mpf([min(abs(a), abs(b)), max(abs(a), abs(b))])
+                elif isinstance(node, sp.Max):
+                    vals = [_walk(a) for a in node.args]
+                    if fail_reason is not None:
+                        return vals[0]
+                    res = mp.iv.mpf([max(float(v.a) for v in vals), max(float(v.b) for v in vals)])
+                elif isinstance(node, sp.Min):
+                    vals = [_walk(a) for a in node.args]
+                    if fail_reason is not None:
+                        return vals[0]
+                    res = mp.iv.mpf([min(float(v.a) for v in vals), min(float(v.b) for v in vals)])
+                elif isinstance(node, sp.Function):
+                    fn = node.func.__name__.lower()
+                    arg = _walk(node.args[0])
+                    if fail_reason is not None:
+                        return arg
+                    if fn == "sqrt":
+                        r_lo = float(arg.a)
+                        box_min_rad = min(box_min_rad, r_lo)
+                        if r_lo < 0.0:
+                            fail_reason = f"radicand_violation:inf(r)={r_lo:.3e}<0"
+                            return mp.iv.mpf([0.0, 0.0])
+                        res = _widen_iv_ulp_fp32(mp.iv.sqrt(arg), ulp_widen=ulp_widen, flt_max=flt_max, clamp_nonneg=True)
+                    elif fn in ("log", "ln"):
+                        l_lo = float(arg.a)
+                        box_min_log = min(box_min_log, l_lo)
+                        if l_lo < eps_safe:
+                            fail_reason = f"log_domain_violation:inf(a_log)={l_lo:.3e}<{eps_safe:.1e}"
+                            return mp.iv.mpf([0.0, 0.0])
+                        res = _widen_iv_ulp_fp32(mp.iv.log(arg), ulp_widen=ulp_widen, flt_max=flt_max)
+                    elif fn == "exp":
+                        if float(arg.b) > 88.7228:
+                            fail_reason = f"exp_fp32_overflow:sup(arg)={float(arg.b):.3g}>88.72"
+                            return mp.iv.mpf([-math.inf, math.inf])
+                        res = _widen_iv_ulp_fp32(mp.iv.exp(arg), ulp_widen=ulp_widen, flt_max=flt_max, clamp_nonneg=True)
+                    elif fn == "sin":
+                        res = _widen_iv_ulp_fp32(mp.iv.sin(arg), ulp_widen=ulp_widen, flt_max=flt_max)
+                    elif fn == "cos":
+                        res = _widen_iv_ulp_fp32(mp.iv.cos(arg), ulp_widen=ulp_widen, flt_max=flt_max)
+                    elif fn == "tan":
+                        res = _widen_iv_ulp_fp32(mp.iv.tan(arg), ulp_widen=ulp_widen, flt_max=flt_max)
+                    elif fn == "tanh":
+                        res = _eval_monotone_inc(mp.tanh, arg)
+                    elif fn == "atan":
+                        res = _eval_monotone_inc(mp.atan, arg)
+                    elif fn == "asinh":
+                        res = _eval_monotone_inc(mp.asinh, arg)
+                    elif fn == "sinh":
+                        if max(abs(float(arg.a)), abs(float(arg.b))) > 89.4:
+                            fail_reason = f"sinh_fp32_overflow:sup|arg|={max(abs(float(arg.a)), abs(float(arg.b))):.3g}"
+                            return mp.iv.mpf([-math.inf, math.inf])
+                        res = _eval_monotone_inc(mp.sinh, arg)
+                    elif fn == "cosh":
+                        if max(abs(float(arg.a)), abs(float(arg.b))) > 89.4:
+                            fail_reason = f"cosh_fp32_overflow:sup|arg|={max(abs(float(arg.a)), abs(float(arg.b))):.3g}"
+                            return mp.iv.mpf([-math.inf, math.inf])
+                        a, b = float(arg.a), float(arg.b)
+                        old_p = mp.mp.prec
+                        try:
+                            mp.mp.prec = 80
+                            lo_v = mp.mpf(1.0) if (a <= 0.0 <= b) else mp.cosh(mp.mpf(min(abs(a), abs(b))))
+                            hi_v = mp.cosh(mp.mpf(max(abs(a), abs(b))))
+                            res = _widen_iv_ulp_fp32(
+                                mp.iv.mpf([float(_fl32_outward_iv(lo_v, flt_max).a), float(_fl32_outward_iv(hi_v, flt_max).b)]),
+                                ulp_widen=ulp_widen,
+                                flt_max=flt_max,
+                                clamp_nonneg=True,
+                            )
+                        finally:
+                            mp.mp.prec = old_p
+                    elif fn == "asin":
+                        res = _eval_monotone_inc(mp.asin, arg, domain_lo=-1.0, domain_hi=1.0)
+                        if res is None:
+                            fail_reason = f"asin_domain_violation:[{float(arg.a):.3g},{float(arg.b):.3g}]"
+                            return mp.iv.mpf([0.0, 0.0])
+                    elif fn == "acos":
+                        a, b = float(arg.a), float(arg.b)
+                        if a < -1.0 or b > 1.0:
+                            fail_reason = f"acos_domain_violation:[{a:.3g},{b:.3g}]"
+                            return mp.iv.mpf([0.0, 0.0])
+                        old_p = mp.mp.prec
+                        try:
+                            mp.mp.prec = 80
+                            ylo = mp.acos(mp.mpf(b))
+                            yhi = mp.acos(mp.mpf(a))
+                            res = _widen_iv_ulp_fp32(
+                                mp.iv.mpf([float(_fl32_outward_iv(ylo, flt_max).a), float(_fl32_outward_iv(yhi, flt_max).b)]),
+                                ulp_widen=ulp_widen,
+                                flt_max=flt_max,
+                                clamp_nonneg=True,
+                            )
+                        finally:
+                            mp.mp.prec = old_p
+                    else:
+                        fail_reason = f"unsupported_function:{fn}"
+                        return mp.iv.mpf([0.0, 0.0])
+                else:
+                    fail_reason = f"unsupported_node:{type(node).__name__}"
+                    return mp.iv.mpf([0.0, 0.0])
+
+                amax = _iv_abs_max(res)
+                if (not math.isfinite(amax)) or amax >= flt_max:
+                    fail_reason = f"fp32_overflow:sup|val|={amax:.3e}>={flt_max:.3e}"
+                    return mp.iv.mpf([-math.inf, math.inf])
+                if amax > box_max_abs:
+                    box_max_abs = amax
+                return res
+
+            out_iv = _walk(expr)
+            return {
+                "ok": fail_reason is None,
+                "fail_reason": fail_reason,
+                "min_denom": box_min_denom,
+                "min_rad": box_min_rad,
+                "min_log": box_min_log,
+                "max_abs": box_max_abs,
+                "out_lo": float(out_iv.a) if fail_reason is None else -float("inf"),
+                "out_hi": float(out_iv.b) if fail_reason is None else float("inf"),
+            }
+
+        # Build initial sound partition of var_bounds
+        d = len(items)
+        sub_1d = []
+        for _, lo, hi in items:
+            if lo > 0.0 and hi / lo > 50.0:
+                edges = np.geomspace(lo, hi, n_sub + 1)
+            elif lo == 0.0 and hi > 50.0 and n_sub >= 4:
+                edges = np.concatenate([[0.0], np.geomspace(1e-3, hi, n_sub)])
+            else:
+                edges = np.linspace(lo, hi, n_sub + 1)
+            segs = []
+            for i in range(n_sub):
+                a_e = float(edges[i])
+                b_e = float(edges[i + 1])
+                # Outward snap to binary32 so adjacent sub-boxes have zero gaps
+                a_iv = _fl32_outward_iv(a_e, flt_max)
+                b_iv = _fl32_outward_iv(b_e, flt_max)
+                segs.append((float(a_iv.a), float(b_iv.b)))
+            sub_1d.append(segs)
+
+        global_min_denom = float("inf")
+        global_min_rad = float("inf")
+        global_min_log = float("inf")
+        global_max_abs = 0.0
+        global_out_lo = float("inf")
+        global_out_hi = -float("inf")
+        subboxes_certified = 0
+        first_failure: Optional[str] = None
+        pole_ok = True
+        rad_ok = True
+        log_ok = True
+        ovf_ok = True
+
+        def _check_box_adaptive(box: List[Tuple[float, float]], depth: int):
+            nonlocal global_min_denom, global_min_rad, global_min_log, global_max_abs
+            nonlocal global_out_lo, global_out_hi, subboxes_certified, first_failure
+            nonlocal pole_ok, rad_ok, log_ok, ovf_ok
+            if first_failure is not None:
+                return
+            r = _eval_box(box)
+            if r["ok"]:
+                subboxes_certified += 1
+                global_min_denom = min(global_min_denom, r["min_denom"])
+                global_min_rad = min(global_min_rad, r["min_rad"])
+                global_min_log = min(global_min_log, r["min_log"])
+                global_max_abs = max(global_max_abs, r["max_abs"])
+                global_out_lo = min(global_out_lo, r["out_lo"])
+                global_out_hi = max(global_out_hi, r["out_hi"])
+                return
+            # Adaptive bisection on widest dimension to resolve interval wrapping without masking true hazards
+            if depth < max_refine_depth:
+                # Choose dimension with largest relative/absolute span
+                best_dim = 0
+                best_span = -1.0
+                for j, (lo_j, hi_j) in enumerate(box):
+                    span = (hi_j - lo_j) / max(abs(lo_j), abs(hi_j), 1e-6)
+                    if span > best_span and hi_j > lo_j:
+                        best_span = span
+                        best_dim = j
+                lo_j, hi_j = box[best_dim]
+                if hi_j > lo_j:
+                    mid = math.sqrt(lo_j * hi_j) if (lo_j > 0.0 and hi_j / lo_j > 10.0) else 0.5 * (lo_j + hi_j)
+                    if lo_j < mid < hi_j:
+                        m_iv = _fl32_outward_iv(mid, flt_max)
+                        b1 = list(box)
+                        b2 = list(box)
+                        b1[best_dim] = (lo_j, float(m_iv.b))
+                        b2[best_dim] = (float(m_iv.a), hi_j)
+                        _check_box_adaptive(b1, depth + 1)
+                        _check_box_adaptive(b2, depth + 1)
+                        return
+            # Confirmed failure
+            first_failure = r["fail_reason"]
+            if "pole_violation" in (first_failure or ""):
+                pole_ok = False
+                global_min_denom = min(global_min_denom, r["min_denom"])
+            elif "radicand" in (first_failure or "") or "pow_base" in (first_failure or ""):
+                rad_ok = False
+                global_min_rad = min(global_min_rad, r["min_rad"])
+            elif "log_domain" in (first_failure or ""):
+                log_ok = False
+                global_min_log = min(global_min_log, r["min_log"])
+            elif "overflow" in (first_failure or ""):
+                ovf_ok = False
+                global_max_abs = float("inf")
+            else:
+                pole_ok = False
+
+        def _grid_recurse(dim: int, cur: List[Tuple[float, float]]):
+            if first_failure is not None:
+                return
+            if dim == d:
+                _check_box_adaptive(cur, 0)
+                return
+            for seg in sub_1d[dim]:
+                cur.append(seg)
+                _grid_recurse(dim + 1, cur)
+                cur.pop()
+
+        _grid_recurse(0, [])
+
+        certified = (first_failure is None) and pole_ok and rad_ok and log_ok and ovf_ok
+        return {
+            "certified": bool(certified),
+            "certified_pole_free": bool(pole_ok),
+            "certified_radicand_nonneg": bool(rad_ok),
+            "certified_log_pos": bool(log_ok),
+            "certified_no_overflow": bool(ovf_ok),
+            "min_abs_denom": None if math.isinf(global_min_denom) else float(global_min_denom),
+            "min_radicand": None if math.isinf(global_min_rad) else float(global_min_rad),
+            "min_log_arg": None if math.isinf(global_min_log) else float(global_min_log),
+            "max_abs_output": float(global_max_abs),
+            "output_range": [
+                float(global_out_lo) if math.isfinite(global_out_lo) else None,
+                float(global_out_hi) if math.isfinite(global_out_hi) else None,
+            ],
+            "eps_safe": float(eps_safe),
+            "flt_max": float(flt_max),
+            "ulp_widen": int(ulp_widen),
+            "iv_prec_bits": 24,
+            "n_sub_per_dim": int(n_sub),
+            "subboxes_certified": int(subboxes_certified),
+            "n_denominators": int(n_denoms),
+            "n_radicands": int(n_rads),
+            "n_log_args": int(n_logs),
+            "failure_reason": first_failure,
+        }
+    finally:
+        mp.iv.prec = old_iv_prec
 
 
 # ============================================================================

@@ -1,0 +1,441 @@
+{
+  "family": "F5 (Photon Geodesics)",
+  "upgraded_tasks": [
+    "F5.2",
+    "F5.3"
+  ],
+  "pysr_config": {
+    "populations": 31,
+    "population_size": 33,
+    "ncycles_per_iteration": 550,
+    "precision": 64,
+    "julia_num_threads": 4
+  },
+  "total_elapsed_sec": 237.26,
+  "tasks": {
+    "F5.2": {
+      "task_id": "F5.2",
+      "kernel_name": "Periastron Radius",
+      "expr_str": "b - (0.4986857801 + (s*(0.02341075834*s + 0.2507224432) + 1.147547965)/(s*(s*(s + 2.004496469) + 2.869584586) + 1.911257586))",
+      "expr_raw_str": "b - (0.4986857801 + (sqrt(b - 2.597965327)*(0.02341075834*sqrt(b - 2.597965327) + 0.2507224432) + 1.147547965)/(sqrt(b - 2.597965327)*(sqrt(b - 2.597965327)*(sqrt(b - 2.597965327) + 2.004496469) + 2.869584586) + 1.911257586))",
+      "phi_desc": "s = sqrt(b - 2.597965327) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+      "alu": 20,
+      "alu_breakdown": {
+        "phi_alu": 5,
+        "sr_alu": 14,
+        "env_alu": 1
+      },
+      "psnr_fp64_db": 137.52,
+      "psnr_fp32_db": 137.45,
+      "fp32_drop_db": 0.07,
+      "linf_fp32": 1.5841665857330156e-05,
+      "binary32_cert": {
+        "certified": true,
+        "certified_pole_free": true,
+        "certified_radicand_nonneg": true,
+        "certified_log_pos": true,
+        "certified_no_overflow": true,
+        "min_abs_denom": 2.166628837585449,
+        "min_radicand": null,
+        "min_log_arg": null,
+        "max_abs_output": 323.1736145019531,
+        "output_range": [
+          0.507450520992279,
+          1.0411525964736938
+        ],
+        "eps_safe": 0.0001,
+        "flt_max": 3.4028235e+38,
+        "ulp_widen": 4,
+        "iv_prec_bits": 24,
+        "n_sub_per_dim": 16,
+        "subboxes_certified": 16,
+        "n_denominators": 1,
+        "n_radicands": 0,
+        "n_log_args": 0,
+        "failure_reason": null
+      },
+      "binary32_cert_raw": {
+        "certified": true,
+        "certified_pole_free": true,
+        "certified_radicand_nonneg": true,
+        "certified_log_pos": true,
+        "certified_no_overflow": true,
+        "min_abs_denom": 2.166621685028076,
+        "min_radicand": 0.0070343017578125,
+        "min_log_arg": null,
+        "max_abs_output": 323.1738586425781,
+        "output_range": [
+          1.3741575479507446,
+          39.490631103515625
+        ],
+        "eps_safe": 0.0001,
+        "flt_max": 3.4028235e+38,
+        "ulp_widen": 4,
+        "iv_prec_bits": 24,
+        "n_sub_per_dim": 16,
+        "subboxes_certified": 16,
+        "n_denominators": 1,
+        "n_radicands": 5,
+        "n_log_args": 0,
+        "failure_reason": null
+      },
+      "boundary_safe": true,
+      "eval_both_grids": {
+        "killer_v2_grid": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 137.52,
+          "psnr_fp32_db": 137.45,
+          "rmse_fp64": 4.997360632726942e-06,
+          "rmse_fp32": 5.035625936342601e-06,
+          "mae_fp64": 4.3476493384032585e-06,
+          "linf_fp64": 1.4860297186558569e-05,
+          "linf_fp32": 1.5841665857330156e-05,
+          "r2_fp64": 1.0,
+          "fp32_drop_db": 0.07
+        },
+        "orig_F5_grid": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 137.98,
+          "psnr_fp32_db": 137.86,
+          "rmse_fp64": 4.784260167298211e-06,
+          "rmse_fp32": 4.84965028821879e-06,
+          "mae_fp64": 4.175639718907109e-06,
+          "linf_fp64": 1.483632001675339e-05,
+          "linf_fp32": 1.5572097632032822e-05,
+          "r2_fp64": 1.0,
+          "fp32_drop_db": 0.12
+        },
+        "boundary_safe_both": true
+      },
+      "source": "Neon+TRF [2/3] free-shift",
+      "baselines_comparison": {
+        "old_ours_psnr32_db": 92.59,
+        "old_ours_alu": 15,
+        "pysr60_psnr32_db": 106.38,
+        "pysr60_alu": 18,
+        "llm_sr_psnr32_db": 63.69,
+        "classical_psnr32_db": 62.09,
+        "loop32_psnr32_db": 56.65,
+        "loop32_alu": 4480,
+        "gain_vs_old_ours_db": 44.86,
+        "gain_vs_pysr60_db": 31.07,
+        "gain_vs_llmsr_db": 73.76,
+        "gain_vs_classical_db": 75.36,
+        "gain_vs_loop32_db": 80.8,
+        "alu_reduction_vs_loop_x": 224.0
+      },
+      "rounds_log": {
+        "round1_pysr_sec": 60.38,
+        "round1_n_eqs": 8,
+        "round1_top_train_psnr_db": 111.7,
+        "active_added_points": 220,
+        "round2_pysr_sec": 45.21,
+        "round2_n_eqs": 10
+      },
+      "pareto_frontier": [
+        {
+          "alu": 7,
+          "source": "PySR-R1",
+          "expr_str": "b - (0.698939381800000)",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 45.78,
+          "psnr_fp32_db": 45.78,
+          "orig_psnr_fp32_db": 46.33,
+          "certified": true
+        },
+        {
+          "alu": 11,
+          "source": "PySR-R2",
+          "expr_str": "b - (4.242047413/(s + 4.679998745))",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 53.84,
+          "psnr_fp32_db": 53.84,
+          "orig_psnr_fp32_db": 54.34,
+          "certified": true
+        },
+        {
+          "alu": 12,
+          "source": "PySR-R2",
+          "expr_str": "b - (0.4343891682 + 0.3938370703/(s + 0.5501518945))",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 71.01,
+          "psnr_fp32_db": 71.01,
+          "orig_psnr_fp32_db": 71.15,
+          "certified": true
+        },
+        {
+          "alu": 13,
+          "source": "PySR-R1",
+          "expr_str": "b - (0.4343891698 - 0.6366497853/(-1.616530901*s - 0.8893375236))",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 71.01,
+          "psnr_fp32_db": 71.01,
+          "orig_psnr_fp32_db": 71.15,
+          "certified": true
+        },
+        {
+          "alu": 14,
+          "source": "PySR-R2",
+          "expr_str": "b - (0.496234864 + 0.5335007157/(s*(s + 0.9867498706) + 0.8996324213))",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 91.26,
+          "psnr_fp32_db": 91.26,
+          "orig_psnr_fp32_db": 91.67,
+          "certified": true
+        },
+        {
+          "alu": 15,
+          "source": "PySR-R1",
+          "expr_str": "b - (0.4962348674 - 0.6260502429/(s*(-1.173476112*s - 1.157927086) - 1.055697006))",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 91.26,
+          "psnr_fp32_db": 91.26,
+          "orig_psnr_fp32_db": 91.67,
+          "certified": true
+        },
+        {
+          "alu": 16,
+          "source": "PySR-R1",
+          "expr_str": "b - (0.4962348666 - 0.8992492176/(-1.685563493*s**2 - 1.663229215*s - 1.516387402))",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 91.26,
+          "psnr_fp32_db": 91.26,
+          "orig_psnr_fp32_db": 91.67,
+          "certified": true
+        },
+        {
+          "alu": 18,
+          "source": "Neon+TRF [1/3] free-shift",
+          "expr_str": "b - (0.5002571647 + (0.3440028305*s + 0.7995868739)/(s*(s*(s + 1.668503331) + 2.316729389) + 1.331499841))",
+          "phi_desc": "s = sqrt(b - 2.597777045) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 128.11,
+          "psnr_fp32_db": 128.1,
+          "orig_psnr_fp32_db": 128.68,
+          "certified": true
+        },
+        {
+          "alu": 20,
+          "source": "Neon+TRF [2/3] free-shift",
+          "expr_str": "b - (0.4986857801 + (s*(0.02341075834*s + 0.2507224432) + 1.147547965)/(s*(s*(s + 2.004496469) + 2.869584586) + 1.911257586))",
+          "phi_desc": "s = sqrt(b - 2.597965327) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 137.52,
+          "psnr_fp32_db": 137.45,
+          "orig_psnr_fp32_db": 137.86,
+          "certified": true
+        },
+        {
+          "alu": 21,
+          "source": "PySR-R1",
+          "expr_str": "b - (0.4996024153 - 0.413147598/(s*(-1.063146504*s - 0.9093576034/(0.7353211018*s + 0.9989544802)) - 0.6880884734))",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 110.99,
+          "psnr_fp32_db": 110.99,
+          "orig_psnr_fp32_db": 111.88,
+          "certified": true
+        },
+        {
+          "alu": 22,
+          "source": "PySR-R2",
+          "expr_str": "b - ((-0.1280847244 + 0.7516693113/s)/(s + 1.370177677 + 1.286141308/s) + 0.510910057)",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 102.45,
+          "psnr_fp32_db": 102.45,
+          "orig_psnr_fp32_db": 102.4,
+          "certified": true
+        },
+        {
+          "alu": 23,
+          "source": "PySR-R2",
+          "expr_str": "b - ((-0.09472077733 + 0.6782539559/s)/(s + 1.193663257 + 1.172701515/(s + 0.001149963591)) + 0.5078934092)",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 105.84,
+          "psnr_fp32_db": 105.84,
+          "orig_psnr_fp32_db": 106.1,
+          "certified": true
+        },
+        {
+          "alu": 24,
+          "source": "PySR-R2",
+          "expr_str": "b - ((0.008833370569 + 0.2616215466/(s + 0.958987982))/(s - 2.748495569 + 11.88161797/(s + 3.691274701)) + 0.4997121015)",
+          "phi_desc": "s = sqrt(b - 2.598076211) (5 ALU); Psi: r_min = b - f_SR(s) (1 ALU)",
+          "psnr_fp64_db": 126.14,
+          "psnr_fp32_db": 126.15,
+          "orig_psnr_fp32_db": 127.8,
+          "certified": true
+        }
+      ]
+    },
+    "F5.3": {
+      "task_id": "F5.3",
+      "kernel_name": "Shapiro Time Delay",
+      "expr_str": "log((w + 0.1739913864/(w - 0.9849389921)) * (10.9006123 + (u*(63.41728056*u + 114.4033719) + 37.80680934)/(u*(u**2 + -0.005504709779) + 0.0001851317562)))",
+      "expr_raw_str": "log(((((R0 - 0.999575759)/b)**2) + 0.1739913864/((((R0 - 0.999575759)/b)**2) - 0.9849389921)) * (10.9006123 + ((b - 2.567020754)*(63.41728056*(b - 2.567020754) + 114.4033719) + 37.80680934)/((b - 2.567020754)*((b - 2.567020754)**2 + -0.005504709779) + 0.0001851317562)))",
+      "phi_desc": "u = b - 2.567020754 (1 ALU), w = ((R0 - 0.999575759)/b)^2 (6 ALU); Psi: zero-sqrt single-log Cardano-Stieltjes",
+      "alu": 35,
+      "alu_breakdown": {
+        "phi_alu": 7,
+        "sr_alu": 28,
+        "env_alu": 0
+      },
+      "psnr_fp64_db": 92.41,
+      "psnr_fp32_db": 92.41,
+      "fp32_drop_db": -0.0,
+      "linf_fp32": 0.0013334865580745259,
+      "binary32_cert": {
+        "certified": true,
+        "certified_pole_free": true,
+        "certified_radicand_nonneg": true,
+        "certified_log_pos": true,
+        "certified_no_overflow": true,
+        "min_abs_denom": 0.00029971313779242337,
+        "min_radicand": null,
+        "min_log_arg": 16.54582405090332,
+        "max_abs_output": 1022653056.0,
+        "output_range": [
+          2.8061325550079346,
+          20.74567413330078
+        ],
+        "eps_safe": 0.0001,
+        "flt_max": 3.4028235e+38,
+        "ulp_widen": 4,
+        "iv_prec_bits": 24,
+        "n_sub_per_dim": 12,
+        "subboxes_certified": 144,
+        "n_denominators": 2,
+        "n_radicands": 0,
+        "n_log_args": 1,
+        "failure_reason": null
+      },
+      "binary32_cert_raw": {
+        "certified": true,
+        "certified_pole_free": true,
+        "certified_radicand_nonneg": true,
+        "certified_log_pos": true,
+        "certified_no_overflow": true,
+        "min_abs_denom": 0.00029970891773700714,
+        "min_radicand": null,
+        "min_log_arg": 17.819232940673828,
+        "max_abs_output": 12453997568.0,
+        "output_range": [
+          2.880277395248413,
+          23.245315551757812
+        ],
+        "eps_safe": 0.0001,
+        "flt_max": 3.4028235e+38,
+        "ulp_widen": 4,
+        "iv_prec_bits": 24,
+        "n_sub_per_dim": 12,
+        "subboxes_certified": 144,
+        "n_denominators": 4,
+        "n_radicands": 0,
+        "n_log_args": 1,
+        "failure_reason": null
+      },
+      "boundary_safe": true,
+      "eval_both_grids": {
+        "killer_v2_grid": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 92.41,
+          "psnr_fp32_db": 92.41,
+          "rmse_fp64": 0.0004110160188424385,
+          "rmse_fp32": 0.00041095118120691097,
+          "mae_fp64": 0.00036175851485160314,
+          "linf_fp64": 0.0013337740264387499,
+          "linf_fp32": 0.0013334865580745259,
+          "r2_fp64": 1.0,
+          "fp32_drop_db": -0.0
+        },
+        "orig_F5_grid": {
+          "valid": true,
+          "pole_free": true,
+          "safety_note": "ok",
+          "psnr_fp64_db": 92.68,
+          "psnr_fp32_db": 92.68,
+          "rmse_fp64": 0.0004001947100851337,
+          "rmse_fp32": 0.0004002169850518641,
+          "mae_fp64": 0.00034885212314758406,
+          "linf_fp64": 0.002151347083768851,
+          "linf_fp32": 0.002151622623436822,
+          "r2_fp64": 1.0,
+          "fp32_drop_db": 0.0
+        },
+        "boundary_safe_both": true
+      },
+      "source": "Neon+Cardano-Stieltjes m=1 (35 ALU) [Minimax]",
+      "baselines_comparison": {
+        "old_ours_psnr32_db": 69.89,
+        "old_ours_alu": 37,
+        "pysr60_psnr32_db": 74.29,
+        "pysr60_alu": 38,
+        "llm_sr_psnr32_db": 65.74,
+        "classical_psnr32_db": 59.74,
+        "loop32_psnr32_db": 67.37,
+        "loop32_alu": 5280,
+        "gain_vs_old_ours_db": 22.52,
+        "gain_vs_pysr60_db": 18.12,
+        "gain_vs_llmsr_db": 26.67,
+        "gain_vs_classical_db": 32.67,
+        "gain_vs_loop32_db": 25.04,
+        "alu_reduction_vs_loop_x": 150.86
+      },
+      "rounds_log": {
+        "round1a_pysr_B_sec": 38.91,
+        "round1a_n_eqs": 7,
+        "round1b_pysr_P_sec": 40.13,
+        "round1b_n_eqs": 11,
+        "round1b_top_1d_psnr_db": 83.52,
+        "active_added_points": 350,
+        "round2_pysr_P_sec": 45.13,
+        "round2_n_eqs": 12
+      },
+      "pareto_frontier": [
+        {
+          "alu": 34,
+          "source": "Neon+Stieltjes m=3 [1/2] (34 ALU)",
+          "expr_str": "log((w + 0.1540169068/(w - 1.015908299)) * (2.223340929 + (4.222104613*u + 0.3458410854)/(u*(u + 0.006544417201) + -0.04918715193))**3)",
+          "phi_desc": "u = b - 2.373314707 (1 ALU), w = ((R0 - 0.9966602369)/b)^2 (6 ALU); Psi: zero-sqrt single-log Stieltjes m=3",
+          "psnr_fp64_db": 74.86,
+          "psnr_fp32_db": 74.86,
+          "orig_psnr_fp32_db": 75.0,
+          "certified": true
+        },
+        {
+          "alu": 35,
+          "source": "Neon+Cardano-Stieltjes m=1 (35 ALU) [Minimax]",
+          "expr_str": "log((w + 0.1739913864/(w - 0.9849389921)) * (10.9006123 + (u*(63.41728056*u + 114.4033719) + 37.80680934)/(u*(u**2 + -0.005504709779) + 0.0001851317562)))",
+          "phi_desc": "u = b - 2.567020754 (1 ALU), w = ((R0 - 0.999575759)/b)^2 (6 ALU); Psi: zero-sqrt single-log Cardano-Stieltjes",
+          "psnr_fp64_db": 92.41,
+          "psnr_fp32_db": 92.41,
+          "orig_psnr_fp32_db": 92.68,
+          "certified": true
+        },
+        {
+          "alu": 37,
+          "source": "PySR-R1",
+          "expr_str": "log((8.769160402 + (98.71216205 + (31.89173643 + 67.05513662/u)/u)/u)*(w + 0.66679216/(w - 0.3281551827)))",
+          "phi_desc": "u = b - 2.566 (1 ALU), w = ((R0 - 1.0)/b)^2 (6 ALU); Psi: single-log log(B(w)*P(u))",
+          "psnr_fp64_db": 47.52,
+          "psnr_fp32_db": 47.52,
+          "orig_psnr_fp32_db": 49.39,
+          "certified": true
+        },
+        {
+          "alu": 38,
+          "source": "PySR-R2",
+          "expr_str": "log(301.2999015*(w + 94389.04919/(w + 470.5326017))/u**2)",
+          "phi_desc": "u = b - 2.566 (1 ALU), w = ((R0 - 1.0)/b)^2 (6 ALU); Psi: single-log log(B(w)*P(u))",
+          "psnr_fp64_db": 28.2,
+          "psnr_fp32_db": 28.2,
+          "orig_psnr_fp32_db": 26.61,
+          "certified": true
+        }
+      ]
+    }
+  }
+}

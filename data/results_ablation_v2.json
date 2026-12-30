@@ -1,0 +1,4449 @@
+{
+  "experiment": "ablation_suite_v2_zero_contradiction",
+  "timestamp_utc": "2026-12-30T06:27:29Z",
+  "environment": {
+    "python": "3.13.11",
+    "scipy_version": "1.18.1",
+    "numpy_version": "2.5.5"
+  },
+  "iv_delta_gamma_calibration": {
+    "n_valid_proposals": 32,
+    "n_invalid_proposals": 32,
+    "roc_auc": 0.9902,
+    "optimal_threshold_db": 30.61,
+    "optimal_balanced_accuracy_pct": 96.88,
+    "optimal_tpr_pct": 100.0,
+    "optimal_fpr_pct": 6.25,
+    "valid_median_db": 45.74,
+    "valid_mean_db": 51.05,
+    "invalid_median_db": 19.05,
+    "invalid_mean_db": 19.93,
+    "mean_check_time_ms": 2.14,
+    "finite_N_lipschitz_bias_analysis": {
+      "explanation": "Because 1-NN spacing in d-dimensional Phi-space scales as O(N^{-1/d}), finite-N Delta-test RMSE includes an O(L * N^{-1/d}) Lipschitz bias term. Consequently, Eq. 4 acts as a fast (<5 ms) screening proxy with near-perfect valid/invalid separation (ROC-AUC) rather than an asymptotic Bayes ceiling in d>=3.",
+      "per_dim_scaling": {
+        "F1.1": {
+          "dim_phi": 2,
+          "theoretical_1nn_lipschitz_exponent": 0.5,
+          "empirical_decay_exponent": 0.882,
+          "psnr_at_N2000_db": 63.39,
+          "psnr_at_N8000_db": 74.7,
+          "curve": [
+            {
+              "N": 100,
+              "psnr_ceil_db": 39.24,
+              "irred_rmse": 0.00718751761950909
+            },
+            {
+              "N": 250,
+              "psnr_ceil_db": 44.74,
+              "irred_rmse": 0.003812073226257856
+            },
+            {
+              "N": 500,
+              "psnr_ceil_db": 48.53,
+              "irred_rmse": 0.0032684363155113753
+            },
+            {
+              "N": 1000,
+              "psnr_ceil_db": 57.5,
+              "irred_rmse": 0.0011637401726504223
+            },
+            {
+              "N": 2000,
+              "psnr_ceil_db": 63.39,
+              "irred_rmse": 0.0005909663700503765
+            },
+            {
+              "N": 4000,
+              "psnr_ceil_db": 68.26,
+              "irred_rmse": 0.0003446853068808007
+            },
+            {
+              "N": 8000,
+              "psnr_ceil_db": 74.7,
+              "irred_rmse": 0.00016899457982025735
+            }
+          ]
+        },
+        "F2.1": {
+          "dim_phi": 2,
+          "theoretical_1nn_lipschitz_exponent": 0.5,
+          "empirical_decay_exponent": 0.507,
+          "psnr_at_N2000_db": 38.9,
+          "psnr_at_N8000_db": 43.36,
+          "curve": [
+            {
+              "N": 100,
+              "psnr_ceil_db": 24.46,
+              "irred_rmse": 0.29595387894776637
+            },
+            {
+              "N": 250,
+              "psnr_ceil_db": 29.64,
+              "irred_rmse": 0.1629368624720442
+            },
+            {
+              "N": 500,
+              "psnr_ceil_db": 29.38,
+              "irred_rmse": 0.16878554925639933
+            },
+            {
+              "N": 1000,
+              "psnr_ceil_db": 34.04,
+              "irred_rmse": 0.09887153573366941
+            },
+            {
+              "N": 2000,
+              "psnr_ceil_db": 38.9,
+              "irred_rmse": 0.05654104983160914
+            },
+            {
+              "N": 4000,
+              "psnr_ceil_db": 40.94,
+              "irred_rmse": 0.04470339692497287
+            },
+            {
+              "N": 8000,
+              "psnr_ceil_db": 43.36,
+              "irred_rmse": 0.033827092911509565
+            }
+          ]
+        },
+        "F5.3": {
+          "dim_phi": 2,
+          "theoretical_1nn_lipschitz_exponent": 0.5,
+          "empirical_decay_exponent": 0.453,
+          "psnr_at_N2000_db": 35.24,
+          "psnr_at_N8000_db": 41.28,
+          "curve": [
+            {
+              "N": 100,
+              "psnr_ceil_db": 22.31,
+              "irred_rmse": 1.150741813062529
+            },
+            {
+              "N": 250,
+              "psnr_ceil_db": 27.53,
+              "irred_rmse": 0.701597794185096
+            },
+            {
+              "N": 500,
+              "psnr_ceil_db": 29.5,
+              "irred_rmse": 0.5646013399692431
+            },
+            {
+              "N": 1000,
+              "psnr_ceil_db": 32.38,
+              "irred_rmse": 0.4089999843455461
+            },
+            {
+              "N": 2000,
+              "psnr_ceil_db": 35.24,
+              "irred_rmse": 0.2956194777256027
+            },
+            {
+              "N": 4000,
+              "psnr_ceil_db": 37.94,
+              "irred_rmse": 0.21829472312762765
+            },
+            {
+              "N": 8000,
+              "psnr_ceil_db": 41.28,
+              "irred_rmse": 0.14990939565684008
+            }
+          ]
+        },
+        "F3.1": {
+          "dim_phi": 3,
+          "theoretical_1nn_lipschitz_exponent": 0.333,
+          "empirical_decay_exponent": 0.292,
+          "psnr_at_N2000_db": 46.9,
+          "psnr_at_N8000_db": 50.64,
+          "curve": [
+            {
+              "N": 100,
+              "psnr_ceil_db": 34.3,
+              "irred_rmse": 4.438786317211745e-05
+            },
+            {
+              "N": 250,
+              "psnr_ceil_db": 36.6,
+              "irred_rmse": 3.417214916238542e-05
+            },
+            {
+              "N": 500,
+              "psnr_ceil_db": 40.4,
+              "irred_rmse": 4.500449584758998e-05
+            },
+            {
+              "N": 1000,
+              "psnr_ceil_db": 42.95,
+              "irred_rmse": 3.354615878348804e-05
+            },
+            {
+              "N": 2000,
+              "psnr_ceil_db": 46.9,
+              "irred_rmse": 2.1297420745068302e-05
+            },
+            {
+              "N": 4000,
+              "psnr_ceil_db": 50.09,
+              "irred_rmse": 1.4751677337116127e-05
+            },
+            {
+              "N": 8000,
+              "psnr_ceil_db": 50.64,
+              "irred_rmse": 1.3854292808296327e-05
+            }
+          ]
+        },
+        "F7.1": {
+          "dim_phi": 4,
+          "theoretical_1nn_lipschitz_exponent": 0.25,
+          "empirical_decay_exponent": 0.34,
+          "psnr_at_N2000_db": 37.02,
+          "psnr_at_N8000_db": 41.2,
+          "curve": [
+            {
+              "N": 100,
+              "psnr_ceil_db": 28.42,
+              "irred_rmse": 0.02141520814145403
+            },
+            {
+              "N": 250,
+              "psnr_ceil_db": 29.92,
+              "irred_rmse": 0.018032282162127513
+            },
+            {
+              "N": 500,
+              "psnr_ceil_db": 32.23,
+              "irred_rmse": 0.013956979368588694
+            },
+            {
+              "N": 1000,
+              "psnr_ceil_db": 34.49,
+              "irred_rmse": 0.01076257233126804
+            },
+            {
+              "N": 2000,
+              "psnr_ceil_db": 37.02,
+              "irred_rmse": 0.008067275481856923
+            },
+            {
+              "N": 4000,
+              "psnr_ceil_db": 39.07,
+              "irred_rmse": 0.006369720716919836
+            },
+            {
+              "N": 8000,
+              "psnr_ceil_db": 41.2,
+              "irred_rmse": 0.0052553783867807045
+            }
+          ]
+        },
+        "F6.4": {
+          "dim_phi": 5,
+          "theoretical_1nn_lipschitz_exponent": 0.2,
+          "empirical_decay_exponent": -0.022,
+          "psnr_at_N2000_db": 38.38,
+          "psnr_at_N8000_db": 43.04,
+          "curve": [
+            {
+              "N": 100,
+              "psnr_ceil_db": 29.88,
+              "irred_rmse": 0.00685097319402714
+            },
+            {
+              "N": 250,
+              "psnr_ceil_db": 28.81,
+              "irred_rmse": 0.0077626554307529865
+            },
+            {
+              "N": 500,
+              "psnr_ceil_db": 34.06,
+              "irred_rmse": 0.004242634220214922
+            },
+            {
+              "N": 1000,
+              "psnr_ceil_db": 35.15,
+              "irred_rmse": 0.0049843101095967705
+            },
+            {
+              "N": 2000,
+              "psnr_ceil_db": 38.38,
+              "irred_rmse": 0.004157671280246692
+            },
+            {
+              "N": 4000,
+              "psnr_ceil_db": 39.7,
+              "irred_rmse": 0.003572258350394022
+            },
+            {
+              "N": 8000,
+              "psnr_ceil_db": 43.04,
+              "irred_rmse": 0.013688306366991134
+            }
+          ]
+        }
+      }
+    },
+    "per_kernel": {
+      "F1.1": {
+        "task_id": "F1.1",
+        "domain": "Wave Dispersion",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 61.27,
+        "invalid_psnr_ceil_db": 13.76,
+        "invalid_reason": "false_grouping_w*h",
+        "gap_db": 47.51,
+        "check_time_ms": 2.14
+      },
+      "F1.2": {
+        "task_id": "F1.2",
+        "domain": "Wave Dispersion",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 69.49,
+        "invalid_psnr_ceil_db": 15.84,
+        "invalid_reason": "false_grouping_w*h",
+        "gap_db": 53.65,
+        "check_time_ms": 1.3
+      },
+      "F1.3": {
+        "task_id": "F1.3",
+        "domain": "Wave Dispersion",
+        "dim_phi": 3,
+        "valid_psnr_ceil_db": 44.66,
+        "invalid_psnr_ceil_db": 19.33,
+        "invalid_reason": "omits_Bo_capillary",
+        "gap_db": 25.33,
+        "check_time_ms": 2.3
+      },
+      "F1.4": {
+        "task_id": "F1.4",
+        "domain": "Wave Dispersion",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 64.74,
+        "invalid_psnr_ceil_db": 18.77,
+        "invalid_reason": "false_grouping_w*h",
+        "gap_db": 45.97,
+        "check_time_ms": 1.73
+      },
+      "F2.1": {
+        "task_id": "F2.1",
+        "domain": "Interface Optics",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 39.8,
+        "invalid_psnr_ceil_db": 16.03,
+        "invalid_reason": "omits_alpha_depth_ratio",
+        "gap_db": 23.77,
+        "check_time_ms": 2.28
+      },
+      "F2.2": {
+        "task_id": "F2.2",
+        "domain": "Interface Optics",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 37.98,
+        "invalid_psnr_ceil_db": 15.36,
+        "invalid_reason": "omits_alpha_depth_ratio",
+        "gap_db": 22.62,
+        "check_time_ms": 2.08
+      },
+      "F2.3": {
+        "task_id": "F2.3",
+        "domain": "Interface Optics",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 45.27,
+        "invalid_psnr_ceil_db": 23.25,
+        "invalid_reason": "omits_eta_index",
+        "gap_db": 22.02,
+        "check_time_ms": 2.06
+      },
+      "F2.4": {
+        "task_id": "F2.4",
+        "domain": "Interface Optics",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 33.07,
+        "invalid_psnr_ceil_db": 25.96,
+        "invalid_reason": "omits_eta_fresnel",
+        "gap_db": 7.11,
+        "check_time_ms": 2.16
+      },
+      "F3.1": {
+        "task_id": "F3.1",
+        "domain": "Atmospheric Sky",
+        "dim_phi": 3,
+        "valid_psnr_ceil_db": 45.1,
+        "invalid_psnr_ceil_db": 21.31,
+        "invalid_reason": "flat_earth_mu_only",
+        "gap_db": 23.79,
+        "check_time_ms": 2.21
+      },
+      "F3.2": {
+        "task_id": "F3.2",
+        "domain": "Atmospheric Sky",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 33.84,
+        "invalid_psnr_ceil_db": 24.74,
+        "invalid_reason": "omits_curvature_X",
+        "gap_db": 9.1,
+        "check_time_ms": 2.21
+      },
+      "F3.3": {
+        "task_id": "F3.3",
+        "domain": "Atmospheric Sky",
+        "dim_phi": 4,
+        "valid_psnr_ceil_db": 32.66,
+        "invalid_psnr_ceil_db": 18.23,
+        "invalid_reason": "omits_altitude_h0",
+        "gap_db": 14.43,
+        "check_time_ms": 3.81
+      },
+      "F3.4": {
+        "task_id": "F3.4",
+        "domain": "Atmospheric Sky",
+        "dim_phi": 3,
+        "valid_psnr_ceil_db": 46.27,
+        "invalid_psnr_ceil_db": 20.12,
+        "invalid_reason": "omits_uAur_mix",
+        "gap_db": 26.15,
+        "check_time_ms": 2.4
+      },
+      "F4.1": {
+        "task_id": "F4.1",
+        "domain": "Thermal Planck",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 70.0,
+        "invalid_psnr_ceil_db": 9.73,
+        "invalid_reason": "non_injective_folding",
+        "gap_db": 60.27,
+        "check_time_ms": 1.2
+      },
+      "F4.2": {
+        "task_id": "F4.2",
+        "domain": "Thermal Planck",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 70.65,
+        "invalid_psnr_ceil_db": 11.44,
+        "invalid_reason": "non_injective_folding",
+        "gap_db": 59.21,
+        "check_time_ms": 1.74
+      },
+      "F4.3": {
+        "task_id": "F4.3",
+        "domain": "Thermal Planck",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 71.91,
+        "invalid_psnr_ceil_db": 11.32,
+        "invalid_reason": "non_injective_folding",
+        "gap_db": 60.59,
+        "check_time_ms": 1.39
+      },
+      "F4.4": {
+        "task_id": "F4.4",
+        "domain": "Thermal Planck",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 50.44,
+        "invalid_psnr_ceil_db": 18.64,
+        "invalid_reason": "omits_doppler_g",
+        "gap_db": 31.8,
+        "check_time_ms": 2.16
+      },
+      "F5.1": {
+        "task_id": "F5.1",
+        "domain": "Photon Geodesics",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 71.27,
+        "invalid_psnr_ceil_db": 21.49,
+        "invalid_reason": "non_monotonic_collapse",
+        "gap_db": 49.78,
+        "check_time_ms": 1.44
+      },
+      "F5.2": {
+        "task_id": "F5.2",
+        "domain": "Photon Geodesics",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 71.31,
+        "invalid_psnr_ceil_db": 15.82,
+        "invalid_reason": "non_monotonic_collapse",
+        "gap_db": 55.49,
+        "check_time_ms": 1.59
+      },
+      "F5.3": {
+        "task_id": "F5.3",
+        "domain": "Photon Geodesics",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 35.82,
+        "invalid_psnr_ceil_db": 25.19,
+        "invalid_reason": "omits_observer_R0",
+        "gap_db": 10.63,
+        "check_time_ms": 2.18
+      },
+      "F5.4": {
+        "task_id": "F5.4",
+        "domain": "Photon Geodesics",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 41.33,
+        "invalid_psnr_ceil_db": 14.38,
+        "invalid_reason": "omits_r_emit",
+        "gap_db": 26.95,
+        "check_time_ms": 2.31
+      },
+      "F6.1": {
+        "task_id": "F6.1",
+        "domain": "Ocean Spectra",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 70.31,
+        "invalid_psnr_ceil_db": 24.83,
+        "invalid_reason": "omits_jonswap_gamma",
+        "gap_db": 45.48,
+        "check_time_ms": 1.47
+      },
+      "F6.2": {
+        "task_id": "F6.2",
+        "domain": "Ocean Spectra",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 70.66,
+        "invalid_psnr_ceil_db": 30.55,
+        "invalid_reason": "omits_jonswap_gamma",
+        "gap_db": 40.11,
+        "check_time_ms": 1.52
+      },
+      "F6.3": {
+        "task_id": "F6.3",
+        "domain": "Ocean Spectra",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 66.89,
+        "invalid_psnr_ceil_db": 21.64,
+        "invalid_reason": "omits_offset_b",
+        "gap_db": 45.25,
+        "check_time_ms": 1.48
+      },
+      "F6.4": {
+        "task_id": "F6.4",
+        "domain": "Ocean Spectra",
+        "dim_phi": 5,
+        "valid_psnr_ceil_db": 35.62,
+        "invalid_psnr_ceil_db": 36.47,
+        "invalid_reason": "omits_asymmetry_g",
+        "gap_db": -0.85,
+        "check_time_ms": 3.38
+      },
+      "F7.1": {
+        "task_id": "F7.1",
+        "domain": "Drag Ballistics",
+        "dim_phi": 4,
+        "valid_psnr_ceil_db": 36.66,
+        "invalid_psnr_ceil_db": 23.35,
+        "invalid_reason": "omits_gravity_and_pitch",
+        "gap_db": 13.31,
+        "check_time_ms": 2.81
+      },
+      "F7.2": {
+        "task_id": "F7.2",
+        "domain": "Drag Ballistics",
+        "dim_phi": 4,
+        "valid_psnr_ceil_db": 35.71,
+        "invalid_psnr_ceil_db": 21.48,
+        "invalid_reason": "omits_gravity_and_pitch",
+        "gap_db": 14.23,
+        "check_time_ms": 2.93
+      },
+      "F7.3": {
+        "task_id": "F7.3",
+        "domain": "Drag Ballistics",
+        "dim_phi": 4,
+        "valid_psnr_ceil_db": 33.56,
+        "invalid_psnr_ceil_db": 21.25,
+        "invalid_reason": "omits_gravity_and_pitch",
+        "gap_db": 12.31,
+        "check_time_ms": 3.24
+      },
+      "F7.4": {
+        "task_id": "F7.4",
+        "domain": "Drag Ballistics",
+        "dim_phi": 4,
+        "valid_psnr_ceil_db": 35.21,
+        "invalid_psnr_ceil_db": 14.89,
+        "invalid_reason": "omits_elevation_sigma",
+        "gap_db": 20.32,
+        "check_time_ms": 3.13
+      },
+      "F8.1": {
+        "task_id": "F8.1",
+        "domain": "Orbital Fresnel",
+        "dim_phi": 2,
+        "valid_psnr_ceil_db": 46.21,
+        "invalid_psnr_ceil_db": 17.2,
+        "invalid_reason": "omits_e_sinM",
+        "gap_db": 29.01,
+        "check_time_ms": 2.26
+      },
+      "F8.2": {
+        "task_id": "F8.2",
+        "domain": "Orbital Fresnel",
+        "dim_phi": 4,
+        "valid_psnr_ceil_db": 42.68,
+        "invalid_psnr_ceil_db": 33.2,
+        "invalid_reason": "omits_eccentricity_v",
+        "gap_db": 9.48,
+        "check_time_ms": 2.56
+      },
+      "F8.3": {
+        "task_id": "F8.3",
+        "domain": "Orbital Fresnel",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 61.72,
+        "invalid_psnr_ceil_db": 14.67,
+        "invalid_reason": "non_injective_sin_x",
+        "gap_db": 47.05,
+        "check_time_ms": 1.54
+      },
+      "F8.4": {
+        "task_id": "F8.4",
+        "domain": "Orbital Fresnel",
+        "dim_phi": 1,
+        "valid_psnr_ceil_db": 61.62,
+        "invalid_psnr_ceil_db": 17.6,
+        "invalid_reason": "non_injective_sin_x",
+        "gap_db": 44.02,
+        "check_time_ms": 1.56
+      }
+    },
+    "elapsed_sec": 0.93
+  },
+  "ii_zero_oracle_active_sampling": {
+    "tasks": [
+      "F2.1",
+      "F3.1",
+      "F5.1",
+      "F5.3",
+      "F7.1",
+      "F7.2"
+    ],
+    "budgets": [
+      60,
+      120,
+      240,
+      480
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "summary_by_budget": {
+      "60": {
+        "uniform": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.242,
+            "ci95": 0.074,
+            "std": 0.085,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 43.977,
+            "ci95": 3.383,
+            "std": 3.86,
+            "n": 5
+          },
+          "mean_test_psnr_db": 63.51,
+          "oracle_calls_exact": 60
+        },
+        "sobol_chebyshev": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.135,
+            "ci95": 0.023,
+            "std": 0.026,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 48.571,
+            "ci95": 1.382,
+            "std": 1.576,
+            "n": 5
+          },
+          "mean_test_psnr_db": 64.09,
+          "oracle_calls_exact": 60
+        },
+        "active_committee": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.116,
+            "ci95": 0.021,
+            "std": 0.024,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 49.891,
+            "ci95": 1.483,
+            "std": 1.692,
+            "n": 5
+          },
+          "mean_test_psnr_db": 66.89,
+          "oracle_calls_exact": 60
+        }
+      },
+      "120": {
+        "uniform": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.211,
+            "ci95": 0.046,
+            "std": 0.053,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 44.808,
+            "ci95": 1.883,
+            "std": 2.148,
+            "n": 5
+          },
+          "mean_test_psnr_db": 65.67,
+          "oracle_calls_exact": 120
+        },
+        "sobol_chebyshev": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.097,
+            "ci95": 0.03,
+            "std": 0.035,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 51.913,
+            "ci95": 3.187,
+            "std": 3.636,
+            "n": 5
+          },
+          "mean_test_psnr_db": 66.98,
+          "oracle_calls_exact": 120
+        },
+        "active_committee": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.087,
+            "ci95": 0.01,
+            "std": 0.012,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 52.385,
+            "ci95": 1.088,
+            "std": 1.241,
+            "n": 5
+          },
+          "mean_test_psnr_db": 67.91,
+          "oracle_calls_exact": 120
+        }
+      },
+      "240": {
+        "uniform": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.211,
+            "ci95": 0.064,
+            "std": 0.073,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 45.048,
+            "ci95": 2.801,
+            "std": 3.195,
+            "n": 5
+          },
+          "mean_test_psnr_db": 66.79,
+          "oracle_calls_exact": 240
+        },
+        "sobol_chebyshev": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.109,
+            "ci95": 0.02,
+            "std": 0.023,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 50.454,
+            "ci95": 1.712,
+            "std": 1.953,
+            "n": 5
+          },
+          "mean_test_psnr_db": 65.29,
+          "oracle_calls_exact": 240
+        },
+        "active_committee": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.094,
+            "ci95": 0.014,
+            "std": 0.016,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 51.728,
+            "ci95": 1.463,
+            "std": 1.669,
+            "n": 5
+          },
+          "mean_test_psnr_db": 68.43,
+          "oracle_calls_exact": 240
+        }
+      },
+      "480": {
+        "uniform": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.158,
+            "ci95": 0.029,
+            "std": 0.034,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 47.234,
+            "ci95": 1.6,
+            "std": 1.825,
+            "n": 5
+          },
+          "mean_test_psnr_db": 67.37,
+          "oracle_calls_exact": 480
+        },
+        "sobol_chebyshev": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.117,
+            "ci95": 0.017,
+            "std": 0.019,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 49.827,
+            "ci95": 1.262,
+            "std": 1.44,
+            "n": 5
+          },
+          "mean_test_psnr_db": 65.35,
+          "oracle_calls_exact": 480
+        },
+        "active_committee": {
+          "geo_mean_boundary_linf": {
+            "mean": 0.098,
+            "ci95": 0.017,
+            "std": 0.019,
+            "n": 5
+          },
+          "mean_boundary_fidelity_db": {
+            "mean": 51.334,
+            "ci95": 1.514,
+            "std": 1.728,
+            "n": 5
+          },
+          "mean_test_psnr_db": 68.92,
+          "oracle_calls_exact": 480
+        }
+      }
+    },
+    "oracle_savings": {
+      "uniform_480_boundary_fidelity_db": 47.234,
+      "sobol_480_boundary_fidelity_db": 49.827,
+      "active_480_boundary_fidelity_db": 51.334,
+      "active_min_budget_matching_uniform_480": 60,
+      "active_min_budget_matching_sobol_480": 60,
+      "oracle_calls_saved_vs_uniform_480": 420,
+      "oracle_reduction_factor_vs_uniform_480_x": 8.0,
+      "oracle_wall_clock_saved_ms_across_6_tasks": 4.79,
+      "zero_oracle_pool_calls_verified": true,
+      "clean_l2_polish_no_l4_verified": true
+    },
+    "per_task": {
+      "F2.1": {
+        "task_id": "F2.1",
+        "span": 11.92932,
+        "budgets": {
+          "60": {
+            "uniform": {
+              "mean_boundary_linf": 0.007438,
+              "geo_mean_boundary_linf": 0.005721,
+              "boundary_fidelity_db": {
+                "mean": 66.382,
+                "ci95": 6.006,
+                "std": 6.852,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 60.31,
+                "ci95": 4.833,
+                "std": 5.514,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.003163,
+                0.009592,
+                0.017515,
+                0.002797,
+                0.004125
+              ],
+              "seed_bfids_db": [
+                71.53,
+                61.894,
+                56.664,
+                72.6,
+                69.224
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.002517,
+              "geo_mean_boundary_linf": 0.00229,
+              "boundary_fidelity_db": {
+                "mean": 74.335,
+                "ci95": 3.459,
+                "std": 3.946,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 53.694,
+                "ci95": 4.214,
+                "std": 4.808,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.00194,
+                0.004951,
+                0.002362,
+                0.001636,
+                0.001698
+              ],
+              "seed_bfids_db": [
+                75.778,
+                67.639,
+                74.065,
+                77.258,
+                76.933
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.002906,
+              "geo_mean_boundary_linf": 0.002874,
+              "boundary_fidelity_db": {
+                "mean": 72.363,
+                "ci95": 1.273,
+                "std": 1.452,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 60.315,
+                "ci95": 3.647,
+                "std": 4.16,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.003247,
+                0.002427,
+                0.003061,
+                0.003411,
+                0.002383
+              ],
+              "seed_bfids_db": [
+                71.302,
+                73.832,
+                71.816,
+                70.876,
+                73.989
+              ]
+            }
+          },
+          "120": {
+            "uniform": {
+              "mean_boundary_linf": 0.003548,
+              "geo_mean_boundary_linf": 0.003374,
+              "boundary_fidelity_db": {
+                "mean": 70.968,
+                "ci95": 2.574,
+                "std": 2.937,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 61.591,
+                "ci95": 2.263,
+                "std": 2.582,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.003647,
+                0.00284,
+                0.002671,
+                0.005906,
+                0.002676
+              ],
+              "seed_bfids_db": [
+                70.293,
+                72.465,
+                72.997,
+                66.106,
+                72.981
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.002375,
+              "geo_mean_boundary_linf": 0.002356,
+              "boundary_fidelity_db": {
+                "mean": 74.088,
+                "ci95": 1.083,
+                "std": 1.236,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 52.49,
+                "ci95": 2.399,
+                "std": 2.737,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.002361,
+                0.002648,
+                0.002337,
+                0.002655,
+                0.001872
+              ],
+              "seed_bfids_db": [
+                74.071,
+                73.074,
+                74.157,
+                73.052,
+                76.088
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.002883,
+              "geo_mean_boundary_linf": 0.002849,
+              "boundary_fidelity_db": {
+                "mean": 72.438,
+                "ci95": 1.31,
+                "std": 1.495,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 61.914,
+                "ci95": 2.38,
+                "std": 2.715,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.003207,
+                0.003485,
+                0.002336,
+                0.002941,
+                0.002444
+              ],
+              "seed_bfids_db": [
+                71.411,
+                70.688,
+                74.162,
+                72.162,
+                73.769
+              ]
+            }
+          },
+          "240": {
+            "uniform": {
+              "mean_boundary_linf": 0.003254,
+              "geo_mean_boundary_linf": 0.003166,
+              "boundary_fidelity_db": {
+                "mean": 71.522,
+                "ci95": 1.988,
+                "std": 2.268,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 62.078,
+                "ci95": 3.676,
+                "std": 4.193,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.003183,
+                0.004435,
+                0.003738,
+                0.002537,
+                0.002376
+              ],
+              "seed_bfids_db": [
+                71.476,
+                68.594,
+                70.079,
+                73.446,
+                74.014
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.002339,
+              "geo_mean_boundary_linf": 0.002338,
+              "boundary_fidelity_db": {
+                "mean": 74.155,
+                "ci95": 0.3,
+                "std": 0.342,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 54.467,
+                "ci95": 1.09,
+                "std": 1.244,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.002367,
+                0.002449,
+                0.002263,
+                0.002228,
+                0.002391
+              ],
+              "seed_bfids_db": [
+                74.05,
+                73.753,
+                74.439,
+                74.575,
+                73.96
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.003229,
+              "geo_mean_boundary_linf": 0.003226,
+              "boundary_fidelity_db": {
+                "mean": 71.358,
+                "ci95": 0.355,
+                "std": 0.405,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 63.178,
+                "ci95": 1.618,
+                "std": 1.846,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.003016,
+                0.003418,
+                0.003279,
+                0.003269,
+                0.003164
+              ],
+              "seed_bfids_db": [
+                71.944,
+                70.858,
+                71.217,
+                71.244,
+                71.528
+              ]
+            }
+          },
+          "480": {
+            "uniform": {
+              "mean_boundary_linf": 0.003298,
+              "geo_mean_boundary_linf": 0.00325,
+              "boundary_fidelity_db": {
+                "mean": 71.294,
+                "ci95": 1.454,
+                "std": 1.658,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 62.408,
+                "ci95": 1.994,
+                "std": 2.275,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.00322,
+                0.002625,
+                0.004091,
+                0.003777,
+                0.002778
+              ],
+              "seed_bfids_db": [
+                71.375,
+                73.15,
+                69.296,
+                69.99,
+                72.658
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.002492,
+              "geo_mean_boundary_linf": 0.002485,
+              "boundary_fidelity_db": {
+                "mean": 73.625,
+                "ci95": 0.625,
+                "std": 0.713,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 55.649,
+                "ci95": 3.54,
+                "std": 4.038,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.002454,
+                0.00229,
+                0.00261,
+                0.00232,
+                0.002786
+              ],
+              "seed_bfids_db": [
+                73.733,
+                74.334,
+                73.199,
+                74.223,
+                72.634
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.003188,
+              "geo_mean_boundary_linf": 0.003184,
+              "boundary_fidelity_db": {
+                "mean": 71.472,
+                "ci95": 0.399,
+                "std": 0.456,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 65.109,
+                "ci95": 1.871,
+                "std": 2.135,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.003462,
+                0.003162,
+                0.003041,
+                0.003219,
+                0.003056
+              ],
+              "seed_bfids_db": [
+                70.745,
+                71.534,
+                71.873,
+                71.378,
+                71.83
+              ]
+            }
+          }
+        }
+      },
+      "F3.1": {
+        "task_id": "F3.1",
+        "span": 673.60122,
+        "budgets": {
+          "60": {
+            "uniform": {
+              "mean_boundary_linf": 0.000577,
+              "geo_mean_boundary_linf": 0.000543,
+              "boundary_fidelity_db": {
+                "mean": 121.874,
+                "ci95": 2.965,
+                "std": 3.383,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 144.047,
+                "ci95": 1.754,
+                "std": 2.001,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.000937,
+                0.000333,
+                0.000573,
+                0.000612,
+                0.000431
+              ],
+              "seed_bfids_db": [
+                117.135,
+                126.121,
+                121.402,
+                120.84,
+                123.873
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.000687,
+              "geo_mean_boundary_linf": 0.000613,
+              "boundary_fidelity_db": {
+                "mean": 120.824,
+                "ci95": 4.193,
+                "std": 4.784,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 144.017,
+                "ci95": 2.026,
+                "std": 2.312,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.000557,
+                0.000546,
+                0.000278,
+                0.001207,
+                0.000847
+              ],
+              "seed_bfids_db": [
+                121.652,
+                121.817,
+                127.702,
+                114.936,
+                118.015
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.000705,
+              "geo_mean_boundary_linf": 0.00067,
+              "boundary_fidelity_db": {
+                "mean": 120.044,
+                "ci95": 2.888,
+                "std": 3.295,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 143.757,
+                "ci95": 0.78,
+                "std": 0.89,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.000584,
+                0.000365,
+                0.000854,
+                0.000864,
+                0.000861
+              ],
+              "seed_bfids_db": [
+                121.244,
+                125.33,
+                117.942,
+                117.835,
+                117.868
+              ]
+            }
+          },
+          "120": {
+            "uniform": {
+              "mean_boundary_linf": 0.000412,
+              "geo_mean_boundary_linf": 0.0004,
+              "boundary_fidelity_db": {
+                "mean": 124.525,
+                "ci95": 2.022,
+                "std": 2.307,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 145.61,
+                "ci95": 1.28,
+                "std": 1.46,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.00036,
+                0.000318,
+                0.000508,
+                0.000555,
+                0.000317
+              ],
+              "seed_bfids_db": [
+                125.441,
+                126.522,
+                122.447,
+                121.68,
+                126.538
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.00036,
+              "geo_mean_boundary_linf": 0.00036,
+              "boundary_fidelity_db": {
+                "mean": 125.447,
+                "ci95": 0.504,
+                "std": 0.575,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 146.254,
+                "ci95": 0.408,
+                "std": 0.465,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.000381,
+                0.000377,
+                0.000364,
+                0.000357,
+                0.000323
+              ],
+              "seed_bfids_db": [
+                124.939,
+                125.033,
+                125.354,
+                125.524,
+                126.385
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.000405,
+              "geo_mean_boundary_linf": 0.0004,
+              "boundary_fidelity_db": {
+                "mean": 124.519,
+                "ci95": 1.329,
+                "std": 1.516,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 146.536,
+                "ci95": 0.576,
+                "std": 0.657,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.000365,
+                0.000412,
+                0.00052,
+                0.000405,
+                0.000325
+              ],
+              "seed_bfids_db": [
+                125.327,
+                124.269,
+                122.245,
+                124.419,
+                126.334
+              ]
+            }
+          },
+          "240": {
+            "uniform": {
+              "mean_boundary_linf": 0.000477,
+              "geo_mean_boundary_linf": 0.000421,
+              "boundary_fidelity_db": {
+                "mean": 124.08,
+                "ci95": 3.878,
+                "std": 4.424,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 145.979,
+                "ci95": 1.779,
+                "std": 2.03,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.000352,
+                0.000312,
+                0.00031,
+                0.000377,
+                0.001035
+              ],
+              "seed_bfids_db": [
+                125.635,
+                126.691,
+                126.748,
+                125.052,
+                116.271
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.000277,
+              "geo_mean_boundary_linf": 0.000274,
+              "boundary_fidelity_db": {
+                "mean": 127.817,
+                "ci95": 1.182,
+                "std": 1.349,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 147.548,
+                "ci95": 0.107,
+                "std": 0.122,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.000242,
+                0.000245,
+                0.000356,
+                0.00027,
+                0.000271
+              ],
+              "seed_bfids_db": [
+                128.905,
+                128.773,
+                125.548,
+                127.952,
+                127.907
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.000396,
+              "geo_mean_boundary_linf": 0.000388,
+              "boundary_fidelity_db": {
+                "mean": 124.786,
+                "ci95": 1.664,
+                "std": 1.898,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 147.007,
+                "ci95": 0.681,
+                "std": 0.777,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.000357,
+                0.000537,
+                0.000434,
+                0.00031,
+                0.000342
+              ],
+              "seed_bfids_db": [
+                125.517,
+                121.975,
+                123.808,
+                126.732,
+                125.895
+              ]
+            }
+          },
+          "480": {
+            "uniform": {
+              "mean_boundary_linf": 0.000491,
+              "geo_mean_boundary_linf": 0.000457,
+              "boundary_fidelity_db": {
+                "mean": 123.372,
+                "ci95": 3.207,
+                "std": 3.659,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 146.248,
+                "ci95": 0.864,
+                "std": 0.986,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.000591,
+                0.000425,
+                0.000325,
+                0.000298,
+                0.000818
+              ],
+              "seed_bfids_db": [
+                121.134,
+                123.999,
+                126.331,
+                127.084,
+                118.311
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.000275,
+              "geo_mean_boundary_linf": 0.000273,
+              "boundary_fidelity_db": {
+                "mean": 127.843,
+                "ci95": 1.092,
+                "std": 1.246,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 147.599,
+                "ci95": 0.195,
+                "std": 0.223,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.000255,
+                0.00035,
+                0.000252,
+                0.000271,
+                0.000249
+              ],
+              "seed_bfids_db": [
+                128.452,
+                125.675,
+                128.538,
+                127.897,
+                128.65
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.000411,
+              "geo_mean_boundary_linf": 0.000407,
+              "boundary_fidelity_db": {
+                "mean": 124.372,
+                "ci95": 1.157,
+                "std": 1.32,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 147.24,
+                "ci95": 0.329,
+                "std": 0.376,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.0005,
+                0.000454,
+                0.000346,
+                0.00037,
+                0.000385
+              ],
+              "seed_bfids_db": [
+                122.596,
+                123.418,
+                125.776,
+                125.201,
+                124.869
+              ]
+            }
+          }
+        }
+      },
+      "F5.1": {
+        "task_id": "F5.1",
+        "span": 3.74383,
+        "budgets": {
+          "60": {
+            "uniform": {
+              "mean_boundary_linf": 0.726481,
+              "geo_mean_boundary_linf": 0.090026,
+              "boundary_fidelity_db": {
+                "mean": 32.379,
+                "ci95": 17.477,
+                "std": 19.938,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 54.491,
+                "ci95": 12.5,
+                "std": 14.26,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.071412,
+                3.423463,
+                0.080359,
+                0.005867,
+                0.051302
+              ],
+              "seed_bfids_db": [
+                34.391,
+                0.777,
+                33.366,
+                56.098,
+                37.264
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.038867,
+              "geo_mean_boundary_linf": 0.036032,
+              "boundary_fidelity_db": {
+                "mean": 40.333,
+                "ci95": 3.685,
+                "std": 4.204,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 61.773,
+                "ci95": 6.195,
+                "std": 7.067,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.043661,
+                0.015334,
+                0.050334,
+                0.040446,
+                0.044557
+              ],
+              "seed_bfids_db": [
+                38.664,
+                47.753,
+                37.429,
+                39.329,
+                38.488
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.071109,
+              "geo_mean_boundary_linf": 0.048847,
+              "boundary_fidelity_db": {
+                "mean": 37.69,
+                "ci95": 6.587,
+                "std": 7.515,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 57.351,
+                "ci95": 3.602,
+                "std": 4.109,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.023341,
+                0.033742,
+                0.217961,
+                0.039876,
+                0.040624
+              ],
+              "seed_bfids_db": [
+                44.104,
+                40.903,
+                24.699,
+                39.452,
+                39.291
+              ]
+            }
+          },
+          "120": {
+            "uniform": {
+              "mean_boundary_linf": 0.52018,
+              "geo_mean_boundary_linf": 0.125483,
+              "boundary_fidelity_db": {
+                "mean": 29.495,
+                "ci95": 13.716,
+                "std": 15.647,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 60.141,
+                "ci95": 12.342,
+                "std": 14.08,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.016366,
+                2.296448,
+                0.125854,
+                0.082703,
+                0.07953
+              ],
+              "seed_bfids_db": [
+                47.187,
+                4.245,
+                29.469,
+                33.116,
+                33.456
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.017464,
+              "geo_mean_boundary_linf": 0.006746,
+              "boundary_fidelity_db": {
+                "mean": 54.886,
+                "ci95": 12.899,
+                "std": 14.715,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 72.795,
+                "ci95": 14.028,
+                "std": 16.004,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.02499,
+                0.004456,
+                0.000803,
+                0.002883,
+                0.054188
+              ],
+              "seed_bfids_db": [
+                43.511,
+                58.487,
+                73.373,
+                62.269,
+                36.788
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.028067,
+              "geo_mean_boundary_linf": 0.022629,
+              "boundary_fidelity_db": {
+                "mean": 44.373,
+                "ci95": 6.766,
+                "std": 7.719,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 61.705,
+                "ci95": 8.875,
+                "std": 10.125,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.040355,
+                0.004751,
+                0.037491,
+                0.026036,
+                0.031704
+              ],
+              "seed_bfids_db": [
+                39.348,
+                57.93,
+                39.988,
+                43.155,
+                41.444
+              ]
+            }
+          },
+          "240": {
+            "uniform": {
+              "mean_boundary_linf": 0.739824,
+              "geo_mean_boundary_linf": 0.157563,
+              "boundary_fidelity_db": {
+                "mean": 27.517,
+                "ci95": 17.542,
+                "std": 20.013,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 64.858,
+                "ci95": 7.288,
+                "std": 8.314,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                2.98984,
+                0.005744,
+                0.128738,
+                0.484052,
+                0.090747
+              ],
+              "seed_bfids_db": [
+                1.953,
+                56.283,
+                29.272,
+                17.768,
+                32.31
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.023317,
+              "geo_mean_boundary_linf": 0.019324,
+              "boundary_fidelity_db": {
+                "mean": 45.744,
+                "ci95": 6.309,
+                "std": 7.198,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 61.879,
+                "ci95": 9.089,
+                "std": 10.369,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.030021,
+                0.024468,
+                0.004424,
+                0.027363,
+                0.030308
+              ],
+              "seed_bfids_db": [
+                41.918,
+                43.694,
+                58.551,
+                42.723,
+                41.835
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.0312,
+              "geo_mean_boundary_linf": 0.030398,
+              "boundary_fidelity_db": {
+                "mean": 41.81,
+                "ci95": 1.999,
+                "std": 2.281,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 60.009,
+                "ci95": 3.437,
+                "std": 3.921,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.0402,
+                0.03389,
+                0.027743,
+                0.02024,
+                0.033925
+              ],
+              "seed_bfids_db": [
+                39.382,
+                40.865,
+                42.603,
+                45.342,
+                40.856
+              ]
+            }
+          },
+          "480": {
+            "uniform": {
+              "mean_boundary_linf": 0.045942,
+              "geo_mean_boundary_linf": 0.036909,
+              "boundary_fidelity_db": {
+                "mean": 40.124,
+                "ci95": 5.955,
+                "std": 6.794,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 67.011,
+                "ci95": 11.13,
+                "std": 12.697,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.073201,
+                0.044641,
+                0.014826,
+                0.017854,
+                0.079187
+              ],
+              "seed_bfids_db": [
+                34.176,
+                38.472,
+                48.046,
+                46.432,
+                33.493
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.038454,
+              "geo_mean_boundary_linf": 0.03745,
+              "boundary_fidelity_db": {
+                "mean": 39.997,
+                "ci95": 2.002,
+                "std": 2.284,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 56.843,
+                "ci95": 3.164,
+                "std": 3.61,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.026646,
+                0.045383,
+                0.029779,
+                0.045315,
+                0.045145
+              ],
+              "seed_bfids_db": [
+                42.954,
+                38.328,
+                41.988,
+                38.341,
+                38.374
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.02951,
+              "geo_mean_boundary_linf": 0.023348,
+              "boundary_fidelity_db": {
+                "mean": 44.101,
+                "ci95": 7.138,
+                "std": 8.143,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 61.76,
+                "ci95": 8.413,
+                "std": 9.597,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.041859,
+                0.029221,
+                0.03048,
+                0.004484,
+                0.041505
+              ],
+              "seed_bfids_db": [
+                39.031,
+                42.152,
+                41.786,
+                58.434,
+                39.104
+              ]
+            }
+          }
+        }
+      },
+      "F5.3": {
+        "task_id": "F5.3",
+        "span": 16.21853,
+        "budgets": {
+          "60": {
+            "uniform": {
+              "mean_boundary_linf": 9.962427,
+              "geo_mean_boundary_linf": 6.568643,
+              "boundary_fidelity_db": {
+                "mean": 7.851,
+                "ci95": 9.01,
+                "std": 10.279,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 32.169,
+                "ci95": 4.689,
+                "std": 5.349,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                11.786189,
+                0.98111,
+                6.745268,
+                6.621182,
+                23.678388
+              ],
+              "seed_bfids_db": [
+                2.773,
+                24.366,
+                7.62,
+                7.782,
+                -3.287
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 2.05023,
+              "geo_mean_boundary_linf": 1.69639,
+              "boundary_fidelity_db": {
+                "mean": 19.61,
+                "ci95": 5.284,
+                "std": 6.028,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 33.393,
+                "ci95": 4.574,
+                "std": 5.218,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                1.415685,
+                0.793553,
+                1.023423,
+                3.199484,
+                3.819007
+              ],
+              "seed_bfids_db": [
+                21.181,
+                26.209,
+                23.999,
+                14.099,
+                12.561
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 1.763124,
+              "geo_mean_boundary_linf": 1.699093,
+              "boundary_fidelity_db": {
+                "mean": 19.596,
+                "ci95": 2.202,
+                "std": 2.512,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 31.679,
+                "ci95": 2.312,
+                "std": 2.638,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                1.633612,
+                1.372792,
+                1.592234,
+                2.801297,
+                1.415685
+              ],
+              "seed_bfids_db": [
+                19.937,
+                21.448,
+                20.16,
+                15.253,
+                21.181
+              ]
+            }
+          },
+          "120": {
+            "uniform": {
+              "mean_boundary_linf": 6.274337,
+              "geo_mean_boundary_linf": 6.258837,
+              "boundary_fidelity_db": {
+                "mean": 8.27,
+                "ci95": 0.61,
+                "std": 0.695,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 33.575,
+                "ci95": 0.696,
+                "std": 0.794,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                6.462264,
+                6.468639,
+                5.425849,
+                6.46223,
+                6.552704
+              ],
+              "seed_bfids_db": [
+                7.993,
+                7.984,
+                9.511,
+                7.993,
+                7.872
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 2.597114,
+              "geo_mean_boundary_linf": 1.663404,
+              "boundary_fidelity_db": {
+                "mean": 19.78,
+                "ci95": 9.105,
+                "std": 10.387,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 35.984,
+                "ci95": 7.547,
+                "std": 8.61,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                4.92993,
+                1.142635,
+                0.280018,
+                5.026984,
+                1.606004
+              ],
+              "seed_bfids_db": [
+                10.343,
+                23.042,
+                35.257,
+                10.174,
+                20.085
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 1.529999,
+              "geo_mean_boundary_linf": 1.500263,
+              "boundary_fidelity_db": {
+                "mean": 20.677,
+                "ci95": 1.713,
+                "std": 1.955,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 28.097,
+                "ci95": 1.72,
+                "std": 1.962,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                1.905438,
+                1.415685,
+                1.79332,
+                1.077762,
+                1.457788
+              ],
+              "seed_bfids_db": [
+                18.6,
+                21.181,
+                19.127,
+                23.55,
+                20.926
+              ]
+            }
+          },
+          "240": {
+            "uniform": {
+              "mean_boundary_linf": 5.652947,
+              "geo_mean_boundary_linf": 4.892731,
+              "boundary_fidelity_db": {
+                "mean": 10.409,
+                "ci95": 5.41,
+                "std": 6.172,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 35.299,
+                "ci95": 2.488,
+                "std": 2.838,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                6.804066,
+                6.674278,
+                1.372611,
+                6.731264,
+                6.682515
+              ],
+              "seed_bfids_db": [
+                7.545,
+                7.712,
+                21.449,
+                7.638,
+                7.701
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 3.027061,
+              "geo_mean_boundary_linf": 2.458294,
+              "boundary_fidelity_db": {
+                "mean": 16.388,
+                "ci95": 5.579,
+                "std": 6.365,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 33.204,
+                "ci95": 2.448,
+                "std": 2.793,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                5.147991,
+                5.36869,
+                1.255507,
+                2.171817,
+                1.1913
+              ],
+              "seed_bfids_db": [
+                9.967,
+                9.603,
+                22.224,
+                17.464,
+                22.68
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 1.337601,
+              "geo_mean_boundary_linf": 1.258666,
+              "boundary_fidelity_db": {
+                "mean": 22.202,
+                "ci95": 3.272,
+                "std": 3.733,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 31.639,
+                "ci95": 3.767,
+                "std": 4.298,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                1.642392,
+                1.51092,
+                1.415685,
+                0.586932,
+                1.532075
+              ],
+              "seed_bfids_db": [
+                19.891,
+                20.615,
+                21.181,
+                28.828,
+                20.495
+              ]
+            }
+          },
+          "480": {
+            "uniform": {
+              "mean_boundary_linf": 5.879382,
+              "geo_mean_boundary_linf": 5.088556,
+              "boundary_fidelity_db": {
+                "mean": 10.068,
+                "ci95": 5.401,
+                "std": 6.161,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 33.92,
+                "ci95": 0.454,
+                "std": 0.518,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                7.491546,
+                1.433896,
+                6.778387,
+                6.705202,
+                6.987878
+              ],
+              "seed_bfids_db": [
+                6.709,
+                21.07,
+                7.578,
+                7.672,
+                7.313
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 2.706243,
+              "geo_mean_boundary_linf": 1.856022,
+              "boundary_fidelity_db": {
+                "mean": 18.829,
+                "ci95": 7.917,
+                "std": 9.032,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 36.735,
+                "ci95": 6.121,
+                "std": 6.983,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                5.151248,
+                0.540691,
+                0.779237,
+                2.00918,
+                5.050857
+              ],
+              "seed_bfids_db": [
+                9.962,
+                29.541,
+                26.367,
+                18.14,
+                10.133
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 1.526076,
+              "geo_mean_boundary_linf": 1.383422,
+              "boundary_fidelity_db": {
+                "mean": 21.381,
+                "ci95": 4.169,
+                "std": 4.756,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 33.208,
+                "ci95": 7.847,
+                "std": 8.952,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                1.731244,
+                1.661922,
+                0.543265,
+                2.258641,
+                1.43531
+              ],
+              "seed_bfids_db": [
+                19.433,
+                19.788,
+                29.5,
+                17.123,
+                21.061
+              ]
+            }
+          }
+        }
+      },
+      "F7.1": {
+        "task_id": "F7.1",
+        "span": 357.72024,
+        "budgets": {
+          "60": {
+            "uniform": {
+              "mean_boundary_linf": 92.752021,
+              "geo_mean_boundary_linf": 89.509353,
+              "boundary_fidelity_db": {
+                "mean": 12.034,
+                "ci95": 2.408,
+                "std": 2.747,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 45.746,
+                "ci95": 2.16,
+                "std": 2.464,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                115.962233,
+                94.913718,
+                92.627042,
+                52.115265,
+                108.141848
+              ],
+              "seed_bfids_db": [
+                9.785,
+                11.524,
+                11.736,
+                16.732,
+                10.391
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 81.678345,
+              "geo_mean_boundary_linf": 79.696297,
+              "boundary_fidelity_db": {
+                "mean": 13.042,
+                "ci95": 1.922,
+                "std": 2.192,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 47.56,
+                "ci95": 1.798,
+                "std": 2.051,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                59.16745,
+                91.988218,
+                99.251379,
+                62.018359,
+                95.96632
+              ],
+              "seed_bfids_db": [
+                15.629,
+                11.796,
+                11.136,
+                15.22,
+                11.428
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 44.917535,
+              "geo_mean_boundary_linf": 44.657313,
+              "boundary_fidelity_db": {
+                "mean": 18.073,
+                "ci95": 0.916,
+                "std": 1.045,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 57.436,
+                "ci95": 1.59,
+                "std": 1.814,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                50.827583,
+                38.774348,
+                42.323932,
+                42.174952,
+                50.486862
+              ],
+              "seed_bfids_db": [
+                16.949,
+                19.3,
+                18.539,
+                18.57,
+                17.007
+              ]
+            }
+          },
+          "120": {
+            "uniform": {
+              "mean_boundary_linf": 79.949011,
+              "geo_mean_boundary_linf": 78.067215,
+              "boundary_fidelity_db": {
+                "mean": 13.221,
+                "ci95": 1.909,
+                "std": 2.178,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 48.624,
+                "ci95": 3.364,
+                "std": 3.838,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                83.145814,
+                52.857561,
+                89.464662,
+                101.917507,
+                72.359509
+              ],
+              "seed_bfids_db": [
+                12.674,
+                16.609,
+                12.038,
+                10.906,
+                13.881
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 73.300207,
+              "geo_mean_boundary_linf": 72.313042,
+              "boundary_fidelity_db": {
+                "mean": 13.887,
+                "ci95": 1.395,
+                "std": 1.591,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 49.295,
+                "ci95": 1.922,
+                "std": 2.193,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                74.986898,
+                57.894432,
+                75.623637,
+                64.239291,
+                93.756777
+              ],
+              "seed_bfids_db": [
+                13.571,
+                15.818,
+                13.498,
+                14.915,
+                11.631
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 38.496365,
+              "geo_mean_boundary_linf": 38.399506,
+              "boundary_fidelity_db": {
+                "mean": 19.384,
+                "ci95": 0.603,
+                "std": 0.688,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 58.333,
+                "ci95": 0.395,
+                "std": 0.45,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                42.376434,
+                35.174709,
+                40.778252,
+                38.122642,
+                36.029788
+              ],
+              "seed_bfids_db": [
+                18.528,
+                20.146,
+                18.862,
+                19.447,
+                19.938
+              ]
+            }
+          },
+          "240": {
+            "uniform": {
+              "mean_boundary_linf": 88.421881,
+              "geo_mean_boundary_linf": 87.555075,
+              "boundary_fidelity_db": {
+                "mean": 12.225,
+                "ci95": 1.165,
+                "std": 1.329,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 47.366,
+                "ci95": 1.76,
+                "std": 2.008,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                76.092821,
+                85.876548,
+                82.55366,
+                113.699892,
+                83.886484
+              ],
+              "seed_bfids_db": [
+                13.444,
+                12.393,
+                12.736,
+                9.956,
+                12.597
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 78.647049,
+              "geo_mean_boundary_linf": 78.296436,
+              "boundary_fidelity_db": {
+                "mean": 13.196,
+                "ci95": 0.81,
+                "std": 0.925,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 48.814,
+                "ci95": 1.256,
+                "std": 1.433,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                83.678148,
+                86.018475,
+                70.760354,
+                84.01252,
+                68.765747
+              ],
+              "seed_bfids_db": [
+                12.619,
+                12.379,
+                14.075,
+                12.584,
+                14.323
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 42.904766,
+              "geo_mean_boundary_linf": 42.377299,
+              "boundary_fidelity_db": {
+                "mean": 18.528,
+                "ci95": 1.359,
+                "std": 1.55,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 58.308,
+                "ci95": 0.72,
+                "std": 0.822,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                37.670496,
+                47.030584,
+                46.254564,
+                32.943055,
+                50.625133
+              ],
+              "seed_bfids_db": [
+                19.551,
+                17.623,
+                17.768,
+                20.716,
+                16.984
+              ]
+            }
+          },
+          "480": {
+            "uniform": {
+              "mean_boundary_linf": 76.677586,
+              "geo_mean_boundary_linf": 76.394332,
+              "boundary_fidelity_db": {
+                "mean": 13.41,
+                "ci95": 0.733,
+                "std": 0.837,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 49.012,
+                "ci95": 1.069,
+                "std": 1.219,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                68.544165,
+                83.920772,
+                84.016642,
+                76.833499,
+                70.072851
+              ],
+              "seed_bfids_db": [
+                14.351,
+                12.593,
+                12.584,
+                13.36,
+                14.16
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 72.557869,
+              "geo_mean_boundary_linf": 72.103538,
+              "boundary_fidelity_db": {
+                "mean": 13.912,
+                "ci95": 0.956,
+                "std": 1.091,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 49.9,
+                "ci95": 1.109,
+                "std": 1.265,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                60.228641,
+                74.177661,
+                71.641346,
+                85.653184,
+                71.088514
+              ],
+              "seed_bfids_db": [
+                15.475,
+                13.665,
+                13.968,
+                12.416,
+                14.035
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 49.762539,
+              "geo_mean_boundary_linf": 49.643994,
+              "boundary_fidelity_db": {
+                "mean": 17.154,
+                "ci95": 0.589,
+                "std": 0.672,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 56.912,
+                "ci95": 0.95,
+                "std": 1.084,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                54.394957,
+                49.753261,
+                47.275341,
+                44.902098,
+                52.48704
+              ],
+              "seed_bfids_db": [
+                16.36,
+                17.134,
+                17.578,
+                18.026,
+                16.67
+              ]
+            }
+          }
+        }
+      },
+      "F7.2": {
+        "task_id": "F7.2",
+        "span": 11.94881,
+        "budgets": {
+          "60": {
+            "uniform": {
+              "mean_boundary_linf": 0.8782,
+              "geo_mean_boundary_linf": 0.8132,
+              "boundary_fidelity_db": {
+                "mean": 23.343,
+                "ci95": 3.485,
+                "std": 3.975,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 44.277,
+                "ci95": 2.279,
+                "std": 2.6,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.889394,
+                1.322137,
+                1.099321,
+                0.411318,
+                0.668829
+              ],
+              "seed_bfids_db": [
+                22.565,
+                19.121,
+                20.724,
+                29.263,
+                25.04
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.87846,
+              "geo_mean_boundary_linf": 0.818903,
+              "boundary_fidelity_db": {
+                "mean": 23.282,
+                "ci95": 3.195,
+                "std": 3.645,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 44.091,
+                "ci95": 2.078,
+                "std": 2.37,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                1.278245,
+                0.671028,
+                0.680686,
+                0.499454,
+                1.262885
+              ],
+              "seed_bfids_db": [
+                19.414,
+                25.012,
+                24.888,
+                27.577,
+                19.519
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.320713,
+              "geo_mean_boundary_linf": 0.314918,
+              "boundary_fidelity_db": {
+                "mean": 31.583,
+                "ci95": 1.687,
+                "std": 1.925,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 50.823,
+                "ci95": 0.876,
+                "std": 1.0,
+                "n": 5
+              },
+              "oracle_calls_exact": 60,
+              "seed_linfs": [
+                0.333643,
+                0.383008,
+                0.356969,
+                0.216896,
+                0.31305
+              ],
+              "seed_bfids_db": [
+                31.081,
+                29.882,
+                30.494,
+                34.821,
+                31.634
+              ]
+            }
+          },
+          "120": {
+            "uniform": {
+              "mean_boundary_linf": 0.926182,
+              "geo_mean_boundary_linf": 0.909674,
+              "boundary_fidelity_db": {
+                "mean": 22.369,
+                "ci95": 1.647,
+                "std": 1.879,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 44.507,
+                "ci95": 1.54,
+                "std": 1.756,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                1.049222,
+                0.772527,
+                0.675048,
+                1.05448,
+                1.07963
+              ],
+              "seed_bfids_db": [
+                21.129,
+                23.788,
+                24.96,
+                21.086,
+                20.881
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.833201,
+              "geo_mean_boundary_linf": 0.808611,
+              "boundary_fidelity_db": {
+                "mean": 23.392,
+                "ci95": 2.08,
+                "std": 2.373,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 45.064,
+                "ci95": 2.198,
+                "std": 2.507,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.570338,
+                1.162919,
+                0.721432,
+                0.757262,
+                0.954056
+              ],
+              "seed_bfids_db": [
+                26.424,
+                20.236,
+                24.383,
+                23.962,
+                21.955
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.272043,
+              "geo_mean_boundary_linf": 0.269951,
+              "boundary_fidelity_db": {
+                "mean": 32.921,
+                "ci95": 1.071,
+                "std": 1.221,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 50.902,
+                "ci95": 0.435,
+                "std": 0.496,
+                "n": 5
+              },
+              "oracle_calls_exact": 120,
+              "seed_linfs": [
+                0.222938,
+                0.298779,
+                0.241787,
+                0.299717,
+                0.296993
+              ],
+              "seed_bfids_db": [
+                34.583,
+                32.039,
+                33.878,
+                32.012,
+                32.092
+              ]
+            }
+          },
+          "240": {
+            "uniform": {
+              "mean_boundary_linf": 0.728507,
+              "geo_mean_boundary_linf": 0.709079,
+              "boundary_fidelity_db": {
+                "mean": 24.533,
+                "ci95": 2.082,
+                "std": 2.375,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 45.178,
+                "ci95": 1.312,
+                "std": 1.497,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.443957,
+                0.716159,
+                0.892934,
+                0.779919,
+                0.809567
+              ],
+              "seed_bfids_db": [
+                28.6,
+                24.446,
+                22.53,
+                23.706,
+                23.381
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.658338,
+              "geo_mean_boundary_linf": 0.639833,
+              "boundary_fidelity_db": {
+                "mean": 25.425,
+                "ci95": 2.093,
+                "std": 2.388,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 45.803,
+                "ci95": 1.372,
+                "std": 1.565,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.820716,
+                0.426699,
+                0.544628,
+                0.749197,
+                0.750451
+              ],
+              "seed_bfids_db": [
+                23.263,
+                28.944,
+                26.824,
+                24.055,
+                24.04
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.319673,
+              "geo_mean_boundary_linf": 0.311229,
+              "boundary_fidelity_db": {
+                "mean": 31.685,
+                "ci95": 2.012,
+                "std": 2.295,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 50.423,
+                "ci95": 0.98,
+                "std": 1.118,
+                "n": 5
+              },
+              "oracle_calls_exact": 240,
+              "seed_linfs": [
+                0.401939,
+                0.348138,
+                0.256726,
+                0.217038,
+                0.374525
+              ],
+              "seed_bfids_db": [
+                29.463,
+                30.711,
+                33.357,
+                34.816,
+                30.077
+              ]
+            }
+          },
+          "480": {
+            "uniform": {
+              "mean_boundary_linf": 0.664867,
+              "geo_mean_boundary_linf": 0.661494,
+              "boundary_fidelity_db": {
+                "mean": 25.136,
+                "ci95": 0.853,
+                "std": 0.974,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 45.624,
+                "ci95": 0.616,
+                "std": 0.703,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.700077,
+                0.591186,
+                0.602038,
+                0.775904,
+                0.655132
+              ],
+              "seed_bfids_db": [
+                24.644,
+                26.112,
+                25.954,
+                23.75,
+                25.22
+              ]
+            },
+            "sobol_chebyshev": {
+              "mean_boundary_linf": 0.707319,
+              "geo_mean_boundary_linf": 0.690711,
+              "boundary_fidelity_db": {
+                "mean": 24.761,
+                "ci95": 1.867,
+                "std": 2.129,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 45.387,
+                "ci95": 1.166,
+                "std": 1.33,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.514882,
+                0.933792,
+                0.562334,
+                0.782366,
+                0.743223
+              ],
+              "seed_bfids_db": [
+                27.312,
+                22.141,
+                26.547,
+                23.678,
+                24.124
+              ]
+            },
+            "active_committee": {
+              "mean_boundary_linf": 0.401237,
+              "geo_mean_boundary_linf": 0.399048,
+              "boundary_fidelity_db": {
+                "mean": 29.526,
+                "ci95": 0.9,
+                "std": 1.027,
+                "n": 5
+              },
+              "test_psnr_db": {
+                "mean": 49.28,
+                "ci95": 0.662,
+                "std": 0.755,
+                "n": 5
+              },
+              "oracle_calls_exact": 480,
+              "seed_linfs": [
+                0.449897,
+                0.432146,
+                0.377779,
+                0.334468,
+                0.411896
+              ],
+              "seed_bfids_db": [
+                28.484,
+                28.834,
+                30.002,
+                31.059,
+                29.251
+              ]
+            }
+          }
+        }
+      }
+    },
+    "elapsed_sec": 105.65
+  },
+  "iii_scaled_memory_transfer": {
+    "n_pairs": 16,
+    "n_seeds": 5,
+    "n_runs_per_condition": 80,
+    "zero_leakage_verified": true,
+    "summary": {
+      "no_memory": {
+        "n_runs": 80,
+        "init_db": {
+          "mean": 27.704,
+          "ci95": 2.61,
+          "std": 11.911,
+          "n": 80
+        },
+        "final_db": {
+          "mean": 31.418,
+          "ci95": 3.574,
+          "std": 16.312,
+          "n": 80
+        },
+        "pass_pct": {
+          "mean": 18.75,
+          "ci95": 8.607,
+          "std": 39.277,
+          "n": 80
+        },
+        "safe_pct": {
+          "mean": 63.75,
+          "ci95": 10.601,
+          "std": 48.376,
+          "n": 80
+        }
+      },
+      "text_summary": {
+        "n_runs": 80,
+        "init_db": {
+          "mean": 30.087,
+          "ci95": 2.462,
+          "std": 11.233,
+          "n": 80
+        },
+        "final_db": {
+          "mean": 34.979,
+          "ci95": 2.69,
+          "std": 12.276,
+          "n": 80
+        },
+        "pass_pct": {
+          "mean": 18.75,
+          "ci95": 8.607,
+          "std": 39.277,
+          "n": 80
+        },
+        "safe_pct": {
+          "mean": 81.25,
+          "ci95": 8.607,
+          "std": 39.277,
+          "n": 80
+        }
+      },
+      "symbolic_memory": {
+        "n_runs": 80,
+        "init_db": {
+          "mean": 40.245,
+          "ci95": 2.854,
+          "std": 13.025,
+          "n": 80
+        },
+        "final_db": {
+          "mean": 47.663,
+          "ci95": 3.116,
+          "std": 14.219,
+          "n": 80
+        },
+        "pass_pct": {
+          "mean": 60.0,
+          "ci95": 10.803,
+          "std": 49.299,
+          "n": 80
+        },
+        "safe_pct": {
+          "mean": 100.0,
+          "ci95": 0.0,
+          "std": 0.0,
+          "n": 80
+        }
+      }
+    },
+    "paired_wilcoxon_tests": {
+      "wilcoxon_n80_sym_vs_nomem_init_p": 9.41608354129718e-12,
+      "wilcoxon_n80_sym_vs_nomem_final_p": 6.301413157141481e-14,
+      "wilcoxon_n80_sym_vs_text_init_p": 4.893942111081921e-11,
+      "wilcoxon_n80_sym_vs_text_final_p": 2.0317018706112204e-14,
+      "wilcoxon_n16_pair_means_sym_vs_nomem_final_p": 1.52587890625e-05,
+      "wilcoxon_n16_pair_means_sym_vs_text_final_p": 1.52587890625e-05
+    },
+    "per_pair": {
+      "P01": {
+        "pair_id": "P01",
+        "domain": "Wave Dispersion",
+        "source": "F1.1",
+        "target": "F1.2",
+        "motif": "Buckingham-Pi x=w^2*h/g, s=sqrt(x) + sqrt(g*h)/g(x,s)",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 23.606,
+              "ci95": 0.599,
+              "std": 0.683,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 20.642,
+              "ci95": 10.188,
+              "std": 11.623,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 80.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 23.666,
+              "ci95": 1.651,
+              "std": 1.884,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 29.784,
+              "ci95": 4.187,
+              "std": 4.776,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 80.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 48.942,
+              "ci95": 5.314,
+              "std": 6.062,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 54.292,
+              "ci95": 3.09,
+              "std": 3.525,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P02": {
+        "pair_id": "P02",
+        "domain": "Wave Dispersion",
+        "source": "F1.1",
+        "target": "F1.4",
+        "motif": "Buckingham-Pi x=w^2*h/g, s=sqrt(x) + 2 - g(x,s) bounded envelope",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 15.8,
+              "ci95": 0.526,
+              "std": 0.6,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 14.54,
+              "ci95": 7.215,
+              "std": 8.231,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 0.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 16.674,
+              "ci95": 1.302,
+              "std": 1.486,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 21.27,
+              "ci95": 3.826,
+              "std": 4.365,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 0.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 32.956,
+              "ci95": 2.633,
+              "std": 3.004,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 38.158,
+              "ci95": 1.596,
+              "std": 1.821,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P03": {
+        "pair_id": "P03",
+        "domain": "Interface Optics",
+        "source": "F2.1",
+        "target": "F2.2",
+        "motif": "Lie-invariant Snell (al, s) + radical-free positive-denom envelope",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 16.424,
+              "ci95": 0.162,
+              "std": 0.185,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 19.1,
+              "ci95": 1.553,
+              "std": 1.772,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 80.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 17.802,
+              "ci95": 2.481,
+              "std": 2.831,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 20.176,
+              "ci95": 3.899,
+              "std": 4.448,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 60.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 48.83,
+              "ci95": 3.335,
+              "std": 3.805,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 51.08,
+              "ci95": 2.014,
+              "std": 2.298,
+              "n": 5
+            },
+            "pass_pct": 20.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P04": {
+        "pair_id": "P04",
+        "domain": "Interface Optics",
+        "source": "F2.3",
+        "target": "F2.4",
+        "motif": "Optical ratio g=(eta-1)/(eta+1), F0=g^2 + Schlick-grounded rational envelope",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 24.362,
+              "ci95": 3.04,
+              "std": 3.469,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 28.488,
+              "ci95": 1.803,
+              "std": 2.057,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 40.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 24.598,
+              "ci95": 0.372,
+              "std": 0.424,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 26.038,
+              "ci95": 0.521,
+              "std": 0.595,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 40.164,
+              "ci95": 2.478,
+              "std": 2.828,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 40.802,
+              "ci95": 2.439,
+              "std": 2.783,
+              "n": 5
+            },
+            "pass_pct": 20.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P05": {
+        "pair_id": "P05",
+        "domain": "Atmospheric Sky",
+        "source": "F3.1",
+        "target": "F3.2",
+        "motif": "Spherical grazing similarity z=mu*sqrt(X), invX=1/X + sqrt(X)/(z+R)",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 20.724,
+              "ci95": 3.148,
+              "std": 3.591,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 26.048,
+              "ci95": 2.608,
+              "std": 2.976,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 60.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 26.7,
+              "ci95": 8.519,
+              "std": 9.719,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 44.402,
+              "ci95": 2.847,
+              "std": 3.248,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 80.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 37.46,
+              "ci95": 8.761,
+              "std": 9.995,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 57.616,
+              "ci95": 8.249,
+              "std": 9.411,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P06": {
+        "pair_id": "P06",
+        "domain": "Atmospheric Sky",
+        "source": "F3.2",
+        "target": "F3.4",
+        "motif": "Van Rhijn spherical slant secants wg, wr at shell peaks",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 18.084,
+              "ci95": 1.118,
+              "std": 1.275,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 22.408,
+              "ci95": 4.529,
+              "std": 5.167,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 60.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 20.532,
+              "ci95": 1.469,
+              "std": 1.676,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 26.806,
+              "ci95": 3.413,
+              "std": 3.894,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 80.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 27.732,
+              "ci95": 3.19,
+              "std": 3.639,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 41.182,
+              "ci95": 6.942,
+              "std": 7.92,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P07": {
+        "pair_id": "P07",
+        "domain": "Thermal Planck",
+        "source": "F4.1",
+        "target": "F4.2",
+        "motif": "Wien inverse-temperature u=10000/T coordinate",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 35.864,
+              "ci95": 7.825,
+              "std": 8.927,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 51.958,
+              "ci95": 4.427,
+              "std": 5.05,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 42.232,
+              "ci95": 1.896,
+              "std": 2.163,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 54.03,
+              "ci95": 3.531,
+              "std": 4.029,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 48.506,
+              "ci95": 5.635,
+              "std": 6.428,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 59.932,
+              "ci95": 1.978,
+              "std": 2.256,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P08": {
+        "pair_id": "P08",
+        "domain": "Thermal Planck",
+        "source": "F4.2",
+        "target": "F4.3",
+        "motif": "Ambient inverse-temperature u=300/T + exp(g(u)) radiance envelope",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 39.334,
+              "ci95": 11.709,
+              "std": 13.359,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 50.53,
+              "ci95": 4.317,
+              "std": 4.925,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 80.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 37.364,
+              "ci95": 6.261,
+              "std": 7.142,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 47.924,
+              "ci95": 4.164,
+              "std": 4.751,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 80.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 46.262,
+              "ci95": 8.988,
+              "std": 10.255,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 55.66,
+              "ci95": 7.258,
+              "std": 8.28,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P09": {
+        "pair_id": "P09",
+        "domain": "Photon Geodesics",
+        "source": "F5.1",
+        "target": "F5.2",
+        "motif": "Photon-sphere excess s=sqrt(b/beta_c - 1) + b - g(s) envelope",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 57.772,
+              "ci95": 2.94,
+              "std": 3.354,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 69.262,
+              "ci95": 4.376,
+              "std": 4.992,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 54.734,
+              "ci95": 1.35,
+              "std": 1.54,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 56.514,
+              "ci95": 0.026,
+              "std": 0.03,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 68.896,
+              "ci95": 4.439,
+              "std": 5.064,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 72.506,
+              "ci95": 2.753,
+              "std": 3.141,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P10": {
+        "pair_id": "P10",
+        "domain": "Photon Geodesics",
+        "source": "F5.1",
+        "target": "F5.3",
+        "motif": "Photon-sphere excess d=b/beta_c - 1 + observer ratio q=R0/b",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 26.458,
+              "ci95": 8.216,
+              "std": 9.374,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 30.498,
+              "ci95": 5.879,
+              "std": 6.707,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 21.186,
+              "ci95": 2.838,
+              "std": 3.238,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 25.948,
+              "ci95": 1.418,
+              "std": 1.618,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 60.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 25.626,
+              "ci95": 3.841,
+              "std": 4.383,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 31.766,
+              "ci95": 2.426,
+              "std": 2.767,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P11": {
+        "pair_id": "P11",
+        "domain": "Ocean Spectra",
+        "source": "F6.1",
+        "target": "F6.2",
+        "motif": "PM scaling anchor + z=gamma-1 multiplicative 1+z*g(z) envelope",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 26.084,
+              "ci95": 0.63,
+              "std": 0.719,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 26.986,
+              "ci95": 13.645,
+              "std": 15.567,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 40.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 41.572,
+              "ci95": 7.247,
+              "std": 8.268,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 46.56,
+              "ci95": 4.975,
+              "std": 5.676,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 55.138,
+              "ci95": 6.655,
+              "std": 7.592,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 70.07,
+              "ci95": 11.307,
+              "std": 12.899,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P12": {
+        "pair_id": "P12",
+        "domain": "Ocean Spectra",
+        "source": "F6.3",
+        "target": "F6.4",
+        "motif": "Multi-octave exponential transmittance + HG phase-denominator basis",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 27.546,
+              "ci95": 1.11,
+              "std": 1.267,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 25.348,
+              "ci95": 5.803,
+              "std": 6.621,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 20.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 27.53,
+              "ci95": 0.115,
+              "std": 0.131,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 27.778,
+              "ci95": 0.839,
+              "std": 0.958,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 34.45,
+              "ci95": 0.533,
+              "std": 0.608,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 34.45,
+              "ci95": 0.533,
+              "std": 0.608,
+              "n": 5
+            },
+            "pass_pct": 20.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P13": {
+        "pair_id": "P13",
+        "domain": "Drag Ballistics",
+        "source": "F7.1",
+        "target": "F7.2",
+        "motif": "Ballistic Buckingham-Pi (xi, gam, tau, s0) + T0*exp(xi*g) envelope",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 27.84,
+              "ci95": 0.28,
+              "std": 0.319,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 23.646,
+              "ci95": 11.603,
+              "std": 13.237,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 40.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 33.15,
+              "ci95": 0.051,
+              "std": 0.059,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 33.582,
+              "ci95": 0.105,
+              "std": 0.12,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 40.954,
+              "ci95": 0.622,
+              "std": 0.71,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 42.276,
+              "ci95": 0.702,
+              "std": 0.8,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P14": {
+        "pair_id": "P14",
+        "domain": "Drag Ballistics",
+        "source": "F7.1",
+        "target": "F7.3",
+        "motif": "Ballistic Buckingham-Pi (xi, gam, tau, s0) + exp(-xi*g) speed envelope",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 16.182,
+              "ci95": 2.343,
+              "std": 2.673,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 16.398,
+              "ci95": 8.197,
+              "std": 9.352,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 60.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 21.404,
+              "ci95": 0.375,
+              "std": 0.428,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 22.124,
+              "ci95": 0.198,
+              "std": 0.226,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 80.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 22.882,
+              "ci95": 1.773,
+              "std": 2.022,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 26.79,
+              "ci95": 2.113,
+              "std": 2.411,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P15": {
+        "pair_id": "P15",
+        "domain": "Orbital Fresnel",
+        "source": "F8.1",
+        "target": "F8.2",
+        "motif": "Kepler eccentricity-scaled (u=M/e, v=e-1, w=M/v, L=log(1+2u)) + L*g",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 25.404,
+              "ci95": 0.071,
+              "std": 0.08,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 30.166,
+              "ci95": 1.982,
+              "std": 2.262,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 60.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 29.066,
+              "ci95": 0.518,
+              "std": 0.591,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 30.344,
+              "ci95": 1.051,
+              "std": 1.199,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 80.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 26.78,
+              "ci95": 4.483,
+              "std": 5.114,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 33.372,
+              "ci95": 2.571,
+              "std": 2.933,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      },
+      "P16": {
+        "pair_id": "P16",
+        "domain": "Orbital Fresnel",
+        "source": "F8.3",
+        "target": "F8.4",
+        "motif": "Infinite-horizon Mobius compactification w=1/(1+x) + sqrt(w)*H(w)",
+        "conditions": {
+          "no_memory": {
+            "init_db": {
+              "mean": 41.782,
+              "ci95": 6.345,
+              "std": 7.239,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 46.678,
+              "ci95": 0.065,
+              "std": 0.074,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          },
+          "text_summary": {
+            "init_db": {
+              "mean": 43.178,
+              "ci95": 2.594,
+              "std": 2.959,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 46.378,
+              "ci95": 0.049,
+              "std": 0.056,
+              "n": 5
+            },
+            "pass_pct": 0.0,
+            "safe_pct": 100.0
+          },
+          "symbolic_memory": {
+            "init_db": {
+              "mean": 38.344,
+              "ci95": 7.796,
+              "std": 8.894,
+              "n": 5
+            },
+            "final_db": {
+              "mean": 52.662,
+              "ci95": 6.435,
+              "std": 7.341,
+              "n": 5
+            },
+            "pass_pct": 100.0,
+            "safe_pct": 100.0
+          }
+        }
+      }
+    },
+    "elapsed_sec": 174.03
+  },
+  "i_component_removal_32kernels": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "summary_table": {
+      "Full_Method_Certified": {
+        "n_kernels": 32,
+        "mean_fp32_psnr_db": {
+          "mean": 88.66,
+          "ci95": 0.0
+        },
+        "median_fp32_psnr_db": {
+          "mean": 85.68,
+          "ci95": 0.0
+        },
+        "mean_alu": {
+          "mean": 47.2,
+          "ci95": 0.0
+        },
+        "strict_pole_safe_rate_pct": {
+          "mean": 100.0,
+          "ci95": 0.0
+        },
+        "pole_or_nan_failure_rate_pct": 0.0,
+        "note": "Verified full pipeline (Sufficiency + Memory + Active + IntervalCert + Dual-Engine + L2 Polish)."
+      },
+      "minus_IntervalCert": {
+        "n_kernels": 32,
+        "n_seeds": 1,
+        "timeout_in_seconds": 60,
+        "mean_fp32_psnr_db": {
+          "mean": 71.73,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "median_fp32_psnr_db": {
+          "mean": 70.81,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "iv_certified_rate_pct": {
+          "mean": 71.88,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "boundary_safe_rate_pct": {
+          "mean": 90.62,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "strict_pole_safe_rate_pct": {
+          "mean": 65.62,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "pole_or_nan_failure_rate_pct": 34.38,
+        "n_strict_unsafe": 11,
+        "mean_alu": {
+          "mean": 49.0,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "delta_vs_full_db": -16.93
+      },
+      "minus_Active_SobolCheb": {
+        "n_kernels": 32,
+        "n_seeds": 1,
+        "timeout_in_seconds": 60,
+        "mean_fp32_psnr_db": {
+          "mean": 64.2,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "median_fp32_psnr_db": {
+          "mean": 64.55,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "iv_certified_rate_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "boundary_safe_rate_pct": {
+          "mean": 96.88,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "strict_pole_safe_rate_pct": {
+          "mean": 96.88,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "pole_or_nan_failure_rate_pct": 3.12,
+        "n_strict_unsafe": 1,
+        "mean_alu": {
+          "mean": 42.47,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "delta_vs_full_db": -24.46
+      },
+      "minus_Sufficiency": {
+        "n_kernels": 32,
+        "n_seeds": 1,
+        "timeout_in_seconds": 60,
+        "mean_fp32_psnr_db": {
+          "mean": 15.89,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "median_fp32_psnr_db": {
+          "mean": 14.73,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "iv_certified_rate_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "boundary_safe_rate_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "strict_pole_safe_rate_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "pole_or_nan_failure_rate_pct": 0.0,
+        "n_strict_unsafe": 0,
+        "mean_alu": {
+          "mean": 25.53,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "delta_vs_full_db": -72.77
+      },
+      "minus_Memory_16transfer_pairs": {
+        "n_pairs": 16,
+        "n_seeds": 5,
+        "mean_fp32_psnr_db_on_16_targets": {
+          "mean": 31.418,
+          "ci95": 3.574,
+          "std": 16.312,
+          "n": 80
+        },
+        "symbolic_memory_psnr_db_on_16_targets": {
+          "mean": 47.663,
+          "ci95": 3.116,
+          "std": 14.219,
+          "n": 80
+        },
+        "delta_from_removing_memory_db": -16.24,
+        "strict_pole_safe_rate_pct": {
+          "mean": 63.75,
+          "ci95": 10.601,
+          "std": 48.376,
+          "n": 80
+        },
+        "note": "Direct cold-start (-Memory) measured on all 16 cross-kernel transfer targets x 5 seeds (80 runs)."
+      },
+      "PySR_Same_Phi_Psi": {
+        "n_kernels": 32,
+        "n_seeds": 1,
+        "timeout_in_seconds": 60,
+        "mean_fp32_psnr_db": {
+          "mean": 70.83,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "median_fp32_psnr_db": {
+          "mean": 69.78,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "iv_certified_rate_pct": {
+          "mean": 81.25,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "boundary_safe_rate_pct": {
+          "mean": 90.62,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "strict_pole_safe_rate_pct": {
+          "mean": 75.0,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "pole_or_nan_failure_rate_pct": 25.0,
+        "n_strict_unsafe": 8,
+        "mean_alu": {
+          "mean": 45.06,
+          "std": 0.0,
+          "ci95": 0.0,
+          "n": 1
+        },
+        "delta_vs_full_db": -17.83
+      },
+      "Raw_SR_Unreduced": {
+        "n_kernels": 32,
+        "mean_fp32_psnr_db": {
+          "mean": 41.29,
+          "ci95": 0.0
+        },
+        "median_fp32_psnr_db": {
+          "mean": 37.2,
+          "ci95": 0.0
+        },
+        "note": "Black-box Raw SR (best of PySR/PSE on raw program inputs, from master_paper_numbers.json)."
+      }
+    },
+    "elapsed_sec": 132.14,
+    "pysr_config": {
+      "pysr_version": "2.7.3",
+      "niterations": 10000000,
+      "timeout_in_seconds": 60,
+      "populations": 31,
+      "population_size": 33,
+      "ncycles_per_iteration": 550,
+      "maxsize": 26,
+      "binary_operators": [
+        "+",
+        "-",
+        "*",
+        "/"
+      ],
+      "parsimony": 0.0,
+      "adaptive_parsimony_scaling": 1040.0,
+      "optimizer_iterations": 8,
+      "optimizer_nrestarts": 2,
+      "precision": 64,
+      "parallelism": "multithreading",
+      "julia_num_threads_per_worker": 4
+    }
+  },
+  "total_elapsed_sec": 412.74
+}

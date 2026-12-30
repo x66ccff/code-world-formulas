@@ -1,0 +1,2038 @@
+{
+  "audit_name": "WorldLoop-Bench-32 :: Unbiased N=100 Stratified Corpus & Provenance Audit",
+  "timestamp_utc": "2026-12-30T06:14:35Z",
+  "corpus_3183_audit": {
+    "total_repos": 3183,
+    "cached_html_verified_on_disk": 3183,
+    "scan_wall_sec": 27.72,
+    "created_at_range": {
+      "min": "2026-09-22T07:26:23Z",
+      "max": "2026-12-29T12:38:52Z",
+      "cutoff_date": "2026-09-22"
+    },
+    "html_size_bytes": {
+      "min": 14209,
+      "median": 112081,
+      "p90": 911735,
+      "max": 5000000
+    },
+    "by_engine": {
+      "threejs_3d": 2430,
+      "raw_webgl_glsl": 593,
+      "webgpu": 31,
+      "canvas2d_sim": 129
+    },
+    "asset_and_cdn_structure": {
+      "cdn_script_src": {
+        "count": 992,
+        "rate": 0.3117,
+        "pct": 31.17,
+        "ci95_lo_pct": 29.58,
+        "ci95_hi_pct": 32.8
+      },
+      "cdn_importmap": {
+        "count": 891,
+        "rate": 0.2799,
+        "pct": 27.99,
+        "ci95_lo_pct": 26.46,
+        "ci95_hi_pct": 29.58
+      },
+      "cdn_esm_url": {
+        "count": 200,
+        "rate": 0.0628,
+        "pct": 6.28,
+        "ci95_lo_pct": 5.49,
+        "ci95_hi_pct": 7.18
+      },
+      "any_external_js_cdn": {
+        "count": 1931,
+        "rate": 0.6067,
+        "pct": 60.67,
+        "ci95_lo_pct": 58.96,
+        "ci95_hi_pct": 62.35
+      },
+      "external_link_css_or_font": {
+        "count": 1146,
+        "rate": 0.36,
+        "pct": 36.0,
+        "ci95_lo_pct": 34.35,
+        "ci95_hi_pct": 37.69
+      },
+      "zero_heavy_assets": {
+        "count": 3118,
+        "rate": 0.9796,
+        "pct": 97.96,
+        "ci95_lo_pct": 97.41,
+        "ci95_hi_pct": 98.39
+      },
+      "zero_local_ext_js": {
+        "count": 2897,
+        "rate": 0.9101,
+        "pct": 91.01,
+        "ci95_lo_pct": 89.97,
+        "ci95_hi_pct": 91.96
+      },
+      "zero_local_assets": {
+        "count": 2841,
+        "rate": 0.8926,
+        "pct": 89.26,
+        "ci95_lo_pct": 88.13,
+        "ci95_hi_pct": 90.28
+      },
+      "strict_zero_js_cdn_and_zero_local": {
+        "count": 1074,
+        "rate": 0.3374,
+        "pct": 33.74,
+        "ci95_lo_pct": 32.12,
+        "ci95_hi_pct": 35.4
+      },
+      "strict_zero_all_external_and_zero_local": {
+        "count": 857,
+        "rate": 0.2692,
+        "pct": 26.92,
+        "ci95_lo_pct": 25.41,
+        "ci95_hi_pct": 28.49
+      }
+    },
+    "llm_provenance": {
+      "explicit_metadata_flag": {
+        "count": 410,
+        "rate": 0.1288,
+        "pct": 12.88,
+        "ci95_lo_pct": 11.76,
+        "ci95_hi_pct": 14.09
+      },
+      "explicit_metadata_or_html_markers": {
+        "count": 436,
+        "rate": 0.137,
+        "pct": 13.7,
+        "ci95_lo_pct": 12.55,
+        "ci95_hi_pct": 14.94
+      },
+      "unverified_authorship": {
+        "count": 2747,
+        "rate": 0.863,
+        "pct": 86.3,
+        "ci95_lo_pct": 85.06,
+        "ci95_hi_pct": 87.45
+      },
+      "marker_subcounts": {
+        "claude_opus_sonnet": 330,
+        "gpt_openai_codex": 16,
+        "gemini": 27,
+        "vibe_or_ai_generated": 9
+      },
+      "transparency_note": "Only repos with explicit LLM/vibe-coding markers in metadata or HTML headers/footers are counted as verified LLM provenance; the remaining post-2026-09-22 single-HTML repos have unverified authorship (human, AI-assisted, or unmarked LLM)."
+    },
+    "loop_prevalence_3183": {
+      "repos_with_glsl_loops": 500,
+      "repos_with_js_math_loops": 2612,
+      "repos_with_any_math_loop": 2696,
+      "total_clean_glsl_loops": 1305,
+      "total_js_math_loops": 36138
+    },
+    "benchmark_32_provenance": {
+      "total_benchmark_tasks": 32,
+      "in_3183_snapshot_count": 29,
+      "in_3183_snapshot_pct": 90.62,
+      "earlier_pilot_crawl_count": 3,
+      "earlier_pilot_crawl_pct": 9.38,
+      "all_32_post_2026_09_22": true,
+      "pilot_only_tasks": [
+        {
+          "task_id": "F2.1",
+          "repo": "ScottieFox/caustic-volume",
+          "fn": "lampDirWater(R, H, D, eta)",
+          "source": "post_opus55_pilot_crawl",
+          "created_at": "2026-09-26T14:21:42Z",
+          "stars": 197,
+          "num_heavy_assets": 0,
+          "num_ext_js": 17,
+          "world_score": 54.1,
+          "exclusion_reason_from_3183": "num_ext_js=17 / world_score=54.1 (post-2026-09-22 standalone HTML demo cached in html_corpus_opus55)"
+        },
+        {
+          "task_id": "F2.4",
+          "repo": "ZWD11/house-plan-designer",
+          "fn": "dielectricFresnel(cosThetaI, eta)",
+          "source": "post_opus55_pilot_crawl",
+          "created_at": "2026-10-06T16:02:38Z",
+          "stars": 1369,
+          "num_heavy_assets": 0,
+          "num_ext_js": 22,
+          "world_score": 85.2,
+          "exclusion_reason_from_3183": "num_ext_js=22 / world_score=85.2 (post-2026-09-22 standalone HTML demo cached in html_corpus_opus55)"
+        },
+        {
+          "task_id": "F7.3",
+          "repo": "wquguru/fable52-fps-repro",
+          "fn": "impactSpeed2D(v0, pitch, X, kappa)",
+          "source": "post_opus55_pilot_crawl",
+          "created_at": "2026-11-11T04:58:58Z",
+          "stars": 143,
+          "num_heavy_assets": 0,
+          "num_ext_js": 1,
+          "world_score": 81.3,
+          "exclusion_reason_from_3183": "num_ext_js=1 / world_score=81.3 (post-2026-09-22 standalone HTML demo cached in html_corpus_opus55)"
+        }
+      ],
+      "unique_repos_in_bench32": 23
+    }
+  },
+  "stratified_random_audit_N100": {
+    "sampling_protocol": {
+      "seed": 2026,
+      "source_file": "artifacts/worldcode_kernels_v1.json",
+      "pool_total_loop_kernels": 1089,
+      "pool_glsl_loops": 223,
+      "pool_js_loops": 866,
+      "sample_total": 100,
+      "sample_glsl": 50,
+      "sample_js": 50,
+      "method": "Fixed-seed uniform random sampling without replacement, stratified 50 GLSL + 50 JS"
+    },
+    "taxonomy_summary_overall_N100": {
+      "n": 100,
+      "A_closed_form_amenable_physics": {
+        "count": 11,
+        "rate": 0.11,
+        "pct": 11.0,
+        "ci95_lo_pct": 6.25,
+        "ci95_hi_pct": 18.63
+      },
+      "B_out_of_scope_simulation": {
+        "count": 34,
+        "rate": 0.34,
+        "pct": 34.0,
+        "ci95_lo_pct": 25.46,
+        "ci95_hi_pct": 43.72
+      },
+      "C_non_physics_ui_array_geometry": {
+        "count": 55,
+        "rate": 0.55,
+        "pct": 55.0,
+        "ci95_lo_pct": 45.24,
+        "ci95_hi_pct": 64.39
+      },
+      "subtype_counts": {
+        "A:multi_emitter_wave_wake_superposition": 4,
+        "C:screen_space_postprocess_filter": 12,
+        "B:stochastic_noise_fbm_worley": 19,
+        "B:multi_light_or_stateful_agent_loop": 10,
+        "A:spectral_gerstner_wave_sum": 2,
+        "C:general_array_or_geometry_loop": 6,
+        "A:volumetric_hg_beam_scattering": 1,
+        "A:thin_film_optical_interference_sum": 1,
+        "B:sdf_or_shadow_raymarch": 4,
+        "B:scene_procedural_shader_loop": 1,
+        "A:volumetric_lorentz_line_integral": 1,
+        "A:procedural_caustic_wave_sum": 1,
+        "C:geometry_mesh_ui_or_buffer_loop": 37,
+        "A:coupled_pendulum_hamiltonian_sum": 1
+      }
+    },
+    "taxonomy_summary_glsl_n50": {
+      "n": 50,
+      "A_closed_form_amenable_physics": {
+        "count": 9,
+        "rate": 0.18,
+        "pct": 18.0,
+        "ci95_lo_pct": 9.77,
+        "ci95_hi_pct": 30.8
+      },
+      "B_out_of_scope_simulation": {
+        "count": 27,
+        "rate": 0.54,
+        "pct": 54.0,
+        "ci95_lo_pct": 40.4,
+        "ci95_hi_pct": 67.03
+      },
+      "C_non_physics_ui_array_geometry": {
+        "count": 14,
+        "rate": 0.28,
+        "pct": 28.0,
+        "ci95_lo_pct": 17.47,
+        "ci95_hi_pct": 41.67
+      },
+      "subtype_counts": {
+        "A:multi_emitter_wave_wake_superposition": 4,
+        "C:screen_space_postprocess_filter": 12,
+        "B:stochastic_noise_fbm_worley": 18,
+        "B:multi_light_or_stateful_agent_loop": 6,
+        "A:spectral_gerstner_wave_sum": 1,
+        "C:general_array_or_geometry_loop": 2,
+        "A:volumetric_hg_beam_scattering": 1,
+        "A:thin_film_optical_interference_sum": 1,
+        "B:sdf_or_shadow_raymarch": 2,
+        "B:scene_procedural_shader_loop": 1,
+        "A:volumetric_lorentz_line_integral": 1,
+        "A:procedural_caustic_wave_sum": 1
+      }
+    },
+    "taxonomy_summary_js_n50": {
+      "n": 50,
+      "A_closed_form_amenable_physics": {
+        "count": 2,
+        "rate": 0.04,
+        "pct": 4.0,
+        "ci95_lo_pct": 1.1,
+        "ci95_hi_pct": 13.46
+      },
+      "B_out_of_scope_simulation": {
+        "count": 7,
+        "rate": 0.14,
+        "pct": 14.0,
+        "ci95_lo_pct": 6.95,
+        "ci95_hi_pct": 26.19
+      },
+      "C_non_physics_ui_array_geometry": {
+        "count": 41,
+        "rate": 0.82,
+        "pct": 82.0,
+        "ci95_lo_pct": 69.2,
+        "ci95_hi_pct": 90.23
+      },
+      "subtype_counts": {
+        "C:geometry_mesh_ui_or_buffer_loop": 37,
+        "B:multi_light_or_stateful_agent_loop": 4,
+        "C:general_array_or_geometry_loop": 4,
+        "B:stochastic_noise_fbm_worley": 1,
+        "B:sdf_or_shadow_raymarch": 2,
+        "A:coupled_pendulum_hamiltonian_sum": 1,
+        "A:spectral_gerstner_wave_sum": 1
+      }
+    },
+    "category_A_readiness_audit": {
+      "total_category_A_found": 11,
+      "overall_pass_count": 2,
+      "overall_fail_count": 9,
+      "pass_rate_within_A": {
+        "rate": 0.1818,
+        "pct": 18.18,
+        "ci95_lo_pct": 5.14,
+        "ci95_hi_pct": 47.7
+      },
+      "end_to_end_yield_in_N100": {
+        "rate": 0.02,
+        "pct": 2.0,
+        "ci95_lo_pct": 0.55,
+        "ci95_hi_pct": 7.0
+      },
+      "end_to_end_yield_in_glsl_50": {
+        "rate": 0.04,
+        "pct": 4.0,
+        "ci95_lo_pct": 1.1,
+        "ci95_hi_pct": 13.46
+      },
+      "end_to_end_yield_in_js_50": {
+        "rate": 0.0,
+        "pct": 0.0,
+        "ci95_lo_pct": 0.0,
+        "ci95_hi_pct": 7.13
+      },
+      "gate_pass_counts": {
+        "gate_pure_extraction": 8,
+        "gate_low_dim_le_5": 3,
+        "gate_smooth_branching": 6,
+        "gate_continuum_solvable": 9
+      },
+      "failure_mode_breakdown": {
+        "high_dim_dynamic_array_d_gt_5": 5,
+        "stateful_or_texture_coupling": 3,
+        "non_continuum_oscillatory_art": 1
+      },
+      "category_A_kernels_detail": [
+        {
+          "repo": "ChetasLua/the-tea-ride",
+          "lang": "glsl",
+          "name": "mkRock",
+          "family_tag": "other",
+          "domain_tag": "terrain_noise",
+          "loop_bounds": [
+            8,
+            3
+          ],
+          "effective_alu": 696,
+          "category": "A",
+          "subtype": "multi_emitter_wave_wake_superposition",
+          "rationale": "Damped cylindrical wave / shock-shell / wake superposition over dynamic runtime emitters",
+          "readiness_audit": {
+            "effective_dim_est": 16,
+            "dim_notes": [
+              "array_or_table_inputs:['uPok', 'uRip']"
+            ],
+            "gate_pure_extraction": true,
+            "gate_low_dim_le_5": false,
+            "gate_smooth_branching": true,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+          }
+        },
+        {
+          "repo": "RezAIT00/the-city-stands-up",
+          "lang": "glsl",
+          "name": "bayLift",
+          "family_tag": "other",
+          "domain_tag": "dynamics_motion",
+          "loop_bounds": [
+            4,
+            6
+          ],
+          "effective_alu": 1080,
+          "category": "A",
+          "subtype": "multi_emitter_wave_wake_superposition",
+          "rationale": "Damped cylindrical wave / shock-shell / wake superposition over dynamic runtime emitters",
+          "readiness_audit": {
+            "effective_dim_est": 16,
+            "dim_notes": [
+              "array_or_table_inputs:['uRing', 'uWake']"
+            ],
+            "gate_pure_extraction": true,
+            "gate_low_dim_le_5": false,
+            "gate_smooth_branching": false,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+          }
+        },
+        {
+          "repo": "invertedworld/coast",
+          "lang": "glsl",
+          "name": "uwHess",
+          "family_tag": "other",
+          "domain_tag": "other_math",
+          "loop_bounds": [],
+          "effective_alu": 43,
+          "category": "A",
+          "subtype": "spectral_gerstner_wave_sum",
+          "rationale": "Dispersive sinusoidal/Gerstner ocean wave superposition over spectral wave table",
+          "readiness_audit": {
+            "effective_dim_est": 16,
+            "dim_notes": [
+              "array_or_table_inputs:['uCB', 'uCW']"
+            ],
+            "gate_pure_extraction": true,
+            "gate_low_dim_le_5": false,
+            "gate_smooth_branching": false,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+          }
+        },
+        {
+          "repo": "ChetasLua/crimson-loong",
+          "lang": "glsl",
+          "name": "airShell",
+          "family_tag": "other",
+          "domain_tag": "other_math",
+          "loop_bounds": [],
+          "effective_alu": 17,
+          "category": "A",
+          "subtype": "multi_emitter_wave_wake_superposition",
+          "rationale": "Damped cylindrical wave / shock-shell / wake superposition over dynamic runtime emitters",
+          "readiness_audit": {
+            "effective_dim_est": 16,
+            "dim_notes": [
+              "array_or_table_inputs:['uWkE', 'uWkH']"
+            ],
+            "gate_pure_extraction": true,
+            "gate_low_dim_le_5": false,
+            "gate_smooth_branching": false,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+          }
+        },
+        {
+          "repo": "ScottieFox/caustic-volume",
+          "lang": "glsl",
+          "name": "laserGlow",
+          "family_tag": "flare_bloom",
+          "domain_tag": "atmosphere_optics",
+          "loop_bounds": [],
+          "effective_alu": 112,
+          "category": "A",
+          "subtype": "volumetric_hg_beam_scattering",
+          "rationale": "Volumetric Henyey-Greenstein Gaussian beam scattering integral over dynamic laser segments",
+          "readiness_audit": {
+            "effective_dim_est": 16,
+            "dim_notes": [
+              "array_or_table_inputs:['texelFetch_buffer']"
+            ],
+            "gate_pure_extraction": false,
+            "gate_low_dim_le_5": false,
+            "gate_smooth_branching": false,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "stateful_or_texture_coupling"
+          }
+        },
+        {
+          "repo": "arsrelate/arrow-over-black-sand",
+          "lang": "glsl",
+          "name": "evalIridescence",
+          "family_tag": "other",
+          "domain_tag": "atmosphere_optics",
+          "loop_bounds": [
+            2
+          ],
+          "effective_alu": 84,
+          "category": "A",
+          "subtype": "thin_film_optical_interference_sum",
+          "rationale": "Airy thin-film multi-bounce spectral interference loop (exact optics law)",
+          "readiness_audit": {
+            "effective_dim_est": 3,
+            "dim_notes": [],
+            "gate_pure_extraction": true,
+            "gate_low_dim_le_5": true,
+            "gate_smooth_branching": true,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": true,
+            "primary_failure_mode": null
+          }
+        },
+        {
+          "repo": "ChetasLua/crimson-loong",
+          "lang": "glsl",
+          "name": "clWake",
+          "family_tag": "other",
+          "domain_tag": "dynamics_motion",
+          "loop_bounds": [],
+          "effective_alu": 43,
+          "category": "A",
+          "subtype": "multi_emitter_wave_wake_superposition",
+          "rationale": "Damped cylindrical wave / shock-shell / wake superposition over dynamic runtime emitters",
+          "readiness_audit": {
+            "effective_dim_est": 16,
+            "dim_notes": [
+              "array_or_table_inputs:['uWkE', 'uWkH']"
+            ],
+            "gate_pure_extraction": true,
+            "gate_low_dim_le_5": false,
+            "gate_smooth_branching": true,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+          }
+        },
+        {
+          "repo": "arsrelate/arrow-over-black-sand",
+          "lang": "glsl",
+          "name": "airGlow",
+          "family_tag": "flare_bloom",
+          "domain_tag": "atmosphere_optics",
+          "loop_bounds": [
+            4
+          ],
+          "effective_alu": 200,
+          "category": "A",
+          "subtype": "volumetric_lorentz_line_integral",
+          "rationale": "Multiscale Lorentzian volumetric halo line integral (atan radial sum)",
+          "readiness_audit": {
+            "effective_dim_est": 3,
+            "dim_notes": [
+              "array_or_table_inputs:['uHalo']"
+            ],
+            "gate_pure_extraction": true,
+            "gate_low_dim_le_5": true,
+            "gate_smooth_branching": true,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": true,
+            "primary_failure_mode": null
+          }
+        },
+        {
+          "repo": "invertedworld/coast",
+          "lang": "glsl",
+          "name": "caustic",
+          "family_tag": "other",
+          "domain_tag": "atmosphere_optics",
+          "loop_bounds": [
+            3
+          ],
+          "effective_alu": 264,
+          "category": "A",
+          "subtype": "procedural_caustic_wave_sum",
+          "rationale": "Multi-octave trigonometric caustic interference sum",
+          "readiness_audit": {
+            "effective_dim_est": 3,
+            "dim_notes": [],
+            "gate_pure_extraction": true,
+            "gate_low_dim_le_5": true,
+            "gate_smooth_branching": false,
+            "gate_continuum_solvable": false,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "non_continuum_oscillatory_art"
+          }
+        },
+        {
+          "repo": "CW106/ascii-live-wallpaper",
+          "lang": "js",
+          "name": "energy",
+          "family_tag": "other",
+          "domain_tag": "other_math",
+          "loop_bounds": [],
+          "effective_alu": 16,
+          "category": "A",
+          "subtype": "coupled_pendulum_hamiltonian_sum",
+          "rationale": "Discrete mechanical Hamiltonian sum over coupled pendulum state vector",
+          "readiness_audit": {
+            "effective_dim_est": 16,
+            "dim_notes": [
+              "array_or_table_inputs:['s.om', 's.th']"
+            ],
+            "gate_pure_extraction": false,
+            "gate_low_dim_le_5": false,
+            "gate_smooth_branching": true,
+            "gate_continuum_solvable": true,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "stateful_or_texture_coupling"
+          }
+        },
+        {
+          "repo": "Megasu/jimao-3a-game",
+          "lang": "js",
+          "name": "Lb",
+          "family_tag": "other",
+          "domain_tag": "dynamics_motion",
+          "loop_bounds": [],
+          "effective_alu": 29,
+          "category": "A",
+          "subtype": "spectral_gerstner_wave_sum",
+          "rationale": "Dispersive sinusoidal/Gerstner ocean wave superposition over spectral wave table",
+          "readiness_audit": {
+            "effective_dim_est": 16,
+            "dim_notes": [
+              "array_or_table_inputs:['table:B1']"
+            ],
+            "gate_pure_extraction": false,
+            "gate_low_dim_le_5": false,
+            "gate_smooth_branching": true,
+            "gate_continuum_solvable": false,
+            "distillation_ready_pass": false,
+            "primary_failure_mode": "stateful_or_texture_coupling"
+          }
+        }
+      ]
+    },
+    "sampled_100_records": [
+      {
+        "repo": "ChetasLua/the-tea-ride",
+        "lang": "glsl",
+        "name": "mkRock",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [
+          8,
+          3
+        ],
+        "effective_alu": 696,
+        "category": "A",
+        "subtype": "multi_emitter_wave_wake_superposition",
+        "rationale": "Damped cylindrical wave / shock-shell / wake superposition over dynamic runtime emitters",
+        "readiness_audit": {
+          "effective_dim_est": 16,
+          "dim_notes": [
+            "array_or_table_inputs:['uPok', 'uRip']"
+          ],
+          "gate_pure_extraction": true,
+          "gate_low_dim_le_5": false,
+          "gate_smooth_branching": true,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+        }
+      },
+      {
+        "repo": "Bondpley/DimiEngine",
+        "lang": "glsl",
+        "name": "rayVisibility",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          12
+        ],
+        "effective_alu": 228,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "iamtechartist/obsidian",
+        "lang": "glsl",
+        "name": "bandBorder",
+        "family_tag": "other",
+        "domain_tag": "acoustics",
+        "loop_bounds": [
+          2,
+          2
+        ],
+        "effective_alu": 88,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "GarfieldHuang/sakura-river",
+        "lang": "glsl",
+        "name": "pridge",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [
+          8
+        ],
+        "effective_alu": 80,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "glsl",
+        "name": "roomLight",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 38,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "RezAIT00/the-city-stands-up",
+        "lang": "glsl",
+        "name": "bayLift",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [
+          4,
+          6
+        ],
+        "effective_alu": 1080,
+        "category": "A",
+        "subtype": "multi_emitter_wave_wake_superposition",
+        "rationale": "Damped cylindrical wave / shock-shell / wake superposition over dynamic runtime emitters",
+        "readiness_audit": {
+          "effective_dim_est": 16,
+          "dim_notes": [
+            "array_or_table_inputs:['uRing', 'uWake']"
+          ],
+          "gate_pure_extraction": true,
+          "gate_low_dim_le_5": false,
+          "gate_smooth_branching": false,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+        }
+      },
+      {
+        "repo": "ChetasLua/crimson-loong",
+        "lang": "glsl",
+        "name": "W",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [
+          3,
+          2
+        ],
+        "effective_alu": 375,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "vuyp/horizon-drive",
+        "lang": "glsl",
+        "name": "wxLamps",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 48,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "glsl",
+        "name": "uwHess",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 43,
+        "category": "A",
+        "subtype": "spectral_gerstner_wave_sum",
+        "rationale": "Dispersive sinusoidal/Gerstner ocean wave superposition over spectral wave table",
+        "readiness_audit": {
+          "effective_dim_est": 16,
+          "dim_notes": [
+            "array_or_table_inputs:['uCB', 'uCW']"
+          ],
+          "gate_pure_extraction": true,
+          "gate_low_dim_le_5": false,
+          "gate_smooth_branching": false,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+        }
+      },
+      {
+        "repo": "Strezia/ocean-shallows",
+        "lang": "glsl",
+        "name": "voronoiEdge",
+        "family_tag": "worley_voronoi",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 63,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "vuyp/horizon-drive",
+        "lang": "glsl",
+        "name": "fxaa",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 120,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "ChetasLua/crimson-loong",
+        "lang": "glsl",
+        "name": "airShell",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 17,
+        "category": "A",
+        "subtype": "multi_emitter_wave_wake_superposition",
+        "rationale": "Damped cylindrical wave / shock-shell / wake superposition over dynamic runtime emitters",
+        "readiness_audit": {
+          "effective_dim_est": 16,
+          "dim_notes": [
+            "array_or_table_inputs:['uWkE', 'uWkH']"
+          ],
+          "gate_pure_extraction": true,
+          "gate_low_dim_le_5": false,
+          "gate_smooth_branching": false,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+        }
+      },
+      {
+        "repo": "ChetasLua/gorilla-to-world",
+        "lang": "glsl",
+        "name": "gridS",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [
+          4,
+          4
+        ],
+        "effective_alu": 60,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "sunSeen",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          2
+        ],
+        "effective_alu": 64,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "ZWD11/house-plan-designer",
+        "lang": "glsl",
+        "name": "SMAASearchYDown",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 23,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "vuyp/horizon-drive",
+        "lang": "glsl",
+        "name": "ridge",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 18,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "iamtechartist/obsidian",
+        "lang": "glsl",
+        "name": "cellEdge",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 19,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "ChetasLua/the-tea-ride",
+        "lang": "glsl",
+        "name": "kuw",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [
+          4,
+          3,
+          3
+        ],
+        "effective_alu": 92,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "vuyp/horizon-drive",
+        "lang": "glsl",
+        "name": "rdVoronoiEdge",
+        "family_tag": "worley_voronoi",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 21,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "F",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 19,
+        "category": "C",
+        "subtype": "general_array_or_geometry_loop",
+        "rationale": "General-purpose array/geometry/control-flow loop without physical governing law"
+      },
+      {
+        "repo": "iamtechartist/obsidian",
+        "lang": "glsl",
+        "name": "crust",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 51,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "ScottieFox/caustic-volume",
+        "lang": "glsl",
+        "name": "laserGlow",
+        "family_tag": "flare_bloom",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 112,
+        "category": "A",
+        "subtype": "volumetric_hg_beam_scattering",
+        "rationale": "Volumetric Henyey-Greenstein Gaussian beam scattering integral over dynamic laser segments",
+        "readiness_audit": {
+          "effective_dim_est": 16,
+          "dim_notes": [
+            "array_or_table_inputs:['texelFetch_buffer']"
+          ],
+          "gate_pure_extraction": false,
+          "gate_low_dim_le_5": false,
+          "gate_smooth_branching": false,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "stateful_or_texture_coupling"
+        }
+      },
+      {
+        "repo": "ChetasLua/crimson-loong",
+        "lang": "glsl",
+        "name": "dScale",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          4,
+          2
+        ],
+        "effective_alu": 336,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "evalIridescence",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          2
+        ],
+        "effective_alu": 84,
+        "category": "A",
+        "subtype": "thin_film_optical_interference_sum",
+        "rationale": "Airy thin-film multi-bounce spectral interference loop (exact optics law)",
+        "readiness_audit": {
+          "effective_dim_est": 3,
+          "dim_notes": [],
+          "gate_pure_extraction": true,
+          "gate_low_dim_le_5": true,
+          "gate_smooth_branching": true,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": true,
+          "primary_failure_mode": null
+        }
+      },
+      {
+        "repo": "ChetasLua/crimson-loong",
+        "lang": "glsl",
+        "name": "clWake",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 43,
+        "category": "A",
+        "subtype": "multi_emitter_wave_wake_superposition",
+        "rationale": "Damped cylindrical wave / shock-shell / wake superposition over dynamic runtime emitters",
+        "readiness_audit": {
+          "effective_dim_est": 16,
+          "dim_notes": [
+            "array_or_table_inputs:['uWkE', 'uWkH']"
+          ],
+          "gate_pure_extraction": true,
+          "gate_low_dim_le_5": false,
+          "gate_smooth_branching": true,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "high_dim_dynamic_array_d_gt_5"
+        }
+      },
+      {
+        "repo": "argofowl/ferro-toggle",
+        "lang": "glsl",
+        "name": "softShadow",
+        "family_tag": "shadow_ao",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          40
+        ],
+        "effective_alu": 1520,
+        "category": "B",
+        "subtype": "sdf_or_shadow_raymarch",
+        "rationale": "Scene-geometry raymarch / shadow-map / heightmap visibility loop"
+      },
+      {
+        "repo": "argofowl/ferro-toggle",
+        "lang": "glsl",
+        "name": "crown",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [
+          4
+        ],
+        "effective_alu": 880,
+        "category": "B",
+        "subtype": "scene_procedural_shader_loop",
+        "rationale": "Procedural shader effect loop coupled to scene uniforms/textures"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "glsl",
+        "name": "sgCast",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [
+          6
+        ],
+        "effective_alu": 264,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "lightP",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          3,
+          6
+        ],
+        "effective_alu": 1128,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "H",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [
+          6
+        ],
+        "effective_alu": 102,
+        "category": "C",
+        "subtype": "general_array_or_geometry_loop",
+        "rationale": "General-purpose array/geometry/control-flow loop without physical governing law"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "getPointShadow",
+        "family_tag": "shadow_ao",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          5
+        ],
+        "effective_alu": 300,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "vuyp/horizon-drive",
+        "lang": "glsl",
+        "name": "worley",
+        "family_tag": "worley_voronoi",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 26,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "ChetasLua/gorilla-to-world",
+        "lang": "glsl",
+        "name": "shadow",
+        "family_tag": "shadow_ao",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 15,
+        "category": "B",
+        "subtype": "sdf_or_shadow_raymarch",
+        "rationale": "Scene-geometry raymarch / shadow-map / heightmap visibility loop"
+      },
+      {
+        "repo": "GarfieldHuang/sakura-river",
+        "lang": "glsl",
+        "name": "glowLight",
+        "family_tag": "flare_bloom",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 28,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "pn",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [
+          8
+        ],
+        "effective_alu": 240,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "mayakhalil-cmd/INOSCULA",
+        "lang": "glsl",
+        "name": "ino_noise",
+        "family_tag": "value_grad_noise",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [
+          15
+        ],
+        "effective_alu": 420,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "vuyp/horizon-drive",
+        "lang": "glsl",
+        "name": "hdRainRings",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [
+          2
+        ],
+        "effective_alu": 136,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "mrigankad/kittiwake-light",
+        "lang": "glsl",
+        "name": "lamps",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [
+          8
+        ],
+        "effective_alu": 328,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "MatinShahin/digital-oil-field",
+        "lang": "glsl",
+        "name": "coverOf",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [
+          6,
+          10
+        ],
+        "effective_alu": 190,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "jamiemarsland/golden-hour-ride",
+        "lang": "glsl",
+        "name": "flakes",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [
+          2
+        ],
+        "effective_alu": 170,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "gn",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [
+          4
+        ],
+        "effective_alu": 160,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "Nipale-ai/opus-5-5-overnight-builds",
+        "lang": "glsl",
+        "name": "searchYDown",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 11,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "rupertgermann/castle-defense",
+        "lang": "glsl",
+        "name": "DetermineEdgeBlendFactor",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 39,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "RezAIT00/the-city-stands-up",
+        "lang": "glsl",
+        "name": "cloudDens",
+        "family_tag": "clouds",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          16
+        ],
+        "effective_alu": 1680,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "arsrelate/arrow-over-black-sand",
+        "lang": "glsl",
+        "name": "airGlow",
+        "family_tag": "flare_bloom",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          4
+        ],
+        "effective_alu": 200,
+        "category": "A",
+        "subtype": "volumetric_lorentz_line_integral",
+        "rationale": "Multiscale Lorentzian volumetric halo line integral (atan radial sum)",
+        "readiness_audit": {
+          "effective_dim_est": 3,
+          "dim_notes": [
+            "array_or_table_inputs:['uHalo']"
+          ],
+          "gate_pure_extraction": true,
+          "gate_low_dim_le_5": true,
+          "gate_smooth_branching": true,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": true,
+          "primary_failure_mode": null
+        }
+      },
+      {
+        "repo": "ChetasLua/the-tea-ride",
+        "lang": "glsl",
+        "name": "trShadow",
+        "family_tag": "shadow_ao",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          12,
+          28
+        ],
+        "effective_alu": 1372,
+        "category": "C",
+        "subtype": "screen_space_postprocess_filter",
+        "rationale": "Texture/post-processing tap loop (FXAA/SMAA/Kuwahara/bicubic sampler)"
+      },
+      {
+        "repo": "vuyp/horizon-drive",
+        "lang": "glsl",
+        "name": "fbm",
+        "family_tag": "fbm",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 11,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "guangu-coding/zhujiang-rainy-night",
+        "lang": "glsl",
+        "name": "lensDrops",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [
+          2
+        ],
+        "effective_alu": 68,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "glsl",
+        "name": "caustic",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          3
+        ],
+        "effective_alu": 264,
+        "category": "A",
+        "subtype": "procedural_caustic_wave_sum",
+        "rationale": "Multi-octave trigonometric caustic interference sum",
+        "readiness_audit": {
+          "effective_dim_est": 3,
+          "dim_notes": [],
+          "gate_pure_extraction": true,
+          "gate_low_dim_le_5": true,
+          "gate_smooth_branching": false,
+          "gate_continuum_solvable": false,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "non_continuum_oscillatory_art"
+        }
+      },
+      {
+        "repo": "Strezia/ocean-shallows",
+        "lang": "glsl",
+        "name": "chopGrad",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 20,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "js",
+        "name": "lhMake",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 84,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "loktar00/sled-free-exact",
+        "lang": "js",
+        "name": "trackPoint",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [
+          2,
+          12
+        ],
+        "effective_alu": 888,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "chenxinhai030613/taipei-gta",
+        "lang": "js",
+        "name": "updateMissions",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 48,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "liangdabiao/dsh-edulab",
+        "lang": "js",
+        "name": "updateElectrons",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 40,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "RezAIT00/the-city-stands-up",
+        "lang": "js",
+        "name": "boltGeo",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 37,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "js",
+        "name": "dinghySummon",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 59,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "StarKnightt/fjord-flight",
+        "lang": "js",
+        "name": "Cw",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 159,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "Megasu/jimao-3a-game",
+        "lang": "js",
+        "name": "V8",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 90,
+        "category": "C",
+        "subtype": "general_array_or_geometry_loop",
+        "rationale": "General-purpose array/geometry/control-flow loop without physical governing law"
+      },
+      {
+        "repo": "YANGYOUHENG1/flora-morph",
+        "lang": "js",
+        "name": "_d",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 38,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "shubhu121/canopy-passage",
+        "lang": "js",
+        "name": "Qm",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 120,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "ChetasLua/ao-bot-reveal-trailer",
+        "lang": "js",
+        "name": "iM",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 122,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "ZWD11/house-plan-designer",
+        "lang": "js",
+        "name": "YB",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 83,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "CW106/ascii-live-wallpaper",
+        "lang": "js",
+        "name": "rnRidge",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 96,
+        "category": "C",
+        "subtype": "general_array_or_geometry_loop",
+        "rationale": "General-purpose array/geometry/control-flow loop without physical governing law"
+      },
+      {
+        "repo": "rupertgermann/castle-defense",
+        "lang": "js",
+        "name": "m",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          4,
+          31
+        ],
+        "effective_alu": 2418,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "StarKnightt/golden-line",
+        "lang": "js",
+        "name": "CM",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 103,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "chenxinhai030613/taipei-gta",
+        "lang": "js",
+        "name": "fillBlock",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 58,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "nathan6609/roadster-launch",
+        "lang": "js",
+        "name": "updateRings",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 63,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "js",
+        "name": "fishBoats",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 74,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "nicoo-474/sakura-sky-island",
+        "lang": "js",
+        "name": "makeGroundTexture",
+        "family_tag": "other",
+        "domain_tag": "acoustics",
+        "loop_bounds": [
+          22
+        ],
+        "effective_alu": 1430,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "ZWD11/house-plan-designer",
+        "lang": "js",
+        "name": "T3",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 95,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "js",
+        "name": "catPickTarget",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 73,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "jaihari2006/rc-car-in-class-",
+        "lang": "js",
+        "name": "burst",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 25,
+        "category": "B",
+        "subtype": "multi_light_or_stateful_agent_loop",
+        "rationale": "Dynamic scene light array shading, particle emitter, or stateful game AI loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "js",
+        "name": "peakAdd",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 32,
+        "category": "B",
+        "subtype": "stochastic_noise_fbm_worley",
+        "rationale": "Procedural stochastic noise / FBM / Worley-Voronoi / cellular pattern loop"
+      },
+      {
+        "repo": "Foxybotyy/midnight-ramen-alley",
+        "lang": "js",
+        "name": "computeLevels",
+        "family_tag": "terrain_height",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 56,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "RezAIT00/the-city-stands-up",
+        "lang": "js",
+        "name": "limitTP",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 76,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "js",
+        "name": "lhTube",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 104,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "ChetasLua/the-tea-ride",
+        "lang": "js",
+        "name": "hipRoof",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 68,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "invertedworld/coast",
+        "lang": "js",
+        "name": "eyeRoom",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [
+          8
+        ],
+        "effective_alu": 216,
+        "category": "B",
+        "subtype": "sdf_or_shadow_raymarch",
+        "rationale": "Scene-geometry raymarch / shadow-map / heightmap visibility loop"
+      },
+      {
+        "repo": "CW106/ascii-live-wallpaper",
+        "lang": "js",
+        "name": "energy",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 16,
+        "category": "A",
+        "subtype": "coupled_pendulum_hamiltonian_sum",
+        "rationale": "Discrete mechanical Hamiltonian sum over coupled pendulum state vector",
+        "readiness_audit": {
+          "effective_dim_est": 16,
+          "dim_notes": [
+            "array_or_table_inputs:['s.om', 's.th']"
+          ],
+          "gate_pure_extraction": false,
+          "gate_low_dim_le_5": false,
+          "gate_smooth_branching": true,
+          "gate_continuum_solvable": true,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "stateful_or_texture_coupling"
+        }
+      },
+      {
+        "repo": "MingoZhou/glass-ark",
+        "lang": "js",
+        "name": "bFox",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 96,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "eric-thy/sakura-valley",
+        "lang": "js",
+        "name": "addRockCluster",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 61,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "vijaykrishna483-cms/iitm-craft",
+        "lang": "js",
+        "name": "fillet",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 79,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "StarKnightt/fjord-flight",
+        "lang": "js",
+        "name": "jC",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 71,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "ScottieFox/caustic-volume",
+        "lang": "js",
+        "name": "dropObject",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 70,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "x66ccff/Bpex",
+        "lang": "js",
+        "name": "ao",
+        "family_tag": "shadow_ao",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 24,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "makerjackie/the-big-one",
+        "lang": "js",
+        "name": "Eg",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 59,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "shubhu121/canopy-passage",
+        "lang": "js",
+        "name": "bg",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          3,
+          3
+        ],
+        "effective_alu": 330,
+        "category": "C",
+        "subtype": "general_array_or_geometry_loop",
+        "rationale": "General-purpose array/geometry/control-flow loop without physical governing law"
+      },
+      {
+        "repo": "eric-thy/windbell-bay",
+        "lang": "js",
+        "name": "Ad",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [],
+        "effective_alu": 29,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "xiaofolanyang-jpg/bianshui-flower-market",
+        "lang": "js",
+        "name": "K2",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [
+          16
+        ],
+        "effective_alu": 1088,
+        "category": "C",
+        "subtype": "general_array_or_geometry_loop",
+        "rationale": "General-purpose array/geometry/control-flow loop without physical governing law"
+      },
+      {
+        "repo": "CW106/ascii-live-wallpaper",
+        "lang": "js",
+        "name": "done",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 23,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "Megasu/jimao-3a-game",
+        "lang": "js",
+        "name": "Lb",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 29,
+        "category": "A",
+        "subtype": "spectral_gerstner_wave_sum",
+        "rationale": "Dispersive sinusoidal/Gerstner ocean wave superposition over spectral wave table",
+        "readiness_audit": {
+          "effective_dim_est": 16,
+          "dim_notes": [
+            "array_or_table_inputs:['table:B1']"
+          ],
+          "gate_pure_extraction": false,
+          "gate_low_dim_le_5": false,
+          "gate_smooth_branching": true,
+          "gate_continuum_solvable": false,
+          "distillation_ready_pass": false,
+          "primary_failure_mode": "stateful_or_texture_coupling"
+        }
+      },
+      {
+        "repo": "StarKnightt/golden-line",
+        "lang": "js",
+        "name": "mV",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 39,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "Nipale-ai/opus-5-5-overnight-builds",
+        "lang": "js",
+        "name": "qe",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [],
+        "effective_alu": 69,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "ZWD11/house-plan-designer",
+        "lang": "js",
+        "name": "SI",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 45,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "ZWD11/house-plan-designer",
+        "lang": "js",
+        "name": "mN",
+        "family_tag": "other",
+        "domain_tag": "atmosphere_optics",
+        "loop_bounds": [
+          12
+        ],
+        "effective_alu": 1908,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "MatinShahin/digital-oil-field",
+        "lang": "js",
+        "name": "sideArc",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 37,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "s045pd/typhoon-container-terminal",
+        "lang": "js",
+        "name": "cx",
+        "family_tag": "other",
+        "domain_tag": "other_math",
+        "loop_bounds": [],
+        "effective_alu": 52,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "youssef22karam/3d-procedural-fish-generator",
+        "lang": "js",
+        "name": "fish_lip",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 94,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      },
+      {
+        "repo": "nathan6609/roadster-launch",
+        "lang": "js",
+        "name": "marsSolid",
+        "family_tag": "other",
+        "domain_tag": "terrain_noise",
+        "loop_bounds": [],
+        "effective_alu": 81,
+        "category": "B",
+        "subtype": "sdf_or_shadow_raymarch",
+        "rationale": "Scene-geometry raymarch / shadow-map / heightmap visibility loop"
+      },
+      {
+        "repo": "ChetasLua/crimson-loong",
+        "lang": "js",
+        "name": "lookAt",
+        "family_tag": "other",
+        "domain_tag": "dynamics_motion",
+        "loop_bounds": [
+          8
+        ],
+        "effective_alu": 880,
+        "category": "C",
+        "subtype": "geometry_mesh_ui_or_buffer_loop",
+        "rationale": "Procedural mesh/geometry builder, polyline/array generator, audio buffer, or UI/DOM loop"
+      }
+    ]
+  }
+}
