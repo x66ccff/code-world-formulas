@@ -1,0 +1,1039 @@
+{
+  "count": 32,
+  "permissive_count": 24,
+  "kernels": [
+    {
+      "kernel_id": "F3.1",
+      "domain": "Radiative Sky",
+      "name": "Spherical Ozone Slant Depth",
+      "repository": "StarKnightt/sky-islands & fedor655/earth-from-orbit",
+      "enclosing_function": "odS_ozone(h0, mu, h_oz, dh, RE)",
+      "license": "None/Unlicensed",
+      "permissive_open_source": false,
+      "regime": "Regime_I",
+      "orig_alu": 260,
+      "ours_alu": 76,
+      "alu_cut_x": 3.42,
+      "loop32_db": 35.18,
+      "ours_fp32_db": 126.85,
+      "fresh_xte_fp32_db": 126.34,
+      "single_precision_certified": true,
+      "domain_box": {
+        "h0_km": [
+          0.0,
+          100.0
+        ],
+        "mu": [
+          -0.18,
+          1.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "F3.4",
+      "domain": "Radiative Sky",
+      "name": "Auroral Shell Limb Radiance",
+      "repository": "BryanDacMonald/weather-cloudscape",
+      "enclosing_function": "aurora_column(sE, uAur)",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 960,
+      "ours_alu": 30,
+      "alu_cut_x": 32.0,
+      "loop32_db": 35.03,
+      "ours_fp32_db": 131.22,
+      "fresh_xte_fp32_db": 131.02,
+      "single_precision_certified": true,
+      "domain_box": {
+        "h0_km": [
+          0.0,
+          100.0
+        ],
+        "mu": [
+          -0.18,
+          1.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "K1.3",
+      "domain": "Radiative Sky",
+      "name": "Multi-Scattering Sky Transfer",
+      "repository": "a65041230/webgpu-gaussian-plume",
+      "enclosing_function": "fs(in: FSOut) [#lut_ms: 8x8x20 Hillaire Multi-Scattering Transfer Psi_ms Blue]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 159488,
+      "ours_alu": 249,
+      "alu_cut_x": 640.51,
+      "loop32_db": 20.96,
+      "ours_fp32_db": 105.58,
+      "fresh_xte_fp32_db": 105.26,
+      "single_precision_certified": true,
+      "domain_box": {
+        "muS": [
+          0.05,
+          1.0
+        ],
+        "h_km": [
+          0.05,
+          70.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "K1.4",
+      "domain": "Radiative Sky",
+      "name": "Planetary-Limb Double Integral",
+      "repository": "Baijidot/changye",
+      "enclosing_function": "fsAtmo(in: FSOut) [WGSL 16x8 Nested Planetary-Limb Double Integral]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 4832,
+      "ours_alu": 140,
+      "alu_cut_x": 34.51,
+      "loop32_db": 37.03,
+      "ours_fp32_db": 118.42,
+      "fresh_xte_fp32_db": 118.21,
+      "single_precision_certified": true,
+      "domain_box": {
+        "h_imp": [
+          0.001,
+          0.055
+        ],
+        "s_u": [
+          0.4,
+          0.82
+        ],
+        "s_d": [
+          -0.55,
+          0.55
+        ],
+        "sig": [
+          2.0,
+          10.5
+        ]
+      }
+    },
+    {
+      "kernel_id": "F2.1",
+      "domain": "Optics & Kerr",
+      "name": "Grazing Snell Quartic Refraction",
+      "repository": "ScottieFox/caustic-volume",
+      "enclosing_function": "lampDirWater(R, H, D, eta)",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 87,
+      "ours_alu": 58,
+      "alu_cut_x": 1.5,
+      "loop32_db": 47.97,
+      "ours_fp32_db": 124.57,
+      "fresh_xte_fp32_db": 121.69,
+      "single_precision_certified": true,
+      "domain_box": {
+        "R": [
+          0.001,
+          12.0
+        ],
+        "H": [
+          0.02,
+          3.0
+        ],
+        "D": [
+          0.02,
+          3.0
+        ],
+        "eta": [
+          1.15,
+          2.45
+        ]
+      }
+    },
+    {
+      "kernel_id": "F2.2",
+      "domain": "Optics & Kerr",
+      "name": "Thick-Slab Snell Exit Angle",
+      "repository": "aarontran321/paper-boat",
+      "enclosing_function": "underScene_snellAngle(R, H, D, eta)",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 126,
+      "ours_alu": 59,
+      "alu_cut_x": 2.14,
+      "loop32_db": 45.96,
+      "ours_fp32_db": 136.53,
+      "fresh_xte_fp32_db": 137.04,
+      "single_precision_certified": true,
+      "domain_box": {
+        "R": [
+          0.001,
+          12.0
+        ],
+        "H": [
+          0.02,
+          3.0
+        ],
+        "D": [
+          0.02,
+          3.0
+        ],
+        "eta": [
+          1.15,
+          2.45
+        ]
+      }
+    },
+    {
+      "kernel_id": "K7.3",
+      "domain": "Optics & Kerr",
+      "name": "Thick Ball-Lens Snell Deviation",
+      "repository": "cobogo/Sphere-Moire",
+      "enclosing_function": "buildLUT(cfgD) [1,500-ray 3D Snell trace + 2,048-LUT inversion]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 73500,
+      "ours_alu": 109,
+      "alu_cut_x": 674.31,
+      "loop32_db": 145.65,
+      "ours_fp32_db": 131.61,
+      "fresh_xte_fp32_db": 130.25,
+      "single_precision_certified": true,
+      "domain_box": {
+        "rho": [
+          0.02,
+          0.28
+        ],
+        "nr": [
+          1.35,
+          1.85
+        ],
+        "Dr": [
+          3.0,
+          12.0
+        ],
+        "cRel": [
+          0.0,
+          0.45
+        ]
+      }
+    },
+    {
+      "kernel_id": "K9.3",
+      "domain": "Optics & Kerr",
+      "name": "Spinning Kerr Disk Emission Radius",
+      "repository": "Sowpnil-Roy/Galaxy_Black_Hole",
+      "enclosing_function": "castRay / geoRhs",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 30800,
+      "ours_alu": 224,
+      "alu_cut_x": 137.5,
+      "loop32_db": 79.88,
+      "ours_fp32_db": 104.31,
+      "fresh_xte_fp32_db": 107.02,
+      "single_precision_certified": true,
+      "domain_box": {
+        "b_scr": [
+          7.5,
+          15.6
+        ],
+        "phi_scr": [
+          -3.141592653589793,
+          3.141592653589793
+        ],
+        "a": [
+          0.0,
+          0.95
+        ],
+        "th_o": [
+          0.35,
+          1.1
+        ],
+        "d_obs": 39.0
+      }
+    },
+    {
+      "kernel_id": "F1.3",
+      "domain": "Waves & Ascent",
+      "name": "Capillary-Gravity Wave Dispersion",
+      "repository": "Noniv/web-ocean",
+      "enclosing_function": "capillaryGravityK(w, h, Bo)",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 864,
+      "ours_alu": 58,
+      "alu_cut_x": 14.9,
+      "loop32_db": 155.63,
+      "ours_fp32_db": 114.87,
+      "fresh_xte_fp32_db": 115.22,
+      "single_precision_certified": true,
+      "domain_box": {
+        "omega": [
+          0.4,
+          8.0
+        ],
+        "h": [
+          0.1,
+          20.0
+        ],
+        "Bo_inv": [
+          0.0,
+          0.08
+        ]
+      }
+    },
+    {
+      "kernel_id": "K9.1",
+      "domain": "Waves & Ascent",
+      "name": "Nonlinear Fenton Wave Dispersion",
+      "repository": "Directoremami/WaveCAE",
+      "enclosing_function": "fentonOnce",
+      "license": "Apache-2.0",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 104400,
+      "ours_alu": 120,
+      "alu_cut_x": 870.0,
+      "loop32_db": 157.55,
+      "ours_fp32_db": 110.66,
+      "fresh_xte_fp32_db": 111.15,
+      "single_precision_certified": true,
+      "domain_box": {
+        "Hd": [
+          0.005,
+          0.55
+        ],
+        "tau": [
+          2.5,
+          12.0
+        ],
+        "gamma_Miche": [
+          0.05,
+          0.7
+        ]
+      }
+    },
+    {
+      "kernel_id": "N25",
+      "domain": "Waves & Ascent",
+      "name": "Inverse Linear-Drag Cannon Pitch",
+      "repository": "olekashiwa/CreateBigCannons-BallisticCalculator",
+      "enclosing_function": "Inverse Linear-Drag Ballistic Target-Hitting Pitch Angle theta_low (rad)",
+      "license": "None/Unlicensed",
+      "permissive_open_source": false,
+      "regime": "Regime_I",
+      "orig_alu": 40180,
+      "ours_alu": 120,
+      "alu_cut_x": 334.83,
+      "loop32_db": 29.08,
+      "ours_fp32_db": 130.86,
+      "fresh_xte_fp32_db": 131.43,
+      "single_precision_certified": true,
+      "domain_box": {
+        "a": [
+          0.08,
+          0.42
+        ],
+        "b": [
+          0.05,
+          0.35
+        ],
+        "s": [
+          -0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "kernel_id": "K3.4",
+      "domain": "Waves & Ascent",
+      "name": "Atmospheric Gravity-Turn Ascent Loss",
+      "repository": "neilbeckwith/rocket-launch-simulator",
+      "enclosing_function": "simulate(p) [Stage-1 Variable-Mass Gravity-Turn Ascent while-loop dv_loss]",
+      "license": "None/Unlicensed",
+      "permissive_open_source": false,
+      "regime": "Regime_I",
+      "orig_alu": 611633,
+      "ours_alu": 211,
+      "alu_cut_x": 2898.73,
+      "loop32_db": 57.39,
+      "ours_fp32_db": 115.01,
+      "fresh_xte_fp32_db": 114.29,
+      "single_precision_certified": true,
+      "domain_box": {
+        "twr_sea": [
+          1.9,
+          2.5
+        ],
+        "isp_vac": [
+          310.0,
+          380.0
+        ],
+        "aggr": [
+          0.6,
+          1.4
+        ],
+        "cd0": [
+          0.15,
+          0.55
+        ]
+      }
+    },
+    {
+      "kernel_id": "K4.1",
+      "domain": "Quantum & StatMech",
+      "name": "Yukawa Screened S-Wave Phase Shift",
+      "repository": "debo-flow/Schrodinger-Equation-Solver",
+      "enclosing_function": "solvePartialWaveYukawaGraded(V0, R, E, l=0, N=320)",
+      "license": "BSD-3-Clause",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 23074,
+      "ours_alu": 119,
+      "alu_cut_x": 193.9,
+      "loop32_db": 30.01,
+      "ours_fp32_db": 145.73,
+      "fresh_xte_fp32_db": 145.83,
+      "single_precision_certified": true,
+      "domain_box": {
+        "V0": [
+          0.1,
+          0.7
+        ],
+        "R": [
+          0.6,
+          1.0
+        ],
+        "En": [
+          0.2,
+          6.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "K4.2",
+      "domain": "Quantum & StatMech",
+      "name": "Yukawa Screened P-Wave Phase Shift",
+      "repository": "debo-flow/Schrodinger-Equation-Solver",
+      "enclosing_function": "solvePartialWaveYukawaGraded(V0, R, E, l=1, N=320)",
+      "license": "BSD-3-Clause",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 24694,
+      "ours_alu": 140,
+      "alu_cut_x": 176.39,
+      "loop32_db": 21.06,
+      "ours_fp32_db": 133.94,
+      "fresh_xte_fp32_db": 133.47,
+      "single_precision_certified": true,
+      "domain_box": {
+        "V0": [
+          0.3,
+          2.2
+        ],
+        "R": [
+          0.6,
+          1.5
+        ],
+        "En": [
+          0.2,
+          6.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "K4.3",
+      "domain": "Quantum & StatMech",
+      "name": "Transverse Ising Dynamical Rate",
+      "repository": "debo-flow/Schrodinger-Equation-Solver",
+      "enclosing_function": "exactThermoDQPTRateTFIM(tArr, hi, hf) [nk=220]",
+      "license": "BSD-3-Clause",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 17600,
+      "ours_alu": 223,
+      "alu_cut_x": 78.92,
+      "loop32_db": 149.71,
+      "ours_fp32_db": 127.49,
+      "fresh_xte_fp32_db": 127.74,
+      "single_precision_certified": true,
+      "domain_box": {
+        "t": [
+          0.02,
+          0.35
+        ],
+        "hi": [
+          1.5,
+          2.5
+        ],
+        "hf": [
+          1.5,
+          3.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "K4.4",
+      "domain": "Quantum & StatMech",
+      "name": "Tricritical Landau Quintic Order",
+      "repository": "PhysicsArnau/ising-landau-interactive-AI",
+      "enclosing_function": "bisectMonotone(dfL, -2.2, 2.2) [70-step Tricritical Landau Quintic]",
+      "license": "None/Unlicensed",
+      "permissive_open_source": false,
+      "regime": "Regime_II",
+      "orig_alu": 437,
+      "ours_alu": 76,
+      "alu_cut_x": 5.75,
+      "loop32_db": 153.49,
+      "ours_fp32_db": 120.36,
+      "fresh_xte_fp32_db": 119.58,
+      "single_precision_certified": true,
+      "domain_box": {
+        "a": [
+          0.1,
+          1.0
+        ],
+        "b": [
+          -0.25,
+          1.6
+        ],
+        "h": [
+          0.02,
+          0.5
+        ]
+      }
+    },
+    {
+      "kernel_id": "K5.1",
+      "domain": "Aero & Propulsion",
+      "name": "Coupled-Panel Airfoil Lift Coefficient",
+      "repository": "VishwakVemuru/Airfoil_Bench",
+      "enclosing_function": "NACA 4-Digit Coupled Panel Lift Coefficient C_L(m,p,t,alpha)",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 139040,
+      "ours_alu": 111,
+      "alu_cut_x": 1252.61,
+      "loop32_db": 67.02,
+      "ours_fp32_db": 119.75,
+      "fresh_xte_fp32_db": 119.43,
+      "single_precision_certified": true,
+      "domain_box": {
+        "m": [
+          0.0,
+          0.08
+        ],
+        "p": [
+          0.25,
+          0.65
+        ],
+        "t": [
+          0.04,
+          0.24
+        ],
+        "a": [
+          -0.18,
+          0.26
+        ]
+      }
+    },
+    {
+      "kernel_id": "K5.3",
+      "domain": "Aero & Propulsion",
+      "name": "Turbulent Boundary-Layer Momentum",
+      "repository": "shubham-aero/MultiElementAirfoil",
+      "enclosing_function": "Head (1958) Turbulent BL Entrainment 2-ODE Momentum Thickness theta(s)",
+      "license": "None/Unlicensed",
+      "permissive_open_source": false,
+      "regime": "Regime_II",
+      "orig_alu": 13485,
+      "ours_alu": 217,
+      "alu_cut_x": 62.14,
+      "loop32_db": 119.49,
+      "ours_fp32_db": 114.94,
+      "fresh_xte_fp32_db": 112.91,
+      "single_precision_certified": true,
+      "domain_box": {
+        "Re": [
+          500000.0,
+          10000000.0
+        ],
+        "th0": [
+          0.0003,
+          0.0015
+        ],
+        "beta": [
+          -0.22,
+          0.35
+        ],
+        "s": [
+          0.1,
+          0.75
+        ]
+      }
+    },
+    {
+      "kernel_id": "K7.1",
+      "domain": "Aero & Propulsion",
+      "name": "Propeller Blade-Element Tip-Loss Thrust",
+      "repository": "wadi-li/propeller-calculator",
+      "enclosing_function": "bem(P, G) [400-step coupled BEM + Prandtl tip-loss]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 23434,
+      "ours_alu": 152,
+      "alu_cut_x": 154.17,
+      "loop32_db": 142.3,
+      "ours_fp32_db": 130.56,
+      "fresh_xte_fp32_db": 131.43,
+      "single_precision_certified": true,
+      "domain_box": {
+        "lam": [
+          1.8,
+          3.2
+        ],
+        "bet": [
+          0.42,
+          0.58
+        ],
+        "sig": [
+          0.05,
+          0.25
+        ],
+        "gr": [
+          0.4,
+          2.5
+        ]
+      }
+    },
+    {
+      "kernel_id": "K10.4",
+      "domain": "Aero & Propulsion",
+      "name": "Two-Spool Turbofan Off-Design Bypass",
+      "repository": "AdriaMartos/Aircraft-Engine-Simulation-Analysis",
+      "enclosing_function": "offDesign(A, o, M) [400-Iter Two-Spool Turbofan Off-Design Cycle Matching]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 86800,
+      "ours_alu": 126,
+      "alu_cut_x": 688.89,
+      "loop32_db": 127.02,
+      "ours_fp32_db": 132.85,
+      "fresh_xte_fp32_db": 133.37,
+      "single_precision_certified": true,
+      "domain_box": {
+        "M0": [
+          0.05,
+          0.45
+        ],
+        "h": [
+          0.0,
+          6000.0
+        ],
+        "Tt4": [
+          1350.0,
+          1780.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "K6.1",
+      "domain": "Plasma, Climate & Astro",
+      "name": "Tokamak Finite-Orbit Banana Width",
+      "repository": "mgobbim/Plasma-transport-Explorer-",
+      "enclosing_function": "Tokamak FOW Trapped Banana Radial Excursion Width dr (m)",
+      "license": "None/Unlicensed",
+      "permissive_open_source": false,
+      "regime": "Regime_I",
+      "orig_alu": 1764000,
+      "ours_alu": 163,
+      "alu_cut_x": 10822.09,
+      "loop32_db": 76.42,
+      "ours_fp32_db": 120.42,
+      "fresh_xte_fp32_db": 117.96,
+      "single_precision_certified": true,
+      "domain_box": {
+        "R0": [
+          3.0,
+          8.0
+        ],
+        "B0": [
+          3.0,
+          10.0
+        ],
+        "E_kev": [
+          5.0,
+          120.0
+        ],
+        "eps": [
+          0.1,
+          0.3
+        ],
+        "q": [
+          1.2,
+          3.5
+        ],
+        "kp": [
+          0.15,
+          0.85
+        ],
+        "rhos": [
+          0.00018,
+          0.0079
+        ]
+      }
+    },
+    {
+      "kernel_id": "K6.3",
+      "domain": "Plasma, Climate & Astro",
+      "name": "Budyko-Sellers Planetary Bond Albedo",
+      "repository": "Dengeninoglu/earth-history-sim",
+      "enclosing_function": "Budyko-Sellers Smooth-Logistic EBM Planetary Bond Albedo",
+      "license": "None/Unlicensed",
+      "permissive_open_source": false,
+      "regime": "Regime_I",
+      "orig_alu": 20051,
+      "ours_alu": 60,
+      "alu_cut_x": 334.18,
+      "loop32_db": 25.2,
+      "ours_fp32_db": 127.25,
+      "fresh_xte_fp32_db": 127.28,
+      "single_precision_certified": true,
+      "domain_box": {
+        "Tm": [
+          -10.0,
+          12.0
+        ],
+        "L": [
+          0.75,
+          1.05
+        ]
+      }
+    },
+    {
+      "kernel_id": "K10.2",
+      "domain": "Plasma, Climate & Astro",
+      "name": "Power-Law Orbital Apsidal Precession",
+      "repository": "hectorolivella23-cmyk/Simulaci-n-Orbital",
+      "enclosing_function": "advance(T) [Adaptive Velocity-Verlet Non-Newtonian Orbital Precession]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 246000,
+      "ours_alu": 104,
+      "alu_cut_x": 2365.38,
+      "loop32_db": 108.16,
+      "ours_fp32_db": 145.5,
+      "fresh_xte_fp32_db": 144.8,
+      "single_precision_certified": true,
+      "domain_box": {
+        "n": [
+          0.3,
+          2.5
+        ],
+        "e": [
+          0.02,
+          0.75
+        ]
+      }
+    },
+    {
+      "kernel_id": "K7.2",
+      "domain": "Plasma, Climate & Astro",
+      "name": "Dark-Energy Horizon Turnover Peak",
+      "repository": "allangabrielsch/CosmologyToolbox",
+      "enclosing_function": "solveZ(c, 'DA', target) [70-step golden-section x 240-pt Simpson]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 1411200,
+      "ours_alu": 285,
+      "alu_cut_x": 4951.58,
+      "loop32_db": 56.54,
+      "ours_fp32_db": 119.86,
+      "fresh_xte_fp32_db": 118.46,
+      "single_precision_certified": true,
+      "domain_box": {
+        "Om": [
+          0.2,
+          0.45
+        ],
+        "w0": [
+          -1.3,
+          -0.7
+        ],
+        "wa": [
+          -0.8,
+          0.6
+        ]
+      }
+    },
+    {
+      "kernel_id": "K7.4",
+      "domain": "Circuits, Bio & Acoustics",
+      "name": "Vacuum Triode Nonlinear Bias Current",
+      "repository": "sengokunooyaji/TubePreampSim",
+      "enclosing_function": "stampTubes / dc() [12-stage damped Koren 12AX7 Newton-MNA]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 161631,
+      "ours_alu": 131,
+      "alu_cut_x": 1233.82,
+      "loop32_db": 142.17,
+      "ours_fp32_db": 134.28,
+      "fresh_xte_fp32_db": 134.9,
+      "single_precision_certified": true,
+      "domain_box": {
+        "Vb": [
+          140.0,
+          300.0
+        ],
+        "Rp": [
+          47.0,
+          220.0
+        ],
+        "Rk": [
+          0.82,
+          3.3
+        ],
+        "Vin": [
+          -1.0,
+          0.5
+        ]
+      }
+    },
+    {
+      "kernel_id": "K10.3",
+      "domain": "Circuits, Bio & Acoustics",
+      "name": "Cascaded Diode-Clipper Harmonic Distortion",
+      "repository": "hsaki11/Pedal-Circuit-Lab",
+      "enclosing_function": "thd() [512-Sample x 10-Harmonic Cascaded Tanh Diode-Clipper THD]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 162816,
+      "ours_alu": 120,
+      "alu_cut_x": 1356.8,
+      "loop32_db": 30.66,
+      "ours_fp32_db": 119.89,
+      "fresh_xte_fp32_db": 119.75,
+      "single_precision_certified": true,
+      "domain_box": {
+        "g1": [
+          0.3,
+          6.0
+        ],
+        "g2": [
+          0.3,
+          6.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "K10.6",
+      "domain": "Circuits, Bio & Acoustics",
+      "name": "Skate-Skiing Periodic Balance Power",
+      "repository": "justineberhardt-commits/skiphysics",
+      "enclosing_function": "newton(p, x0, 'V', target) [40-iter damped Newton x 160-step RK4 periodic skate-skiing BVP]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 1821033,
+      "ours_alu": 145,
+      "alu_cut_x": 12558.85,
+      "loop32_db": 95.23,
+      "ours_fp32_db": 114.56,
+      "fresh_xte_fp32_db": 114.55,
+      "single_precision_certified": true,
+      "domain_box": {
+        "grade": [
+          0.0,
+          0.035
+        ],
+        "mu": [
+          0.02,
+          0.055
+        ],
+        "kaero": [
+          0.0028,
+          0.0058
+        ],
+        "V": [
+          3.0,
+          5.5
+        ]
+      }
+    },
+    {
+      "kernel_id": "K8.2",
+      "domain": "Circuits, Bio & Acoustics",
+      "name": "Mach-Doppler Flyover Sound Exposure",
+      "repository": "jaydensui1/Halcyon-HX-4",
+      "enclosing_function": "Convective Mach-Doppler + Atmospheric Absorption Flyover SEL Integral J(M, kap)",
+      "license": "None/Unlicensed",
+      "permissive_open_source": false,
+      "regime": "Regime_I",
+      "orig_alu": 7000,
+      "ours_alu": 108,
+      "alu_cut_x": 64.81,
+      "loop32_db": 42.28,
+      "ours_fp32_db": 138.77,
+      "fresh_xte_fp32_db": 139.33,
+      "single_precision_certified": true,
+      "domain_box": {
+        "M_v": [
+          0.05,
+          0.8
+        ],
+        "kap": [
+          0.02,
+          3.0
+        ]
+      }
+    },
+    {
+      "kernel_id": "N22a",
+      "domain": "Photonics, Ion & QED",
+      "name": "Three-Species Atmospheric Sky Blue",
+      "repository": "JesusGalindez/threejs-ocean-simulator-skills",
+      "enclosing_function": "3-Species Spherical Sky Radiance (Blue/Rayleigh-Dominated Channel)",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 3856,
+      "ours_alu": 313,
+      "alu_cut_x": 12.32,
+      "loop32_db": 63.92,
+      "ours_fp32_db": 121.92,
+      "fresh_xte_fp32_db": 121.63,
+      "single_precision_certified": true,
+      "domain_box": {
+        "dy": [
+          0.08,
+          1.0
+        ],
+        "sy": [
+          0.1,
+          1.0
+        ],
+        "cth": [
+          -0.7,
+          0.85
+        ]
+      }
+    },
+    {
+      "kernel_id": "K9.4",
+      "domain": "Photonics, Ion & QED",
+      "name": "Franck-Condon Vibronic Tunneling Rate",
+      "repository": "tiangroup-ysu/AREtrans",
+      "enclosing_function": "vib(p, add) + spectrum(x, y, add).weight(mu) [Thermally-Broadened Franck-Condon / Huang-Rhys Tunneling]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_I",
+      "orig_alu": 296461,
+      "ours_alu": 459,
+      "alu_cut_x": 645.88,
+      "loop32_db": 46.52,
+      "ours_fp32_db": 137.36,
+      "fresh_xte_fp32_db": 136.07,
+      "single_precision_certified": true,
+      "domain_box": {
+        "S_HR": [
+          0.2,
+          4.0
+        ],
+        "gamma_freq": [
+          0.75,
+          1.35
+        ],
+        "v_max": [
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "kernel_id": "K9.5",
+      "domain": "Photonics, Ion & QED",
+      "name": "Asymmetric-Top Rotational Eigenvalue",
+      "repository": "obayrak/Molecular-Physics",
+      "enclosing_function": "watsonLevels(p, Jmax=8, order=4) + LA.jacobi(H) [5x5 Wang E+ Asymmetric-Top Eigenvalue]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 105922,
+      "ours_alu": 114,
+      "alu_cut_x": 929.14,
+      "loop32_db": 152.51,
+      "ours_fp32_db": 143.49,
+      "fresh_xte_fp32_db": 142.75,
+      "single_precision_certified": true,
+      "domain_box": {
+        "A_GHz": [
+          12.0,
+          40.0
+        ],
+        "C_over_A": [
+          0.15,
+          0.5
+        ],
+        "kappa_Ray": [
+          -0.92,
+          0.92
+        ],
+        "dJK_over_dE": [
+          -0.0015,
+          0.0015
+        ],
+        "dK_over_dE": [
+          0.0005,
+          0.005
+        ],
+        "dk_over_dE": [
+          0.0,
+          0.0005
+        ]
+      }
+    },
+    {
+      "kernel_id": "K10.5",
+      "domain": "Photonics, Ion & QED",
+      "name": "Inverse Ion-Implantation Target Energy",
+      "repository": "maxmudov19960917-blip/IonSil",
+      "enclosing_function": "energyForRp(ionKey, RpTarget_cm) [50-step log-bisection x 601-step ZBL+Lindhard quadrature]",
+      "license": "MIT",
+      "permissive_open_source": true,
+      "regime": "Regime_II",
+      "orig_alu": 1442400,
+      "ours_alu": 114,
+      "alu_cut_x": 12652.63,
+      "loop32_db": 91.48,
+      "ours_fp32_db": 148.34,
+      "fresh_xte_fp32_db": 149.73,
+      "single_precision_certified": true,
+      "domain_box": {
+        "rho": [
+          0.2,
+          200.0
+        ],
+        "k": [
+          0.08,
+          0.4
+        ]
+      }
+    }
+  ]
+}

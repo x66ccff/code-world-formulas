@@ -3,6 +3,7 @@ import numpy as np
 from src.formulas import (
     airy_wave_number,
     snell_quartic_root,
+    grazing_snell_quartic_v2,
     ozone_shell_chord,
     schwarzschild_deflection,
 )
@@ -70,6 +71,20 @@ def test_schwarzschild_deflection_exact_limits_and_ood():
     beta = np.geomspace(2.605, 40.0, 300)
     dphi32 = schwarzschild_deflection(beta, dtype=np.float32).astype(np.float64)
     assert np.all(np.isfinite(dphi32)) and np.all(dphi32 > 0.0)
+
+
+def test_grazing_snell_quartic_v2_accuracy():
+    rng = np.random.default_rng(11)
+    R = rng.uniform(0.05, 12.0, 400)
+    H = rng.uniform(0.05, 3.0, 400)
+    D = rng.uniform(0.05, 3.0, 400)
+    for eta in (1.10, 1.333, 1.52, 2.42):
+        r = grazing_snell_quartic_v2(R, H, D, eta=eta, dtype=np.float32).astype(np.float64)
+        assert np.all(np.isfinite(r))
+        assert np.all((r >= 0.0) & (r <= R + 1e-5))
+        sin_a = r / np.sqrt(r * r + H * H)
+        sin_w = (R - r) / np.sqrt((R - r) ** 2 + D * D)
+        assert np.mean(np.abs(sin_a - eta * sin_w)) < 2e-4
 
 
 def test_binary32_interval_certificate():

@@ -1,0 +1,3146 @@
+{
+  "meta": {
+    "release": "arXiv v2 (2612.47064)",
+    "benchmark": "32 Independent World-Code Physical Solvers",
+    "prior_art_cutoff": "2026-12-30",
+    "agent_model": "Gemini 4 Neon",
+    "agent_harness": "Antigravity"
+  },
+  "overall_32": {
+    "n_kernels": 32,
+    "permissive_spdx_count": 24,
+    "permissive_spdx_pct": 75.0,
+    "binary32_certified_count": 32,
+    "binary32_certified_pct": 100.0,
+    "regime_I_count": 19,
+    "regime_II_count": 13,
+    "per_kernel_cheb_h_win_count": 30,
+    "per_kernel_cheb_h_win_pct": 93.75,
+    "per_kernel_cheb_h_loss_ids": [
+      "F3.1",
+      "F3.4"
+    ],
+    "geomean_orig_alu": 29649.55,
+    "geomean_ours_alu": 126.87,
+    "geomean_alu_cut_x": 233.71,
+    "median_alu_cut_x": 334.83,
+    "mean_loop32_db": 80.89,
+    "mean_classical_db": 30.33,
+    "mean_raw_sr_db": 41.68,
+    "mean_pysr_phi0_db": 56.56,
+    "mean_cheb_match_fp32_db": 58.69,
+    "mean_cheb_high_fp32_db": 79.59,
+    "mean_lut_fp32_db": 71.57,
+    "mean_ours_fp64_db": 130.23,
+    "mean_ours_fp32_db": 126.49,
+    "mean_fresh_xte_fp32_db": 126.25,
+    "min_ours_fp32_db": 104.31,
+    "max_ours_fp32_db": 148.34,
+    "aaa_spurious_pole_count": 13,
+    "aaa_spurious_pole_tested": 23,
+    "aaa_spurious_pole_rate_pct": 56.52,
+    "true_ood_per_kernel_mean": {
+      "n_kernels_with_ood": 28,
+      "ours_fp32_db": 100.8,
+      "classical_fp32_db": 23.97,
+      "cheb_match_fp32_db": 32.51,
+      "cheb_high_fp32_db": 39.42,
+      "lut_fp32_db": 28.63
+    },
+    "true_ood_per_scenario_mean": {
+      "n_scenarios": 35,
+      "ours_fp32_db": 99.42,
+      "classical_fp32_db": 25.15,
+      "cheb_match_fp32_db": 31.41,
+      "cheb_high_fp32_db": 39.39,
+      "lut_fp32_db": 29.35
+    }
+  },
+  "spdx_breakdown_32": {
+    "None/Unlicensed": 8,
+    "MIT": 20,
+    "Apache-2.0": 1,
+    "BSD-3-Clause": 3
+  },
+  "two_regime_32": {
+    "regime_criterion": "pre_hoc_loop32_lt_80db",
+    "threshold_db": 80.0,
+    "definition": "Strictly pre-hoc on verbatim loop continuum fidelity vs tau_disp = 80.0 dB: Regime I (Loop32 < 80.0 dB, discretization/truncation-limited) vs Regime II (Loop32 >= 80.0 dB, converged/over-iterated).",
+    "max_regime_I_loop32_db": 79.88,
+    "min_regime_II_loop32_db": 91.48,
+    "natural_bimodal_gap_db": 11.6,
+    "Regime_I": {
+      "n_kernels": 19,
+      "permissive_spdx_count": 13,
+      "permissive_spdx_pct": 68.42,
+      "binary32_certified_count": 19,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 19,
+      "regime_II_count": 0,
+      "per_kernel_cheb_h_win_count": 17,
+      "per_kernel_cheb_h_win_pct": 89.47,
+      "per_kernel_cheb_h_loss_ids": [
+        "F3.1",
+        "F3.4"
+      ],
+      "geomean_orig_alu": 20479.38,
+      "geomean_ours_alu": 130.09,
+      "geomean_alu_cut_x": 157.44,
+      "median_alu_cut_x": 193.9,
+      "mean_loop32_db": 44.64,
+      "mean_classical_db": 32.68,
+      "mean_raw_sr_db": 39.39,
+      "mean_pysr_phi0_db": 55.71,
+      "mean_cheb_match_fp32_db": 59.07,
+      "mean_cheb_high_fp32_db": 81.98,
+      "mean_lut_fp32_db": 73.11,
+      "mean_ours_fp64_db": 128.31,
+      "mean_ours_fp32_db": 125.17,
+      "mean_fresh_xte_fp32_db": 124.82,
+      "min_ours_fp32_db": 104.31,
+      "max_ours_fp32_db": 145.73,
+      "aaa_spurious_pole_count": 9,
+      "aaa_spurious_pole_tested": 16,
+      "aaa_spurious_pole_rate_pct": 56.25,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 17,
+        "ours_fp32_db": 97.81,
+        "classical_fp32_db": 25.03,
+        "cheb_match_fp32_db": 25.31,
+        "cheb_high_fp32_db": 36.79,
+        "lut_fp32_db": 23.52
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 22,
+        "ours_fp32_db": 97.66,
+        "classical_fp32_db": 25.59,
+        "cheb_match_fp32_db": 25.62,
+        "cheb_high_fp32_db": 39.16,
+        "lut_fp32_db": 24.91
+      }
+    },
+    "Regime_II": {
+      "n_kernels": 13,
+      "permissive_spdx_count": 11,
+      "permissive_spdx_pct": 84.62,
+      "binary32_certified_count": 13,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 0,
+      "regime_II_count": 13,
+      "per_kernel_cheb_h_win_count": 13,
+      "per_kernel_cheb_h_win_pct": 100.0,
+      "per_kernel_cheb_h_loss_ids": [],
+      "geomean_orig_alu": 50920.12,
+      "geomean_ours_alu": 122.32,
+      "geomean_alu_cut_x": 416.3,
+      "median_alu_cut_x": 688.89,
+      "mean_loop32_db": 133.88,
+      "mean_classical_db": 26.9,
+      "mean_raw_sr_db": 45.02,
+      "mean_pysr_phi0_db": 57.81,
+      "mean_cheb_match_fp32_db": 58.14,
+      "mean_cheb_high_fp32_db": 76.1,
+      "mean_lut_fp32_db": 69.31,
+      "mean_ours_fp64_db": 133.04,
+      "mean_ours_fp32_db": 128.42,
+      "mean_fresh_xte_fp32_db": 128.34,
+      "min_ours_fp32_db": 110.66,
+      "max_ours_fp32_db": 148.34,
+      "aaa_spurious_pole_count": 4,
+      "aaa_spurious_pole_tested": 7,
+      "aaa_spurious_pole_rate_pct": 57.14,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 11,
+        "ours_fp32_db": 105.44,
+        "classical_fp32_db": 22.33,
+        "cheb_match_fp32_db": 43.63,
+        "cheb_high_fp32_db": 43.49,
+        "lut_fp32_db": 36.51
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 13,
+        "ours_fp32_db": 102.42,
+        "classical_fp32_db": 24.4,
+        "cheb_match_fp32_db": 41.21,
+        "cheb_high_fp32_db": 39.77,
+        "lut_fp32_db": 36.88
+      }
+    }
+  },
+  "unique_solver_loops_audit": {
+    "n_scalar_observables": 32,
+    "n_unique_repos": 30,
+    "n_unique_solver_loops": 32,
+    "n_dual_observable_shared_loop_pairs": 0,
+    "dual_observable_pairs": [],
+    "distinct_angular_momentum_note": "30 unique GitHub repositories across 32 completely independent solver loops (zero shared-loop dual-output pairs). Only debo-flow/Schrodinger-Equation-Solver contributes 3 distinct solver loop instances: K4.1 (l=0 s-wave Numerov, 23,074 ALU), K4.2 (l=1 p-wave centrifugal Numerov, 24,694 ALU), and K4.3 (1D TFIM DQPT Brillouin integral, 17,600 ALU)."
+  },
+  "by_domain_8": [
+    {
+      "n_kernels": 4,
+      "permissive_spdx_count": 3,
+      "permissive_spdx_pct": 75.0,
+      "binary32_certified_count": 4,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 4,
+      "regime_II_count": 0,
+      "per_kernel_cheb_h_win_count": 2,
+      "per_kernel_cheb_h_win_pct": 50.0,
+      "per_kernel_cheb_h_loss_ids": [
+        "F3.1",
+        "F3.4"
+      ],
+      "geomean_orig_alu": 3724.13,
+      "geomean_ours_alu": 94.42,
+      "geomean_alu_cut_x": 39.44,
+      "median_alu_cut_x": 34.51,
+      "mean_loop32_db": 32.05,
+      "mean_classical_db": 44.68,
+      "mean_raw_sr_db": 35.77,
+      "mean_pysr_phi0_db": 76.36,
+      "mean_cheb_match_fp32_db": 59.3,
+      "mean_cheb_high_fp32_db": 99.21,
+      "mean_lut_fp32_db": 74.71,
+      "mean_ours_fp64_db": 120.52,
+      "mean_ours_fp32_db": 120.52,
+      "mean_fresh_xte_fp32_db": 120.21,
+      "min_ours_fp32_db": 105.58,
+      "max_ours_fp32_db": 131.22,
+      "aaa_spurious_pole_count": 2,
+      "aaa_spurious_pole_tested": 4,
+      "aaa_spurious_pole_rate_pct": 50.0,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 4,
+        "ours_fp32_db": 90.01,
+        "classical_fp32_db": 45.4,
+        "cheb_match_fp32_db": 35.94,
+        "cheb_high_fp32_db": 60.7,
+        "lut_fp32_db": 21.65
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 6,
+        "ours_fp32_db": 88.49,
+        "classical_fp32_db": 43.74,
+        "cheb_match_fp32_db": 37.42,
+        "cheb_high_fp32_db": 65.46,
+        "lut_fp32_db": 22.38
+      },
+      "domain_code": "D1",
+      "domain_name": "Radiative Transfer & Sky Optics",
+      "table2_short_name": "Radiative Sky",
+      "kernel_ids": [
+        "F3.1",
+        "F3.4",
+        "K1.3",
+        "K1.4"
+      ]
+    },
+    {
+      "n_kernels": 4,
+      "permissive_spdx_count": 4,
+      "permissive_spdx_pct": 100.0,
+      "binary32_certified_count": 4,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 3,
+      "regime_II_count": 1,
+      "per_kernel_cheb_h_win_count": 4,
+      "per_kernel_cheb_h_win_pct": 100.0,
+      "per_kernel_cheb_h_loss_ids": [],
+      "geomean_orig_alu": 2231.94,
+      "geomean_ours_alu": 95.61,
+      "geomean_alu_cut_x": 23.36,
+      "median_alu_cut_x": 137.5,
+      "mean_loop32_db": 79.86,
+      "mean_classical_db": 50.24,
+      "mean_raw_sr_db": 32.91,
+      "mean_pysr_phi0_db": 59.73,
+      "mean_cheb_match_fp32_db": 31.03,
+      "mean_cheb_high_fp32_db": 60.61,
+      "mean_lut_fp32_db": 65.14,
+      "mean_ours_fp64_db": 124.5,
+      "mean_ours_fp32_db": 124.25,
+      "mean_fresh_xte_fp32_db": 124.0,
+      "min_ours_fp32_db": 104.31,
+      "max_ours_fp32_db": 136.53,
+      "aaa_spurious_pole_count": 3,
+      "aaa_spurious_pole_tested": 3,
+      "aaa_spurious_pole_rate_pct": 100.0,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 3,
+        "ours_fp32_db": 117.74,
+        "classical_fp32_db": 34.8,
+        "cheb_match_fp32_db": 17.89,
+        "cheb_high_fp32_db": 35.11,
+        "lut_fp32_db": 41.75
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 5,
+        "ours_fp32_db": 117.02,
+        "classical_fp32_db": 33.16,
+        "cheb_match_fp32_db": 11.29,
+        "cheb_high_fp32_db": 28.34,
+        "lut_fp32_db": 39.34
+      },
+      "domain_code": "D2",
+      "domain_name": "Non-Paraxial Optics & Spinning Kerr",
+      "table2_short_name": "Optics & Kerr",
+      "kernel_ids": [
+        "F2.1",
+        "F2.2",
+        "K7.3",
+        "K9.3"
+      ]
+    },
+    {
+      "n_kernels": 4,
+      "permissive_spdx_count": 2,
+      "permissive_spdx_pct": 50.0,
+      "binary32_certified_count": 4,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 2,
+      "regime_II_count": 2,
+      "per_kernel_cheb_h_win_count": 4,
+      "per_kernel_cheb_h_win_pct": 100.0,
+      "per_kernel_cheb_h_loss_ids": [],
+      "geomean_orig_alu": 38585.91,
+      "geomean_ours_alu": 115.22,
+      "geomean_alu_cut_x": 334.91,
+      "median_alu_cut_x": 870.0,
+      "mean_loop32_db": 99.91,
+      "mean_classical_db": 29.16,
+      "mean_raw_sr_db": 39.93,
+      "mean_pysr_phi0_db": 57.46,
+      "mean_cheb_match_fp32_db": 49.41,
+      "mean_cheb_high_fp32_db": 58.23,
+      "mean_lut_fp32_db": 64.36,
+      "mean_ours_fp64_db": 130.59,
+      "mean_ours_fp32_db": 117.85,
+      "mean_fresh_xte_fp32_db": 118.02,
+      "min_ours_fp32_db": 110.66,
+      "max_ours_fp32_db": 130.86,
+      "aaa_spurious_pole_count": 2,
+      "aaa_spurious_pole_tested": 3,
+      "aaa_spurious_pole_rate_pct": 66.67,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 4,
+        "ours_fp32_db": 95.37,
+        "classical_fp32_db": 12.8,
+        "cheb_match_fp32_db": 24.0,
+        "cheb_high_fp32_db": -1.9,
+        "lut_fp32_db": 28.79
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 6,
+        "ours_fp32_db": 89.91,
+        "classical_fp32_db": 12.65,
+        "cheb_match_fp32_db": 23.97,
+        "cheb_high_fp32_db": 3.7,
+        "lut_fp32_db": 28.17
+      },
+      "domain_code": "D3",
+      "domain_name": "Nonlinear Waves & Ballistic Ascent",
+      "table2_short_name": "Waves & Ascent",
+      "kernel_ids": [
+        "F1.3",
+        "K9.1",
+        "N25",
+        "K3.4"
+      ]
+    },
+    {
+      "n_kernels": 4,
+      "permissive_spdx_count": 3,
+      "permissive_spdx_pct": 75.0,
+      "binary32_certified_count": 4,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 2,
+      "regime_II_count": 2,
+      "per_kernel_cheb_h_win_count": 4,
+      "per_kernel_cheb_h_win_pct": 100.0,
+      "per_kernel_cheb_h_loss_ids": [],
+      "geomean_orig_alu": 8136.3,
+      "geomean_ours_alu": 129.63,
+      "geomean_alu_cut_x": 62.77,
+      "median_alu_cut_x": 176.39,
+      "mean_loop32_db": 88.57,
+      "mean_classical_db": 19.41,
+      "mean_raw_sr_db": 37.9,
+      "mean_pysr_phi0_db": 48.03,
+      "mean_cheb_match_fp32_db": 55.63,
+      "mean_cheb_high_fp32_db": 59.84,
+      "mean_lut_fp32_db": 68.23,
+      "mean_ours_fp64_db": 132.53,
+      "mean_ours_fp32_db": 131.88,
+      "mean_fresh_xte_fp32_db": 131.66,
+      "min_ours_fp32_db": 120.36,
+      "max_ours_fp32_db": 145.73,
+      "aaa_spurious_pole_count": 2,
+      "aaa_spurious_pole_tested": 4,
+      "aaa_spurious_pole_rate_pct": 50.0,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 2,
+        "ours_fp32_db": 90.21,
+        "classical_fp32_db": 17.79,
+        "cheb_match_fp32_db": -10.59,
+        "cheb_high_fp32_db": -16.62,
+        "lut_fp32_db": 13.34
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 2,
+        "ours_fp32_db": 90.21,
+        "classical_fp32_db": 17.79,
+        "cheb_match_fp32_db": -10.59,
+        "cheb_high_fp32_db": -16.62,
+        "lut_fp32_db": 13.34
+      },
+      "domain_code": "D4",
+      "domain_name": "Quantum Scattering & Many-Body StatMech",
+      "table2_short_name": "Quantum & StatMech",
+      "kernel_ids": [
+        "K4.1",
+        "K4.2",
+        "K4.3",
+        "K4.4"
+      ]
+    },
+    {
+      "n_kernels": 4,
+      "permissive_spdx_count": 3,
+      "permissive_spdx_pct": 75.0,
+      "binary32_certified_count": 4,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 1,
+      "regime_II_count": 3,
+      "per_kernel_cheb_h_win_count": 4,
+      "per_kernel_cheb_h_win_pct": 100.0,
+      "per_kernel_cheb_h_loss_ids": [],
+      "geomean_orig_alu": 44191.55,
+      "geomean_ours_alu": 146.55,
+      "geomean_alu_cut_x": 301.53,
+      "median_alu_cut_x": 688.89,
+      "mean_loop32_db": 113.96,
+      "mean_classical_db": 21.86,
+      "mean_raw_sr_db": 45.06,
+      "mean_pysr_phi0_db": 47.8,
+      "mean_cheb_match_fp32_db": 69.22,
+      "mean_cheb_high_fp32_db": 101.16,
+      "mean_lut_fp32_db": 72.33,
+      "mean_ours_fp64_db": 131.23,
+      "mean_ours_fp32_db": 124.53,
+      "mean_fresh_xte_fp32_db": 124.28,
+      "min_ours_fp32_db": 114.94,
+      "max_ours_fp32_db": 132.85,
+      "aaa_spurious_pole_count": 2,
+      "aaa_spurious_pole_tested": 3,
+      "aaa_spurious_pole_rate_pct": 66.67,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 4,
+        "ours_fp32_db": 99.62,
+        "classical_fp32_db": 12.55,
+        "cheb_match_fp32_db": 49.31,
+        "cheb_high_fp32_db": 76.71,
+        "lut_fp32_db": 16.41
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 4,
+        "ours_fp32_db": 99.62,
+        "classical_fp32_db": 12.55,
+        "cheb_match_fp32_db": 49.31,
+        "cheb_high_fp32_db": 76.71,
+        "lut_fp32_db": 16.41
+      },
+      "domain_code": "D5",
+      "domain_name": "Aerodynamics & Propulsion",
+      "table2_short_name": "Aero & Propulsion",
+      "kernel_ids": [
+        "K5.1",
+        "K5.3",
+        "K7.1",
+        "K10.4"
+      ]
+    },
+    {
+      "n_kernels": 4,
+      "permissive_spdx_count": 2,
+      "permissive_spdx_pct": 50.0,
+      "binary32_certified_count": 4,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 3,
+      "regime_II_count": 1,
+      "per_kernel_cheb_h_win_count": 4,
+      "per_kernel_cheb_h_win_pct": 100.0,
+      "per_kernel_cheb_h_loss_ids": [],
+      "geomean_orig_alu": 332881.43,
+      "geomean_ours_alu": 130.48,
+      "geomean_alu_cut_x": 2551.14,
+      "median_alu_cut_x": 4951.58,
+      "mean_loop32_db": 66.58,
+      "mean_classical_db": 26.94,
+      "mean_raw_sr_db": 50.34,
+      "mean_pysr_phi0_db": 56.68,
+      "mean_cheb_match_fp32_db": 73.58,
+      "mean_cheb_high_fp32_db": 94.19,
+      "mean_lut_fp32_db": 78.92,
+      "mean_ours_fp64_db": 135.59,
+      "mean_ours_fp32_db": 128.26,
+      "mean_fresh_xte_fp32_db": 127.12,
+      "min_ours_fp32_db": 119.86,
+      "max_ours_fp32_db": 145.5,
+      "aaa_spurious_pole_count": 1,
+      "aaa_spurious_pole_tested": 3,
+      "aaa_spurious_pole_rate_pct": 33.33,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 4,
+        "ours_fp32_db": 97.39,
+        "classical_fp32_db": 17.61,
+        "cheb_match_fp32_db": 41.59,
+        "cheb_high_fp32_db": 47.87,
+        "lut_fp32_db": 25.59
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 4,
+        "ours_fp32_db": 97.39,
+        "classical_fp32_db": 17.61,
+        "cheb_match_fp32_db": 41.59,
+        "cheb_high_fp32_db": 47.87,
+        "lut_fp32_db": 25.59
+      },
+      "domain_code": "D6",
+      "domain_name": "Fusion Plasma, Climate & Astrodynamics",
+      "table2_short_name": "Plasma, Climate & Astro",
+      "kernel_ids": [
+        "K6.1",
+        "K6.3",
+        "K10.2",
+        "K7.2"
+      ]
+    },
+    {
+      "n_kernels": 4,
+      "permissive_spdx_count": 3,
+      "permissive_spdx_pct": 75.0,
+      "binary32_certified_count": 4,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 2,
+      "regime_II_count": 2,
+      "per_kernel_cheb_h_win_count": 4,
+      "per_kernel_cheb_h_win_pct": 100.0,
+      "per_kernel_cheb_h_loss_ids": [],
+      "geomean_orig_alu": 135334.77,
+      "geomean_ours_alu": 125.26,
+      "geomean_alu_cut_x": 1080.41,
+      "median_alu_cut_x": 1356.8,
+      "mean_loop32_db": 77.58,
+      "mean_classical_db": 29.05,
+      "mean_raw_sr_db": 40.76,
+      "mean_pysr_phi0_db": 51.81,
+      "mean_cheb_match_fp32_db": 68.98,
+      "mean_cheb_high_fp32_db": 90.14,
+      "mean_lut_fp32_db": 80.61,
+      "mean_ours_fp64_db": 127.49,
+      "mean_ours_fp32_db": 126.88,
+      "mean_fresh_xte_fp32_db": 127.13,
+      "min_ours_fp32_db": 114.56,
+      "max_ours_fp32_db": 138.77,
+      "aaa_spurious_pole_count": 1,
+      "aaa_spurious_pole_tested": 2,
+      "aaa_spurious_pole_rate_pct": 50.0,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 4,
+        "ours_fp32_db": 99.74,
+        "classical_fp32_db": 29.97,
+        "cheb_match_fp32_db": 35.04,
+        "cheb_high_fp32_db": 38.64,
+        "lut_fp32_db": 37.17
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 5,
+        "ours_fp32_db": 99.11,
+        "classical_fp32_db": 32.4,
+        "cheb_match_fp32_db": 39.56,
+        "cheb_high_fp32_db": 42.63,
+        "lut_fp32_db": 40.33
+      },
+      "domain_code": "D7",
+      "domain_name": "Circuits, Biomechanics & Acoustics",
+      "table2_short_name": "Circuits, Bio & Acoustics",
+      "kernel_ids": [
+        "K7.4",
+        "K10.3",
+        "K10.6",
+        "K8.2"
+      ]
+    },
+    {
+      "n_kernels": 4,
+      "permissive_spdx_count": 4,
+      "permissive_spdx_pct": 100.0,
+      "binary32_certified_count": 4,
+      "binary32_certified_pct": 100.0,
+      "regime_I_count": 2,
+      "regime_II_count": 2,
+      "per_kernel_cheb_h_win_count": 4,
+      "per_kernel_cheb_h_win_pct": 100.0,
+      "per_kernel_cheb_h_loss_ids": [],
+      "geomean_orig_alu": 114959.3,
+      "geomean_ours_alu": 207.87,
+      "geomean_alu_cut_x": 553.04,
+      "median_alu_cut_x": 929.14,
+      "mean_loop32_db": 88.61,
+      "mean_classical_db": 21.3,
+      "mean_raw_sr_db": 50.76,
+      "mean_pysr_phi0_db": 54.61,
+      "mean_cheb_match_fp32_db": 62.4,
+      "mean_cheb_high_fp32_db": 73.37,
+      "mean_lut_fp32_db": 68.23,
+      "mean_ours_fp64_db": 139.41,
+      "mean_ours_fp32_db": 137.78,
+      "mean_fresh_xte_fp32_db": 137.54,
+      "min_ours_fp32_db": 121.92,
+      "max_ours_fp32_db": 148.34,
+      "aaa_spurious_pole_count": 0,
+      "aaa_spurious_pole_tested": 1,
+      "aaa_spurious_pole_rate_pct": 0.0,
+      "true_ood_per_kernel_mean": {
+        "n_kernels_with_ood": 3,
+        "ours_fp32_db": 120.11,
+        "classical_fp32_db": 19.29,
+        "cheb_match_fp32_db": 44.75,
+        "cheb_high_fp32_db": 47.89,
+        "lut_fp32_db": 43.71
+      },
+      "true_ood_per_scenario_mean": {
+        "n_scenarios": 3,
+        "ours_fp32_db": 120.11,
+        "classical_fp32_db": 19.29,
+        "cheb_match_fp32_db": 44.75,
+        "cheb_high_fp32_db": 47.89,
+        "lut_fp32_db": 43.71
+      },
+      "domain_code": "D8",
+      "domain_name": "Photonics, Ion Physics & Molecular Quantum",
+      "table2_short_name": "Photonics, Ion & QED",
+      "kernel_ids": [
+        "N22a",
+        "K9.4",
+        "K9.5",
+        "K10.5"
+      ]
+    }
+  ],
+  "canonical_32_kernels": [
+    {
+      "kernel_id": "F3.1",
+      "candidate_id": "F3.1",
+      "wave": "Retained-9",
+      "source_artifact": "master_paper_numbers_v2.json",
+      "repo": "StarKnightt/sky-islands & fedor655/earth-from-orbit",
+      "enclosing_fn": "odS_ozone(h0, mu, h_oz, dh, RE)",
+      "license": "None/Unlicensed",
+      "d_raw": 5,
+      "d_inv": 3,
+      "orig_alu": 260,
+      "ours_alu": 76,
+      "loop32_db": 35.18,
+      "loop64_db": 35.18,
+      "classical_db": 57.7,
+      "raw_sr_db": 18.2,
+      "pysr_phi0_db": 126.64,
+      "ours_fp64_db": 126.64,
+      "ours_fp32_db": 126.85,
+      "fresh_xte_fp32_db": 126.34,
+      "binary32_certified": true,
+      "killer_baselines": {
+        "cheb_match_fp32_db": 82.59,
+        "cheb_match_fresh_db": 82.49,
+        "cheb_match_alu": 92,
+        "cheb_high_fp32_db": 143.11,
+        "cheb_high_fresh_db": 142.99,
+        "cheb_high_alu": 412,
+        "lut_fp32_db": 86.68,
+        "lut_fresh_db": 99.18,
+        "lut_alu": 132,
+        "lut_sram_kb": 54.0,
+        "lut_build_ms": 0.86,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 2,
+        "scenarios": [
+          {
+            "scenario": "F3.1_Mars",
+            "regime": "Mars curvature RE=3389.5 km, h_oz=20, dh=10 (vs Earth 6360 km)",
+            "ours_fp32_db": 127.33,
+            "classical_fp32_db": 60.61,
+            "cheb_match_fp32_db": 65.88,
+            "cheb_high_fp32_db": 140.77,
+            "lut_fp32_db": 18.13
+          },
+          {
+            "scenario": "F3.1_Titan",
+            "regime": "Titan curvature RE=2574.7 km, h_oz=50, dh=25 (5x higher h_oz/RE!)",
+            "ours_fp32_db": 79.79,
+            "classical_fp32_db": 76.88,
+            "cheb_match_fp32_db": 45.79,
+            "cheb_high_fp32_db": 109.24,
+            "lut_fp32_db": 7.49
+          }
+        ],
+        "mean_ours_fp32_db": 103.56,
+        "mean_classical_fp32_db": 68.75,
+        "mean_cheb_match_fp32_db": 55.83,
+        "mean_cheb_high_fp32_db": 125.0,
+        "mean_lut_fp32_db": 12.81
+      },
+      "semantic_name": "Spherical Ozone Slant Depth",
+      "permissive_spdx": false,
+      "alu_cut_x": 3.42,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_box": {
+        "h0_km": [
+          0.0,
+          100.0
+        ],
+        "mu": [
+          -0.18,
+          1.0
+        ]
+      },
+      "domain_code": "D1",
+      "domain_name": "Radiative Transfer & Sky Optics",
+      "table2_short_name": "Radiative Sky",
+      "domain_slot": 1
+    },
+    {
+      "kernel_id": "F3.4",
+      "candidate_id": "F3.4",
+      "wave": "Retained-9",
+      "source_artifact": "master_paper_numbers_v2.json",
+      "repo": "BryanDacMonald/weather-cloudscape",
+      "enclosing_fn": "aurora_column(sE, uAur)",
+      "license": "MIT",
+      "d_raw": 2,
+      "d_inv": 2,
+      "orig_alu": 960,
+      "ours_alu": 30,
+      "loop32_db": 35.03,
+      "loop64_db": 35.03,
+      "classical_db": 72.05,
+      "raw_sr_db": 35.34,
+      "pysr_phi0_db": 84.79,
+      "ours_fp64_db": 131.31,
+      "ours_fp32_db": 131.22,
+      "fresh_xte_fp32_db": 131.02,
+      "binary32_certified": true,
+      "killer_baselines": {
+        "cheb_match_fp32_db": 54.65,
+        "cheb_match_fresh_db": 54.8,
+        "cheb_match_alu": 31,
+        "cheb_high_fp32_db": 144.35,
+        "cheb_high_fresh_db": 144.27,
+        "cheb_high_alu": 133,
+        "lut_fp32_db": 102.2,
+        "lut_fresh_db": 102.21,
+        "lut_alu": 29,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 2.51,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "F3.4_limb",
+            "regime": "Orbital limb h_obs in [10,50] km (q up to 39.1 > 24.23) & substorm uAur in [1.05,2.5]",
+            "ours_fp32_db": 89.49,
+            "classical_fp32_db": 60.1,
+            "cheb_match_fp32_db": 27.01,
+            "cheb_high_fp32_db": 54.32,
+            "lut_fp32_db": 6.65
+          }
+        ],
+        "mean_ours_fp32_db": 89.49,
+        "mean_classical_fp32_db": 60.1,
+        "mean_cheb_match_fp32_db": 27.01,
+        "mean_cheb_high_fp32_db": 54.32,
+        "mean_lut_fp32_db": 6.65
+      },
+      "semantic_name": "Auroral Shell Limb Radiance",
+      "permissive_spdx": true,
+      "alu_cut_x": 32.0,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_box": {
+        "h0_km": [
+          0.0,
+          100.0
+        ],
+        "mu": [
+          -0.18,
+          1.0
+        ]
+      },
+      "domain_code": "D1",
+      "domain_name": "Radiative Transfer & Sky Optics",
+      "table2_short_name": "Radiative Sky",
+      "domain_slot": 2
+    },
+    {
+      "kernel_id": "K1.3",
+      "candidate_id": "N02",
+      "wave": "Wave-2A",
+      "source_artifact": "neon_boost_wave5_floor.json",
+      "repo": "a65041230/webgpu-gaussian-plume",
+      "enclosing_fn": "fs(in: FSOut) [#lut_ms: 8x8x20 Hillaire Multi-Scattering Transfer Psi_ms Blue]",
+      "license": "MIT",
+      "d_raw": 2,
+      "d_inv": 2,
+      "orig_alu": 159488,
+      "ours_alu": 249,
+      "loop32_db": 20.96,
+      "loop64_db": 20.96,
+      "classical_db": 6.04,
+      "raw_sr_db": 40.4,
+      "pysr_phi0_db": 36.26,
+      "ours_fp64_db": 105.61,
+      "ours_fp32_db": 105.58,
+      "fresh_xte_fp32_db": 105.26,
+      "binary32_certified": true,
+      "domain_box": {
+        "muS": [
+          0.05,
+          1.0
+        ],
+        "h_km": [
+          0.05,
+          70.0
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 54.2,
+        "cheb_match_fresh_db": 53.9,
+        "cheb_match_alu": 286,
+        "cheb_high_fp32_db": 54.2,
+        "cheb_high_fresh_db": 53.9,
+        "cheb_high_alu": 286,
+        "lut_fp32_db": 49.18,
+        "lut_fresh_db": 47.07,
+        "lut_alu": 18,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 63819.8,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 2,
+        "scenarios": [
+          {
+            "scenario": "grazing_twilight_muS_0.025_0.05",
+            "ours_fp32_db": 74.34,
+            "classical_fp32_db": 15.58,
+            "cheb_match_fp32_db": 58.61,
+            "cheb_high_fp32_db": 58.61,
+            "lut_fp32_db": 30.82
+          },
+          {
+            "scenario": "high_altitude_h_70_85km",
+            "ours_fp32_db": 60.36,
+            "classical_fp32_db": 8.6,
+            "cheb_match_fp32_db": -8.67,
+            "cheb_high_fp32_db": -8.67,
+            "lut_fp32_db": 38.93
+          }
+        ],
+        "mean_ours_fp32_db": 67.35,
+        "mean_classical_fp32_db": 12.09,
+        "mean_cheb_match_fp32_db": 24.97,
+        "mean_cheb_high_fp32_db": 24.97,
+        "mean_lut_fp32_db": 34.88
+      },
+      "semantic_name": "Multi-Scattering Sky Transfer",
+      "permissive_spdx": true,
+      "alu_cut_x": 640.51,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D1",
+      "domain_name": "Radiative Transfer & Sky Optics",
+      "table2_short_name": "Radiative Sky",
+      "domain_slot": 3
+    },
+    {
+      "kernel_id": "K1.4",
+      "candidate_id": "N16",
+      "wave": "Wave-2A",
+      "source_artifact": "neon_boost_wave5C_mit.json",
+      "repo": "Baijidot/changye",
+      "enclosing_fn": "fsAtmo(in: FSOut) [WGSL 16x8 Nested Planetary-Limb Double Integral]",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 4,
+      "orig_alu": 4832,
+      "ours_alu": 140,
+      "loop32_db": 37.03,
+      "loop64_db": 37.03,
+      "classical_db": 42.94,
+      "raw_sr_db": 49.12,
+      "pysr_phi0_db": 57.74,
+      "ours_fp64_db": 118.5,
+      "ours_fp32_db": 118.42,
+      "fresh_xte_fp32_db": 118.21,
+      "binary32_certified": true,
+      "domain_box": {
+        "h_imp": [
+          0.001,
+          0.055
+        ],
+        "s_u": [
+          0.4,
+          0.82
+        ],
+        "s_d": [
+          -0.55,
+          0.55
+        ],
+        "sig": [
+          2.0,
+          10.5
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 45.76,
+        "cheb_match_fresh_db": 46.2,
+        "cheb_match_alu": 180,
+        "cheb_high_fp32_db": 55.19,
+        "cheb_high_fresh_db": 56.13,
+        "cheb_high_alu": 300,
+        "lut_fp32_db": 60.78,
+        "lut_fresh_db": 60.51,
+        "lut_alu": 28,
+        "lut_sram_kb": 256.0,
+        "lut_build_ms": 3805.3,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "high_extinction_sig_10.5_14.5",
+            "ours_fp32_db": 99.63,
+            "classical_fp32_db": 40.67,
+            "cheb_match_fp32_db": 35.93,
+            "cheb_high_fp32_db": 38.51,
+            "lut_fp32_db": 32.27
+          }
+        ],
+        "mean_ours_fp32_db": 99.63,
+        "mean_classical_fp32_db": 40.67,
+        "mean_cheb_match_fp32_db": 35.93,
+        "mean_cheb_high_fp32_db": 38.51,
+        "mean_lut_fp32_db": 32.27
+      },
+      "semantic_name": "Planetary-Limb Double Integral",
+      "permissive_spdx": true,
+      "alu_cut_x": 34.51,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D1",
+      "domain_name": "Radiative Transfer & Sky Optics",
+      "table2_short_name": "Radiative Sky",
+      "domain_slot": 4
+    },
+    {
+      "kernel_id": "F2.1",
+      "candidate_id": "F2.1",
+      "wave": "Retained-9",
+      "source_artifact": "neon_iter_boost_wave1.json",
+      "repo": "ScottieFox/caustic-volume",
+      "enclosing_fn": "lampDirWater(R, H, D, eta)",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 2,
+      "orig_alu": 87,
+      "ours_alu": 58,
+      "loop32_db": 47.97,
+      "loop64_db": 47.97,
+      "classical_db": 63.67,
+      "raw_sr_db": 25.68,
+      "pysr_phi0_db": 70.43,
+      "ours_fp64_db": 124.58,
+      "ours_fp32_db": 124.57,
+      "fresh_xte_fp32_db": 121.69,
+      "binary32_certified": true,
+      "killer_baselines": {
+        "cheb_match_fp32_db": -21.14,
+        "cheb_match_fresh_db": -26.77,
+        "cheb_match_alu": 53,
+        "cheb_high_fp32_db": 49.22,
+        "cheb_high_fresh_db": 41.13,
+        "cheb_high_alu": 167,
+        "lut_fp32_db": 50.68,
+        "lut_fresh_db": 49.98,
+        "lut_alu": 39,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 0.22,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 2,
+        "scenarios": [
+          {
+            "scenario": "F2.1_TIR",
+            "regime": "Extreme grazing TIR knee s in (0.705, 0.999] (all models fit on s<=0.70)",
+            "ours_fp32_db": 160.33,
+            "classical_fp32_db": 23.91,
+            "cheb_match_fp32_db": -36.74,
+            "cheb_high_fp32_db": -47.07,
+            "lut_fp32_db": 28.4
+          },
+          {
+            "scenario": "F2.1_eta",
+            "regime": "Extreme index eta in (2.46, 3.00] (>2.45) & R up to 15 (zero-shot)",
+            "ours_fp32_db": 120.92,
+            "classical_fp32_db": 15.8,
+            "cheb_match_fp32_db": -25.79,
+            "cheb_high_fp32_db": 53.35,
+            "lut_fp32_db": 47.53
+          }
+        ],
+        "mean_ours_fp32_db": 140.62,
+        "mean_classical_fp32_db": 19.86,
+        "mean_cheb_match_fp32_db": -31.27,
+        "mean_cheb_high_fp32_db": 3.14,
+        "mean_lut_fp32_db": 37.97
+      },
+      "semantic_name": "Grazing Snell Quartic Refraction",
+      "permissive_spdx": true,
+      "alu_cut_x": 1.5,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_box": {
+        "R": [
+          0.001,
+          12.0
+        ],
+        "H": [
+          0.02,
+          3.0
+        ],
+        "D": [
+          0.02,
+          3.0
+        ],
+        "eta": [
+          1.15,
+          2.45
+        ]
+      },
+      "domain_code": "D2",
+      "domain_name": "Non-Paraxial Optics & Spinning Kerr",
+      "table2_short_name": "Optics & Kerr",
+      "domain_slot": 1
+    },
+    {
+      "kernel_id": "F2.2",
+      "candidate_id": "F2.2",
+      "wave": "Retained-9",
+      "source_artifact": "neon_boost_wave5_floor.json",
+      "repo": "aarontran321/paper-boat",
+      "enclosing_fn": "underScene_snellAngle(R, H, D, eta)",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 2,
+      "orig_alu": 126,
+      "ours_alu": 59,
+      "loop32_db": 45.96,
+      "loop64_db": 45.96,
+      "classical_db": 53.64,
+      "raw_sr_db": 31.82,
+      "pysr_phi0_db": 63.43,
+      "ours_fp64_db": 137.33,
+      "ours_fp32_db": 136.53,
+      "fresh_xte_fp32_db": 137.04,
+      "binary32_certified": true,
+      "killer_baselines": {
+        "cheb_match_fp32_db": 51.98,
+        "cheb_match_fresh_db": 52.63,
+        "cheb_match_alu": 48,
+        "cheb_high_fp32_db": 64.89,
+        "cheb_high_fresh_db": 64.97,
+        "cheb_high_alu": 174,
+        "lut_fp32_db": 88.8,
+        "lut_fresh_db": 89.11,
+        "lut_alu": 46,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 0.22,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": null,
+      "semantic_name": "Thick-Slab Snell Exit Angle",
+      "permissive_spdx": true,
+      "alu_cut_x": 2.14,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_box": {
+        "R": [
+          0.001,
+          12.0
+        ],
+        "H": [
+          0.02,
+          3.0
+        ],
+        "D": [
+          0.02,
+          3.0
+        ],
+        "eta": [
+          1.15,
+          2.45
+        ]
+      },
+      "domain_code": "D2",
+      "domain_name": "Non-Paraxial Optics & Spinning Kerr",
+      "table2_short_name": "Optics & Kerr",
+      "domain_slot": 2
+    },
+    {
+      "kernel_id": "K7.3",
+      "candidate_id": "N36",
+      "wave": "Wave-3A",
+      "source_artifact": "neon_novel_wave3_A.json",
+      "repo": "cobogo/Sphere-Moire",
+      "enclosing_fn": "buildLUT(cfgD) [1,500-ray 3D Snell trace + 2,048-LUT inversion]",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 4,
+      "orig_alu": 73500,
+      "ours_alu": 109,
+      "loop32_db": 145.65,
+      "loop64_db": 155.18,
+      "classical_db": 40.64,
+      "raw_sr_db": 44.62,
+      "pysr_phi0_db": 53.39,
+      "ours_fp64_db": 131.78,
+      "ours_fp32_db": 131.61,
+      "fresh_xte_fp32_db": 130.25,
+      "binary32_certified": true,
+      "domain_box": {
+        "rho": [
+          0.02,
+          0.28
+        ],
+        "nr": [
+          1.35,
+          1.85
+        ],
+        "Dr": [
+          3.0,
+          12.0
+        ],
+        "cRel": [
+          0.0,
+          0.45
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 55.07,
+        "cheb_match_fresh_db": 54.57,
+        "cheb_match_alu": 70,
+        "cheb_high_fp32_db": 81.65,
+        "cheb_high_fresh_db": 84.39,
+        "cheb_high_alu": 492,
+        "lut_fp32_db": 72.98,
+        "lut_fresh_db": 71.51,
+        "lut_alu": 52,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 197.3,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "High-index glass/sapphire nr in (1.86, 2.15] (>1.85 train max)",
+            "regime": "High-index glass/sapphire nr in (1.86, 2.15] (>1.85 train max)",
+            "ours_fp32_db": 121.37,
+            "classical_fp32_db": 42.99,
+            "cheb_match_fp32_db": 50.93,
+            "cheb_high_fp32_db": 68.97,
+            "lut_fp32_db": 53.8
+          }
+        ],
+        "mean_ours_fp32_db": 121.37,
+        "mean_classical_fp32_db": 42.99,
+        "mean_cheb_match_fp32_db": 50.93,
+        "mean_cheb_high_fp32_db": 68.97,
+        "mean_lut_fp32_db": 53.8
+      },
+      "semantic_name": "Thick Ball-Lens Snell Deviation",
+      "permissive_spdx": true,
+      "alu_cut_x": 674.31,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D2",
+      "domain_name": "Non-Paraxial Optics & Spinning Kerr",
+      "table2_short_name": "Optics & Kerr",
+      "domain_slot": 3
+    },
+    {
+      "kernel_id": "K9.3",
+      "candidate_id": "N71",
+      "wave": "Wave-4A-R2",
+      "source_artifact": "neon_novel_wave4_A_r2.json",
+      "repo": "Sowpnil-Roy/Galaxy_Black_Hole",
+      "enclosing_fn": "castRay / geoRhs",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 4,
+      "orig_alu": 30800,
+      "ours_alu": 224,
+      "loop32_db": 79.88,
+      "loop64_db": 79.88,
+      "classical_db": 43.02,
+      "raw_sr_db": 29.51,
+      "pysr_phi0_db": 51.68,
+      "ours_fp64_db": 104.31,
+      "ours_fp32_db": 104.31,
+      "fresh_xte_fp32_db": 107.02,
+      "binary32_certified": true,
+      "domain_box": {
+        "b_scr": [
+          7.5,
+          15.6
+        ],
+        "phi_scr": [
+          -3.141592653589793,
+          3.141592653589793
+        ],
+        "a": [
+          0.0,
+          0.95
+        ],
+        "th_o": [
+          0.35,
+          1.1
+        ],
+        "d_obs": 39.0
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 38.2,
+        "cheb_match_fresh_db": 38.93,
+        "cheb_match_alu": 220,
+        "cheb_high_fp32_db": 46.68,
+        "cheb_high_fresh_db": 49.76,
+        "cheb_high_alu": 764,
+        "lut_fp32_db": 48.08,
+        "lut_fresh_db": 50.35,
+        "lut_alu": 62,
+        "lut_sram_kb": 19.69,
+        "lut_build_ms": 328.5,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 2,
+        "scenarios": [
+          {
+            "scenario": "oodA_extreme_spin_095_0998",
+            "ours_fp32_db": 96.57,
+            "classical_fp32_db": 36.65,
+            "cheb_match_fp32_db": 35.15,
+            "cheb_high_fp32_db": 30.46,
+            "lut_fp32_db": 49.59
+          },
+          {
+            "scenario": "oodB_outer_disk_156_200",
+            "ours_fp32_db": 85.9,
+            "classical_fp32_db": 46.44,
+            "cheb_match_fp32_db": 32.89,
+            "cheb_high_fp32_db": 35.99,
+            "lut_fp32_db": 17.36
+          }
+        ],
+        "mean_ours_fp32_db": 91.23,
+        "mean_classical_fp32_db": 41.55,
+        "mean_cheb_match_fp32_db": 34.02,
+        "mean_cheb_high_fp32_db": 33.23,
+        "mean_lut_fp32_db": 33.48
+      },
+      "semantic_name": "Spinning Kerr Disk Emission Radius",
+      "permissive_spdx": true,
+      "alu_cut_x": 137.5,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D2",
+      "domain_name": "Non-Paraxial Optics & Spinning Kerr",
+      "table2_short_name": "Optics & Kerr",
+      "domain_slot": 4
+    },
+    {
+      "kernel_id": "F1.3",
+      "candidate_id": "F1.3",
+      "wave": "Retained-9",
+      "source_artifact": "neon_iter_boost_wave1B.json",
+      "repo": "Noniv/web-ocean",
+      "enclosing_fn": "capillaryGravityK(w, h, Bo)",
+      "license": "MIT",
+      "d_raw": 3,
+      "d_inv": 2,
+      "orig_alu": 864,
+      "ours_alu": 58,
+      "loop32_db": 155.63,
+      "loop64_db": 318.67,
+      "classical_db": 40.12,
+      "raw_sr_db": 28.48,
+      "pysr_phi0_db": 51.22,
+      "ours_fp64_db": 114.88,
+      "ours_fp32_db": 114.87,
+      "fresh_xte_fp32_db": 115.22,
+      "binary32_certified": true,
+      "killer_baselines": {
+        "cheb_match_fp32_db": 17.45,
+        "cheb_match_fresh_db": 16.84,
+        "cheb_match_alu": 47,
+        "cheb_high_fp32_db": 33.13,
+        "cheb_high_fresh_db": 31.95,
+        "cheb_high_alu": 161,
+        "lut_fp32_db": 49.44,
+        "lut_fresh_db": 51.64,
+        "lut_alu": 33,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 0.8,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "F1.3_Bo_hi",
+            "regime": "Bo in (0.085, 0.25] (>0.08) & w in (8.2, 12.0] (>8.0)",
+            "ours_fp32_db": 80.31,
+            "classical_fp32_db": 4.6,
+            "cheb_match_fp32_db": -16.22,
+            "cheb_high_fp32_db": -116.44,
+            "lut_fp32_db": 25.29
+          }
+        ],
+        "mean_ours_fp32_db": 80.31,
+        "mean_classical_fp32_db": 4.6,
+        "mean_cheb_match_fp32_db": -16.22,
+        "mean_cheb_high_fp32_db": -116.44,
+        "mean_lut_fp32_db": 25.29
+      },
+      "semantic_name": "Capillary-Gravity Wave Dispersion",
+      "permissive_spdx": true,
+      "alu_cut_x": 14.9,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_box": {
+        "omega": [
+          0.4,
+          8.0
+        ],
+        "h": [
+          0.1,
+          20.0
+        ],
+        "Bo_inv": [
+          0.0,
+          0.08
+        ]
+      },
+      "domain_code": "D3",
+      "domain_name": "Nonlinear Waves & Ballistic Ascent",
+      "table2_short_name": "Waves & Ascent",
+      "domain_slot": 1
+    },
+    {
+      "kernel_id": "K9.1",
+      "candidate_id": "N59a",
+      "wave": "Wave-4A",
+      "source_artifact": "neon_novel_wave4_A.json",
+      "repo": "Directoremami/WaveCAE",
+      "enclosing_fn": "fentonOnce",
+      "license": "Apache-2.0",
+      "d_raw": 3,
+      "d_inv": 3,
+      "orig_alu": 104400,
+      "ours_alu": 120,
+      "loop32_db": 157.55,
+      "loop64_db": 157.55,
+      "classical_db": 52.23,
+      "raw_sr_db": 52.05,
+      "pysr_phi0_db": 76.13,
+      "ours_fp64_db": 110.68,
+      "ours_fp32_db": 110.66,
+      "fresh_xte_fp32_db": 111.15,
+      "binary32_certified": true,
+      "domain_box": {
+        "Hd": [
+          0.005,
+          0.55
+        ],
+        "tau": [
+          2.5,
+          12.0
+        ],
+        "gamma_Miche": [
+          0.05,
+          0.7
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 21.09,
+        "cheb_match_fresh_db": 20.87,
+        "cheb_match_alu": 119,
+        "cheb_high_fp32_db": 23.51,
+        "cheb_high_fresh_db": 23.44,
+        "cheb_high_alu": 203,
+        "lut_fp32_db": 55.79,
+        "lut_fresh_db": 55.61,
+        "lut_alu": 75,
+        "lut_sram_kb": 1.56,
+        "lut_build_ms": 9351.32,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 2,
+        "scenarios": [
+          {
+            "scenario": "oodA_steep_gam_070_080",
+            "ours_fp32_db": 86.93,
+            "classical_fp32_db": 39.16,
+            "cheb_match_fp32_db": 21.03,
+            "cheb_high_fp32_db": 4.57,
+            "lut_fp32_db": 43.81
+          },
+          {
+            "scenario": "oodB_shallow_tau_12_16",
+            "ours_fp32_db": 63.1,
+            "classical_fp32_db": 19.76,
+            "cheb_match_fp32_db": -24.83,
+            "cheb_high_fp32_db": -44.47,
+            "lut_fp32_db": 5.9
+          }
+        ],
+        "mean_ours_fp32_db": 75.02,
+        "mean_classical_fp32_db": 29.46,
+        "mean_cheb_match_fp32_db": -1.9,
+        "mean_cheb_high_fp32_db": -19.95,
+        "mean_lut_fp32_db": 24.86
+      },
+      "semantic_name": "Nonlinear Fenton Wave Dispersion",
+      "permissive_spdx": true,
+      "alu_cut_x": 870.0,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D3",
+      "domain_name": "Nonlinear Waves & Ballistic Ascent",
+      "table2_short_name": "Waves & Ascent",
+      "domain_slot": 2
+    },
+    {
+      "kernel_id": "N25",
+      "candidate_id": "N25",
+      "wave": "Wave-2E",
+      "source_artifact": "neon_novel_wave2_E_bonus.json",
+      "repo": "olekashiwa/CreateBigCannons-BallisticCalculator",
+      "enclosing_fn": "Inverse Linear-Drag Ballistic Target-Hitting Pitch Angle theta_low (rad)",
+      "license": "None/Unlicensed",
+      "d_raw": 5,
+      "d_inv": 3,
+      "orig_alu": 40180,
+      "ours_alu": 120,
+      "loop32_db": 29.08,
+      "loop64_db": 29.08,
+      "classical_db": 27.98,
+      "raw_sr_db": 32.47,
+      "pysr_phi0_db": 57.51,
+      "ours_fp64_db": 181.38,
+      "ours_fp32_db": 130.86,
+      "fresh_xte_fp32_db": 131.43,
+      "binary32_certified": true,
+      "domain_box": {
+        "a": [
+          0.08,
+          0.42
+        ],
+        "b": [
+          0.05,
+          0.35
+        ],
+        "s": [
+          -0.25,
+          0.25
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 73.17,
+        "cheb_match_fresh_db": 71.17,
+        "cheb_match_alu": 106,
+        "cheb_high_fp32_db": 90.35,
+        "cheb_high_fresh_db": 85.99,
+        "cheb_high_alu": 216,
+        "lut_fp32_db": 91.73,
+        "lut_fresh_db": 91.69,
+        "lut_alu": 36,
+        "lut_sram_kb": 54.0,
+        "lut_build_ms": 410.1,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "Higher drag a = kX/v0 in (0.425, 0.52] (>0.42 train max)",
+            "regime": "Higher drag a = kX/v0 in (0.425, 0.52] (>0.42 train max)",
+            "ours_fp32_db": 143.22,
+            "classical_fp32_db": 21.89,
+            "cheb_match_fp32_db": 64.41,
+            "cheb_high_fp32_db": 79.09,
+            "lut_fp32_db": 36.0
+          }
+        ],
+        "mean_ours_fp32_db": 143.22,
+        "mean_classical_fp32_db": 21.89,
+        "mean_cheb_match_fp32_db": 64.41,
+        "mean_cheb_high_fp32_db": 79.09,
+        "mean_lut_fp32_db": 36.0
+      },
+      "semantic_name": "Inverse Linear-Drag Cannon Pitch",
+      "permissive_spdx": false,
+      "alu_cut_x": 334.83,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D3",
+      "domain_name": "Nonlinear Waves & Ballistic Ascent",
+      "table2_short_name": "Waves & Ascent",
+      "domain_slot": 3
+    },
+    {
+      "kernel_id": "K3.4",
+      "candidate_id": "N13",
+      "wave": "Wave-2A",
+      "source_artifact": "neon_boost_wave5_floor.json",
+      "repo": "neilbeckwith/rocket-launch-simulator",
+      "enclosing_fn": "simulate(p) [Stage-1 Variable-Mass Gravity-Turn Ascent while-loop dv_loss]",
+      "license": "None/Unlicensed",
+      "d_raw": 4,
+      "d_inv": 4,
+      "orig_alu": 611633,
+      "ours_alu": 211,
+      "loop32_db": 57.39,
+      "loop64_db": 57.36,
+      "classical_db": -3.7,
+      "raw_sr_db": 46.73,
+      "pysr_phi0_db": 44.98,
+      "ours_fp64_db": 115.43,
+      "ours_fp32_db": 115.01,
+      "fresh_xte_fp32_db": 114.29,
+      "binary32_certified": true,
+      "domain_box": {
+        "twr_sea": [
+          1.9,
+          2.5
+        ],
+        "isp_vac": [
+          310.0,
+          380.0
+        ],
+        "aggr": [
+          0.6,
+          1.4
+        ],
+        "cd0": [
+          0.15,
+          0.55
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 85.93,
+        "cheb_match_fresh_db": 86.56,
+        "cheb_match_alu": 300,
+        "cheb_high_fp32_db": 85.93,
+        "cheb_high_fresh_db": 86.56,
+        "cheb_high_alu": 300,
+        "lut_fp32_db": 60.49,
+        "lut_fresh_db": 59.83,
+        "lut_alu": 28,
+        "lut_sram_kb": 39.06,
+        "lut_build_ms": 6960.8,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 2,
+        "scenarios": [
+          {
+            "scenario": "higher_twr_2.50_2.85",
+            "ours_fp32_db": 55.87,
+            "classical_fp32_db": -5.53,
+            "cheb_match_fp32_db": 32.67,
+            "cheb_high_fp32_db": 32.67,
+            "lut_fp32_db": 25.46
+          },
+          {
+            "scenario": "higher_drag_cd_0.55_0.75",
+            "ours_fp32_db": 110.0,
+            "classical_fp32_db": -3.99,
+            "cheb_match_fp32_db": 66.75,
+            "cheb_high_fp32_db": 66.75,
+            "lut_fp32_db": 32.53
+          }
+        ],
+        "mean_ours_fp32_db": 82.94,
+        "mean_classical_fp32_db": -4.76,
+        "mean_cheb_match_fp32_db": 49.71,
+        "mean_cheb_high_fp32_db": 49.71,
+        "mean_lut_fp32_db": 29.0
+      },
+      "semantic_name": "Atmospheric Gravity-Turn Ascent Loss",
+      "permissive_spdx": false,
+      "alu_cut_x": 2898.73,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D3",
+      "domain_name": "Nonlinear Waves & Ballistic Ascent",
+      "table2_short_name": "Waves & Ascent",
+      "domain_slot": 4
+    },
+    {
+      "kernel_id": "K4.1",
+      "candidate_id": "N03a",
+      "wave": "Wave-2B",
+      "source_artifact": "neon_novel_wave2_B.json",
+      "repo": "debo-flow/Schrodinger-Equation-Solver",
+      "enclosing_fn": "solvePartialWaveYukawaGraded(V0, R, E, l=0, N=320)",
+      "license": "BSD-3-Clause",
+      "d_raw": 3,
+      "d_inv": 2,
+      "orig_alu": 23074,
+      "ours_alu": 119,
+      "loop32_db": 30.01,
+      "loop64_db": 30.0,
+      "classical_db": 28.01,
+      "raw_sr_db": 38.79,
+      "pysr_phi0_db": 55.03,
+      "ours_fp64_db": 147.49,
+      "ours_fp32_db": 145.73,
+      "fresh_xte_fp32_db": 145.83,
+      "binary32_certified": true,
+      "domain_box": {
+        "V0": [
+          0.1,
+          0.7
+        ],
+        "R": [
+          0.6,
+          1.0
+        ],
+        "En": [
+          0.2,
+          6.0
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 66.19,
+        "cheb_match_fresh_db": 67.8,
+        "cheb_match_alu": 108,
+        "cheb_high_fp32_db": 73.48,
+        "cheb_high_fresh_db": 74.57,
+        "cheb_high_alu": 130,
+        "lut_fp32_db": 73.26,
+        "lut_fresh_db": 74.55,
+        "lut_alu": 26,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 3451.7,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "alpha in (1.42, 1.61] (>1.40, <bound state) & En in [6.5, 12.0]",
+            "regime": "alpha in (1.42, 1.61] (>1.40, <bound state) & En in [6.5, 12.0]",
+            "ours_fp32_db": 88.78,
+            "classical_fp32_db": 19.62,
+            "cheb_match_fp32_db": -0.41,
+            "cheb_high_fp32_db": -5.86,
+            "lut_fp32_db": 12.61
+          }
+        ],
+        "mean_ours_fp32_db": 88.78,
+        "mean_classical_fp32_db": 19.62,
+        "mean_cheb_match_fp32_db": -0.41,
+        "mean_cheb_high_fp32_db": -5.86,
+        "mean_lut_fp32_db": 12.61
+      },
+      "semantic_name": "Yukawa Screened S-Wave Phase Shift",
+      "permissive_spdx": true,
+      "alu_cut_x": 193.9,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D4",
+      "domain_name": "Quantum Scattering & Many-Body StatMech",
+      "table2_short_name": "Quantum & StatMech",
+      "domain_slot": 1
+    },
+    {
+      "kernel_id": "K4.2",
+      "candidate_id": "N03b",
+      "wave": "Wave-2B",
+      "source_artifact": "neon_boost_K42_K81.json",
+      "repo": "debo-flow/Schrodinger-Equation-Solver",
+      "enclosing_fn": "solvePartialWaveYukawaGraded(V0, R, E, l=1, N=320)",
+      "license": "BSD-3-Clause",
+      "d_raw": 3,
+      "d_inv": 2,
+      "orig_alu": 24694,
+      "ours_alu": 140,
+      "loop32_db": 21.06,
+      "loop64_db": 21.06,
+      "classical_db": 25.08,
+      "raw_sr_db": 40.0,
+      "pysr_phi0_db": 42.89,
+      "ours_fp64_db": 134.44,
+      "ours_fp32_db": 133.94,
+      "fresh_xte_fp32_db": 133.47,
+      "binary32_certified": true,
+      "domain_box": {
+        "V0": [
+          0.3,
+          2.2
+        ],
+        "R": [
+          0.6,
+          1.5
+        ],
+        "En": [
+          0.2,
+          6.0
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 58.27,
+        "cheb_match_fresh_db": 60.44,
+        "cheb_match_alu": 108,
+        "cheb_high_fp32_db": 59.0,
+        "cheb_high_fresh_db": 64.67,
+        "cheb_high_alu": 130,
+        "lut_fp32_db": 67.8,
+        "lut_fresh_db": 70.0,
+        "lut_alu": 26,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 5052.6,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "alpha in (6.62, 7.90] (>6.60) & En in [6.5, 12.0] (ka>5.20)",
+            "regime": "alpha in (6.62, 7.90] (>6.60) & En in [6.5, 12.0] (ka>5.20)",
+            "ours_fp32_db": 91.64,
+            "classical_fp32_db": 15.95,
+            "cheb_match_fp32_db": -20.76,
+            "cheb_high_fp32_db": -27.38,
+            "lut_fp32_db": 14.07
+          }
+        ],
+        "mean_ours_fp32_db": 91.64,
+        "mean_classical_fp32_db": 15.95,
+        "mean_cheb_match_fp32_db": -20.76,
+        "mean_cheb_high_fp32_db": -27.38,
+        "mean_lut_fp32_db": 14.07
+      },
+      "semantic_name": "Yukawa Screened P-Wave Phase Shift",
+      "permissive_spdx": true,
+      "alu_cut_x": 176.39,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D4",
+      "domain_name": "Quantum Scattering & Many-Body StatMech",
+      "table2_short_name": "Quantum & StatMech",
+      "domain_slot": 2
+    },
+    {
+      "kernel_id": "K4.3",
+      "candidate_id": "N04",
+      "wave": "Wave-2B",
+      "source_artifact": "neon_novel_wave2_B.json",
+      "repo": "debo-flow/Schrodinger-Equation-Solver",
+      "enclosing_fn": "exactThermoDQPTRateTFIM(tArr, hi, hf) [nk=220]",
+      "license": "BSD-3-Clause",
+      "d_raw": 3,
+      "d_inv": 3,
+      "orig_alu": 17600,
+      "ours_alu": 223,
+      "loop32_db": 149.71,
+      "loop64_db": 269.89,
+      "classical_db": 14.53,
+      "raw_sr_db": 36.24,
+      "pysr_phi0_db": 46.96,
+      "ours_fp64_db": 127.81,
+      "ours_fp32_db": 127.49,
+      "fresh_xte_fp32_db": 127.74,
+      "binary32_certified": true,
+      "domain_box": {
+        "t": [
+          0.02,
+          0.35
+        ],
+        "hi": [
+          1.5,
+          2.5
+        ],
+        "hf": [
+          1.5,
+          3.0
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 61.41,
+        "cheb_match_fresh_db": 61.33,
+        "cheb_match_alu": 204,
+        "cheb_high_fp32_db": 61.41,
+        "cheb_high_fresh_db": 61.33,
+        "cheb_high_alu": 204,
+        "lut_fp32_db": 68.35,
+        "lut_fresh_db": 67.42,
+        "lut_alu": 24,
+        "lut_sram_kb": 54.0,
+        "lut_build_ms": 107.2,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": null,
+      "semantic_name": "Transverse Ising Dynamical Rate",
+      "permissive_spdx": true,
+      "alu_cut_x": 78.92,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D4",
+      "domain_name": "Quantum Scattering & Many-Body StatMech",
+      "table2_short_name": "Quantum & StatMech",
+      "domain_slot": 3
+    },
+    {
+      "kernel_id": "K4.4",
+      "candidate_id": "N07",
+      "wave": "Wave-2B",
+      "source_artifact": "neon_novel_wave2_B.json",
+      "repo": "PhysicsArnau/ising-landau-interactive-AI",
+      "enclosing_fn": "bisectMonotone(dfL, -2.2, 2.2) [70-step Tricritical Landau Quintic]",
+      "license": "None/Unlicensed",
+      "d_raw": 3,
+      "d_inv": 2,
+      "orig_alu": 437,
+      "ours_alu": 76,
+      "loop32_db": 153.49,
+      "loop64_db": 295.46,
+      "classical_db": 10.01,
+      "raw_sr_db": 36.58,
+      "pysr_phi0_db": 47.23,
+      "ours_fp64_db": 120.4,
+      "ours_fp32_db": 120.36,
+      "fresh_xte_fp32_db": 119.58,
+      "binary32_certified": true,
+      "domain_box": {
+        "a": [
+          0.1,
+          1.0
+        ],
+        "b": [
+          -0.25,
+          1.6
+        ],
+        "h": [
+          0.02,
+          0.5
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 36.66,
+        "cheb_match_fresh_db": 36.04,
+        "cheb_match_alu": 67,
+        "cheb_high_fp32_db": 45.45,
+        "cheb_high_fresh_db": 35.34,
+        "cheb_high_alu": 143,
+        "lut_fp32_db": 63.53,
+        "lut_fresh_db": 63.88,
+        "lut_alu": 39,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 0.5,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": null,
+      "semantic_name": "Tricritical Landau Quintic Order",
+      "permissive_spdx": false,
+      "alu_cut_x": 5.75,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D4",
+      "domain_name": "Quantum Scattering & Many-Body StatMech",
+      "table2_short_name": "Quantum & StatMech",
+      "domain_slot": 4
+    },
+    {
+      "kernel_id": "K5.1",
+      "candidate_id": "N11a",
+      "wave": "Wave-2C",
+      "source_artifact": "neon_boost_wave5D_mit.json",
+      "repo": "VishwakVemuru/Airfoil_Bench",
+      "enclosing_fn": "NACA 4-Digit Coupled Panel Lift Coefficient C_L(m,p,t,alpha)",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 4,
+      "orig_alu": 139040,
+      "ours_alu": 111,
+      "loop32_db": 67.02,
+      "loop64_db": 67.01,
+      "classical_db": 47.26,
+      "raw_sr_db": 60.17,
+      "pysr_phi0_db": 61.25,
+      "ours_fp64_db": 119.75,
+      "ours_fp32_db": 119.75,
+      "fresh_xte_fp32_db": 119.43,
+      "binary32_certified": true,
+      "domain_box": {
+        "m": [
+          0.0,
+          0.08
+        ],
+        "p": [
+          0.25,
+          0.65
+        ],
+        "t": [
+          0.04,
+          0.24
+        ],
+        "a": [
+          -0.18,
+          0.26
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 56.54,
+        "cheb_match_fresh_db": 56.41,
+        "cheb_match_alu": 46,
+        "cheb_high_fp32_db": 103.18,
+        "cheb_high_fresh_db": 102.34,
+        "cheb_high_alu": 292,
+        "lut_fp32_db": 91.93,
+        "lut_fresh_db": 91.94,
+        "lut_alu": 28,
+        "lut_sram_kb": 256.0,
+        "lut_build_ms": 37280.4,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "High camber m in (0.08, 0.10] & steep AoA a in (0.265, 0.35]",
+            "regime": "High camber m in (0.08, 0.10] & steep AoA a in (0.265, 0.35]",
+            "ours_fp32_db": 90.61,
+            "classical_fp32_db": 19.02,
+            "cheb_match_fp32_db": 27.67,
+            "cheb_high_fp32_db": 73.78,
+            "lut_fp32_db": 6.4
+          }
+        ],
+        "mean_ours_fp32_db": 90.61,
+        "mean_classical_fp32_db": 19.02,
+        "mean_cheb_match_fp32_db": 27.67,
+        "mean_cheb_high_fp32_db": 73.78,
+        "mean_lut_fp32_db": 6.4
+      },
+      "semantic_name": "Coupled-Panel Airfoil Lift Coefficient",
+      "permissive_spdx": true,
+      "alu_cut_x": 1252.61,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D5",
+      "domain_name": "Aerodynamics & Propulsion",
+      "table2_short_name": "Aero & Propulsion",
+      "domain_slot": 1
+    },
+    {
+      "kernel_id": "K5.3",
+      "candidate_id": "N12a",
+      "wave": "Wave-2C",
+      "source_artifact": "neon_novel_wave2_C.json",
+      "repo": "shubham-aero/MultiElementAirfoil",
+      "enclosing_fn": "Head (1958) Turbulent BL Entrainment 2-ODE Momentum Thickness theta(s)",
+      "license": "None/Unlicensed",
+      "d_raw": 4,
+      "d_inv": 3,
+      "orig_alu": 13485,
+      "ours_alu": 217,
+      "loop32_db": 119.49,
+      "loop64_db": 119.47,
+      "classical_db": 20.59,
+      "raw_sr_db": 39.68,
+      "pysr_phi0_db": 40.81,
+      "ours_fp64_db": 114.95,
+      "ours_fp32_db": 114.94,
+      "fresh_xte_fp32_db": 112.91,
+      "binary32_certified": true,
+      "domain_box": {
+        "Re": [
+          500000.0,
+          10000000.0
+        ],
+        "th0": [
+          0.0003,
+          0.0015
+        ],
+        "beta": [
+          -0.22,
+          0.35
+        ],
+        "s": [
+          0.1,
+          0.75
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 80.79,
+        "cheb_match_fresh_db": 80.13,
+        "cheb_match_alu": 173,
+        "cheb_high_fp32_db": 90.99,
+        "cheb_high_fresh_db": 90.98,
+        "cheb_high_alu": 235,
+        "lut_fp32_db": 63.9,
+        "lut_fresh_db": 63.71,
+        "lut_alu": 55,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 2470.1,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "High Reynolds Re in (1.05e7, 5e7] (up to 5x beyond train max)",
+            "regime": "High Reynolds Re in (1.05e7, 5e7] (up to 5x beyond train max)",
+            "ours_fp32_db": 85.68,
+            "classical_fp32_db": 18.27,
+            "cheb_match_fp32_db": 62.69,
+            "cheb_high_fp32_db": 71.66,
+            "lut_fp32_db": 32.17
+          }
+        ],
+        "mean_ours_fp32_db": 85.68,
+        "mean_classical_fp32_db": 18.27,
+        "mean_cheb_match_fp32_db": 62.69,
+        "mean_cheb_high_fp32_db": 71.66,
+        "mean_lut_fp32_db": 32.17
+      },
+      "semantic_name": "Turbulent Boundary-Layer Momentum",
+      "permissive_spdx": false,
+      "alu_cut_x": 62.14,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D5",
+      "domain_name": "Aerodynamics & Propulsion",
+      "table2_short_name": "Aero & Propulsion",
+      "domain_slot": 2
+    },
+    {
+      "kernel_id": "K7.1",
+      "candidate_id": "N29",
+      "wave": "Wave-3A",
+      "source_artifact": "neon_boost_wave5B_mit.json",
+      "repo": "wadi-li/propeller-calculator",
+      "enclosing_fn": "bem(P, G) [400-step coupled BEM + Prandtl tip-loss]",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 4,
+      "orig_alu": 23434,
+      "ours_alu": 152,
+      "loop32_db": 142.3,
+      "loop64_db": 190.4,
+      "classical_db": 9.78,
+      "raw_sr_db": 39.97,
+      "pysr_phi0_db": 38.37,
+      "ours_fp64_db": 130.77,
+      "ours_fp32_db": 130.56,
+      "fresh_xte_fp32_db": 131.43,
+      "binary32_certified": true,
+      "domain_box": {
+        "lam": [
+          1.8,
+          3.2
+        ],
+        "bet": [
+          0.42,
+          0.58
+        ],
+        "sig": [
+          0.05,
+          0.25
+        ],
+        "gr": [
+          0.4,
+          2.5
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 53.02,
+        "cheb_match_fresh_db": 52.57,
+        "cheb_match_alu": 106,
+        "cheb_high_fp32_db": 79.28,
+        "cheb_high_fresh_db": 79.41,
+        "cheb_high_alu": 480,
+        "lut_fp32_db": 57.79,
+        "lut_fresh_db": 56.96,
+        "lut_alu": 40,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 1154.3,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "lam in (3.25, 3.85] (>3.20) & sig in (0.255, 0.34] (>0.25), attached",
+            "regime": "lam in (3.25, 3.85] (>3.20) & sig in (0.255, 0.34] (>0.25), attached",
+            "ours_fp32_db": 88.24,
+            "classical_fp32_db": -6.03,
+            "cheb_match_fp32_db": 37.56,
+            "cheb_high_fp32_db": 47.58,
+            "lut_fp32_db": 6.0
+          }
+        ],
+        "mean_ours_fp32_db": 88.24,
+        "mean_classical_fp32_db": -6.03,
+        "mean_cheb_match_fp32_db": 37.56,
+        "mean_cheb_high_fp32_db": 47.58,
+        "mean_lut_fp32_db": 6.0
+      },
+      "semantic_name": "Propeller Blade-Element Tip-Loss Thrust",
+      "permissive_spdx": true,
+      "alu_cut_x": 154.17,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D5",
+      "domain_name": "Aerodynamics & Propulsion",
+      "table2_short_name": "Aero & Propulsion",
+      "domain_slot": 3
+    },
+    {
+      "kernel_id": "K10.4",
+      "candidate_id": "N83",
+      "wave": "Wave-6A",
+      "source_artifact": "neon_novel_wave6_A.json",
+      "repo": "AdriaMartos/Aircraft-Engine-Simulation-Analysis",
+      "enclosing_fn": "offDesign(A, o, M) [400-Iter Two-Spool Turbofan Off-Design Cycle Matching]",
+      "license": "MIT",
+      "d_raw": 3,
+      "d_inv": 3,
+      "orig_alu": 86800,
+      "ours_alu": 126,
+      "loop32_db": 127.02,
+      "loop64_db": 237.84,
+      "classical_db": 9.82,
+      "raw_sr_db": 40.42,
+      "pysr_phi0_db": 50.79,
+      "ours_fp64_db": 159.45,
+      "ours_fp32_db": 132.85,
+      "fresh_xte_fp32_db": 133.37,
+      "binary32_certified": true,
+      "domain_box": {
+        "M0": [
+          0.05,
+          0.45
+        ],
+        "h": [
+          0.0,
+          6000.0
+        ],
+        "Tt4": [
+          1350.0,
+          1780.0
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 86.51,
+        "cheb_match_fresh_db": 86.76,
+        "cheb_match_alu": 94,
+        "cheb_high_fp32_db": 131.17,
+        "cheb_high_fresh_db": 131.78,
+        "cheb_high_alu": 282,
+        "lut_fp32_db": 75.68,
+        "lut_fresh_db": 76.53,
+        "lut_alu": 24,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 1.25,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "Over-throttle climb Tt4 in (1780, 1920] K",
+            "ours_fp32_db": 133.95,
+            "classical_fp32_db": 18.94,
+            "cheb_match_fp32_db": 69.34,
+            "cheb_high_fp32_db": 113.81,
+            "lut_fp32_db": 21.05
+          }
+        ],
+        "mean_ours_fp32_db": 133.95,
+        "mean_classical_fp32_db": 18.94,
+        "mean_cheb_match_fp32_db": 69.34,
+        "mean_cheb_high_fp32_db": 113.81,
+        "mean_lut_fp32_db": 21.05
+      },
+      "semantic_name": "Two-Spool Turbofan Off-Design Bypass",
+      "permissive_spdx": true,
+      "alu_cut_x": 688.89,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D5",
+      "domain_name": "Aerodynamics & Propulsion",
+      "table2_short_name": "Aero & Propulsion",
+      "domain_slot": 4
+    },
+    {
+      "kernel_id": "K6.1",
+      "candidate_id": "N14a",
+      "wave": "Wave-2D",
+      "source_artifact": "neon_novel_wave2_D.json",
+      "repo": "mgobbim/Plasma-transport-Explorer-",
+      "enclosing_fn": "Tokamak FOW Trapped Banana Radial Excursion Width dr (m)",
+      "license": "None/Unlicensed",
+      "d_raw": 6,
+      "d_inv": 4,
+      "orig_alu": 1764000,
+      "ours_alu": 163,
+      "loop32_db": 76.42,
+      "loop64_db": 126.41,
+      "classical_db": 30.34,
+      "raw_sr_db": 47.61,
+      "pysr_phi0_db": 45.58,
+      "ours_fp64_db": 120.41,
+      "ours_fp32_db": 120.42,
+      "fresh_xte_fp32_db": 117.96,
+      "binary32_certified": true,
+      "domain_box": {
+        "R0": [
+          3.0,
+          8.0
+        ],
+        "B0": [
+          3.0,
+          10.0
+        ],
+        "E_kev": [
+          5.0,
+          120.0
+        ],
+        "eps": [
+          0.1,
+          0.3
+        ],
+        "q": [
+          1.2,
+          3.5
+        ],
+        "kp": [
+          0.15,
+          0.85
+        ],
+        "rhos": [
+          0.00018,
+          0.0079
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 54.04,
+        "cheb_match_fresh_db": 54.19,
+        "cheb_match_alu": 117,
+        "cheb_high_fp32_db": 69.23,
+        "cheb_high_fresh_db": 71.17,
+        "cheb_high_alu": 315,
+        "lut_fp32_db": 69.77,
+        "lut_fresh_db": 70.13,
+        "lut_alu": 51,
+        "lut_sram_kb": 81.0,
+        "lut_build_ms": 416.9,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "eps in (0.30, 0.375] (+25%) & rhos in (0.0079, 0.0099] (+25%)",
+            "regime": "eps in (0.30, 0.375] (+25%) & rhos in (0.0079, 0.0099] (+25%)",
+            "ours_fp32_db": 109.25,
+            "classical_fp32_db": 18.51,
+            "cheb_match_fp32_db": 29.26,
+            "cheb_high_fp32_db": 26.92,
+            "lut_fp32_db": 25.53
+          }
+        ],
+        "mean_ours_fp32_db": 109.25,
+        "mean_classical_fp32_db": 18.51,
+        "mean_cheb_match_fp32_db": 29.26,
+        "mean_cheb_high_fp32_db": 26.92,
+        "mean_lut_fp32_db": 25.53
+      },
+      "semantic_name": "Tokamak Finite-Orbit Banana Width",
+      "permissive_spdx": false,
+      "alu_cut_x": 10822.09,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D6",
+      "domain_name": "Fusion Plasma, Climate & Astrodynamics",
+      "table2_short_name": "Plasma, Climate & Astro",
+      "domain_slot": 1
+    },
+    {
+      "kernel_id": "K6.3",
+      "candidate_id": "N06a",
+      "wave": "Wave-2D",
+      "source_artifact": "neon_novel_wave2_D.json",
+      "repo": "Dengeninoglu/earth-history-sim",
+      "enclosing_fn": "Budyko-Sellers Smooth-Logistic EBM Planetary Bond Albedo",
+      "license": "None/Unlicensed",
+      "d_raw": 2,
+      "d_inv": 2,
+      "orig_alu": 20051,
+      "ours_alu": 60,
+      "loop32_db": 25.2,
+      "loop64_db": 25.2,
+      "classical_db": 18.64,
+      "raw_sr_db": 62.13,
+      "pysr_phi0_db": 63.57,
+      "ours_fp64_db": 128.71,
+      "ours_fp32_db": 127.25,
+      "fresh_xte_fp32_db": 127.28,
+      "binary32_certified": true,
+      "domain_box": {
+        "Tm": [
+          -10.0,
+          12.0
+        ],
+        "L": [
+          0.75,
+          1.05
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 86.67,
+        "cheb_match_fresh_db": 87.16,
+        "cheb_match_alu": 46,
+        "cheb_high_fp32_db": 114.36,
+        "cheb_high_fresh_db": 113.97,
+        "cheb_high_alu": 122,
+        "lut_fp32_db": 109.34,
+        "lut_fresh_db": 109.05,
+        "lut_alu": 18,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 17281.0,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "Warmer Star L in (1.05, 1.25] & Ice Age Tm in [-15, -10.2] (above polar cusp L_c=0.745)",
+            "regime": "Warmer Star L in (1.05, 1.25] & Ice Age Tm in [-15, -10.2] (above polar cusp L_c=0.745)",
+            "ours_fp32_db": 96.19,
+            "classical_fp32_db": 14.55,
+            "cheb_match_fp32_db": 53.47,
+            "cheb_high_fp32_db": 57.77,
+            "lut_fp32_db": 19.95
+          }
+        ],
+        "mean_ours_fp32_db": 96.19,
+        "mean_classical_fp32_db": 14.55,
+        "mean_cheb_match_fp32_db": 53.47,
+        "mean_cheb_high_fp32_db": 57.77,
+        "mean_lut_fp32_db": 19.95
+      },
+      "semantic_name": "Budyko-Sellers Planetary Bond Albedo",
+      "permissive_spdx": false,
+      "alu_cut_x": 334.18,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D6",
+      "domain_name": "Fusion Plasma, Climate & Astrodynamics",
+      "table2_short_name": "Plasma, Climate & Astro",
+      "domain_slot": 2
+    },
+    {
+      "kernel_id": "K10.2",
+      "candidate_id": "N87",
+      "wave": "Wave-6A",
+      "source_artifact": "neon_novel_wave6_A.json",
+      "repo": "hectorolivella23-cmyk/Simulaci-n-Orbital",
+      "enclosing_fn": "advance(T) [Adaptive Velocity-Verlet Non-Newtonian Orbital Precession]",
+      "license": "MIT",
+      "d_raw": 2,
+      "d_inv": 2,
+      "orig_alu": 246000,
+      "ours_alu": 104,
+      "loop32_db": 108.16,
+      "loop64_db": 118.77,
+      "classical_db": 34.81,
+      "raw_sr_db": 54.27,
+      "pysr_phi0_db": 78.55,
+      "ours_fp64_db": 171.92,
+      "ours_fp32_db": 145.5,
+      "fresh_xte_fp32_db": 144.8,
+      "binary32_certified": true,
+      "domain_box": {
+        "n": [
+          0.3,
+          2.5
+        ],
+        "e": [
+          0.02,
+          0.75
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 75.34,
+        "cheb_match_fresh_db": 75.37,
+        "cheb_match_alu": 100,
+        "cheb_high_fp32_db": 92.01,
+        "cheb_high_fresh_db": 92.25,
+        "cheb_high_alu": 146,
+        "lut_fp32_db": 65.08,
+        "lut_fresh_db": 65.44,
+        "lut_alu": 18,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 2.46,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "High eccentricity e in (0.75, 0.88]",
+            "ours_fp32_db": 113.02,
+            "classical_fp32_db": 24.86,
+            "cheb_match_fp32_db": 57.72,
+            "cheb_high_fp32_db": 65.22,
+            "lut_fp32_db": 36.24
+          }
+        ],
+        "mean_ours_fp32_db": 113.02,
+        "mean_classical_fp32_db": 24.86,
+        "mean_cheb_match_fp32_db": 57.72,
+        "mean_cheb_high_fp32_db": 65.22,
+        "mean_lut_fp32_db": 36.24
+      },
+      "semantic_name": "Power-Law Orbital Apsidal Precession",
+      "permissive_spdx": true,
+      "alu_cut_x": 2365.38,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D6",
+      "domain_name": "Fusion Plasma, Climate & Astrodynamics",
+      "table2_short_name": "Plasma, Climate & Astro",
+      "domain_slot": 3
+    },
+    {
+      "kernel_id": "K7.2",
+      "candidate_id": "N30",
+      "wave": "Wave-3A",
+      "source_artifact": "neon_novel_wave3_A.json",
+      "repo": "allangabrielsch/CosmologyToolbox",
+      "enclosing_fn": "solveZ(c, 'DA', target) [70-step golden-section x 240-pt Simpson]",
+      "license": "MIT",
+      "d_raw": 3,
+      "d_inv": 3,
+      "orig_alu": 1411200,
+      "ours_alu": 285,
+      "loop32_db": 56.54,
+      "loop64_db": 143.68,
+      "classical_db": 23.95,
+      "raw_sr_db": 37.35,
+      "pysr_phi0_db": 39.02,
+      "ours_fp64_db": 121.32,
+      "ours_fp32_db": 119.86,
+      "fresh_xte_fp32_db": 118.46,
+      "binary32_certified": true,
+      "domain_box": {
+        "Om": [
+          0.2,
+          0.45
+        ],
+        "w0": [
+          -1.3,
+          -0.7
+        ],
+        "wa": [
+          -0.8,
+          0.6
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 78.25,
+        "cheb_match_fresh_db": 75.56,
+        "cheb_match_alu": 218,
+        "cheb_high_fp32_db": 101.16,
+        "cheb_high_fresh_db": 97.67,
+        "cheb_high_alu": 392,
+        "lut_fp32_db": 71.51,
+        "lut_fresh_db": 70.22,
+        "lut_alu": 38,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 621.2,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "Phantom DE w0 in [-1.55, -1.32) & wa in [-1.10, -0.82)",
+            "regime": "Phantom DE w0 in [-1.55, -1.32) & wa in [-1.10, -0.82)",
+            "ours_fp32_db": 71.12,
+            "classical_fp32_db": 12.52,
+            "cheb_match_fp32_db": 25.89,
+            "cheb_high_fp32_db": 41.56,
+            "lut_fp32_db": 20.64
+          }
+        ],
+        "mean_ours_fp32_db": 71.12,
+        "mean_classical_fp32_db": 12.52,
+        "mean_cheb_match_fp32_db": 25.89,
+        "mean_cheb_high_fp32_db": 41.56,
+        "mean_lut_fp32_db": 20.64
+      },
+      "semantic_name": "Dark-Energy Horizon Turnover Peak",
+      "permissive_spdx": true,
+      "alu_cut_x": 4951.58,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D6",
+      "domain_name": "Fusion Plasma, Climate & Astrodynamics",
+      "table2_short_name": "Plasma, Climate & Astro",
+      "domain_slot": 4
+    },
+    {
+      "kernel_id": "K7.4",
+      "candidate_id": "N35",
+      "wave": "Wave-3A",
+      "source_artifact": "neon_boost_wave5B_mit.json",
+      "repo": "sengokunooyaji/TubePreampSim",
+      "enclosing_fn": "stampTubes / dc() [12-stage damped Koren 12AX7 Newton-MNA]",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 4,
+      "orig_alu": 161631,
+      "ours_alu": 131,
+      "loop32_db": 142.17,
+      "loop64_db": 307.87,
+      "classical_db": 43.31,
+      "raw_sr_db": 33.29,
+      "pysr_phi0_db": 56.53,
+      "ours_fp64_db": 134.41,
+      "ours_fp32_db": 134.28,
+      "fresh_xte_fp32_db": 134.9,
+      "binary32_certified": true,
+      "domain_box": {
+        "Vb": [
+          140.0,
+          300.0
+        ],
+        "Rp": [
+          47.0,
+          220.0
+        ],
+        "Rk": [
+          0.82,
+          3.3
+        ],
+        "Vin": [
+          -1.0,
+          0.5
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 68.21,
+        "cheb_match_fresh_db": 68.68,
+        "cheb_match_alu": 107,
+        "cheb_high_fp32_db": 94.35,
+        "cheb_high_fresh_db": 94.32,
+        "cheb_high_alu": 481,
+        "lut_fp32_db": 78.23,
+        "lut_fresh_db": 78.16,
+        "lut_alu": 41,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 122.9,
+        "aaa_spurious_pole": true
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "High-voltage plate supply Vb in (305, 380] V (>300 V train max)",
+            "regime": "High-voltage plate supply Vb in (305, 380] V (>300 V train max)",
+            "ours_fp32_db": 125.79,
+            "classical_fp32_db": 37.03,
+            "cheb_match_fp32_db": 58.72,
+            "cheb_high_fp32_db": 65.81,
+            "lut_fp32_db": 45.16
+          }
+        ],
+        "mean_ours_fp32_db": 125.79,
+        "mean_classical_fp32_db": 37.03,
+        "mean_cheb_match_fp32_db": 58.72,
+        "mean_cheb_high_fp32_db": 65.81,
+        "mean_lut_fp32_db": 45.16
+      },
+      "semantic_name": "Vacuum Triode Nonlinear Bias Current",
+      "permissive_spdx": true,
+      "alu_cut_x": 1233.82,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D7",
+      "domain_name": "Circuits, Biomechanics & Acoustics",
+      "table2_short_name": "Circuits, Bio & Acoustics",
+      "domain_slot": 1
+    },
+    {
+      "kernel_id": "K10.3",
+      "candidate_id": "N106",
+      "wave": "Wave-6A",
+      "source_artifact": "neon_boost_K103_mit.json",
+      "repo": "hsaki11/Pedal-Circuit-Lab",
+      "enclosing_fn": "thd() [512-Sample x 10-Harmonic Cascaded Tanh Diode-Clipper THD]",
+      "license": "MIT",
+      "d_raw": 2,
+      "d_inv": 2,
+      "orig_alu": 162816,
+      "ours_alu": 120,
+      "loop32_db": 30.66,
+      "loop64_db": 30.66,
+      "classical_db": 12.73,
+      "raw_sr_db": 40.03,
+      "pysr_phi0_db": 33.07,
+      "ours_fp64_db": 119.91,
+      "ours_fp32_db": 119.89,
+      "fresh_xte_fp32_db": 119.75,
+      "binary32_certified": true,
+      "domain_box": {
+        "g1": [
+          0.3,
+          6.0
+        ],
+        "g2": [
+          0.3,
+          6.0
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 50.74,
+        "cheb_match_fresh_db": 50.77,
+        "cheb_match_alu": 100,
+        "cheb_high_fp32_db": 59.65,
+        "cheb_high_fresh_db": 59.83,
+        "cheb_high_alu": 146,
+        "lut_fp32_db": 61.11,
+        "lut_fresh_db": 59.38,
+        "lut_alu": 18,
+        "lut_sram_kb": 4.0,
+        "lut_build_ms": 13.53,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "Hard overdrive g1, g2 in (6.0, 10.0]",
+            "ours_fp32_db": 92.83,
+            "classical_fp32_db": 30.43,
+            "cheb_match_fp32_db": -24.9,
+            "cheb_high_fp32_db": -40.04,
+            "lut_fp32_db": 33.12
+          }
+        ],
+        "mean_ours_fp32_db": 92.83,
+        "mean_classical_fp32_db": 30.43,
+        "mean_cheb_match_fp32_db": -24.9,
+        "mean_cheb_high_fp32_db": -40.04,
+        "mean_lut_fp32_db": 33.12
+      },
+      "semantic_name": "Cascaded Diode-Clipper Harmonic Distortion",
+      "permissive_spdx": true,
+      "alu_cut_x": 1356.8,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D7",
+      "domain_name": "Circuits, Biomechanics & Acoustics",
+      "table2_short_name": "Circuits, Bio & Acoustics",
+      "domain_slot": 2
+    },
+    {
+      "kernel_id": "K10.6",
+      "candidate_id": "N85",
+      "wave": "Wave-6B",
+      "source_artifact": "neon_novel_wave6_B.json",
+      "repo": "justineberhardt-commits/skiphysics",
+      "enclosing_fn": "newton(p, x0, 'V', target) [40-iter damped Newton x 160-step RK4 periodic skate-skiing BVP]",
+      "license": "MIT",
+      "d_raw": 4,
+      "d_inv": 4,
+      "orig_alu": 1821033,
+      "ours_alu": 145,
+      "loop32_db": 95.23,
+      "loop64_db": 212.25,
+      "classical_db": 39.2,
+      "raw_sr_db": 45.1,
+      "pysr_phi0_db": 67.76,
+      "ours_fp64_db": 114.55,
+      "ours_fp32_db": 114.56,
+      "fresh_xte_fp32_db": 114.55,
+      "binary32_certified": true,
+      "domain_box": {
+        "grade": [
+          0.0,
+          0.035
+        ],
+        "mu": [
+          0.02,
+          0.055
+        ],
+        "kaero": [
+          0.0028,
+          0.0058
+        ],
+        "V": [
+          3.0,
+          5.5
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 70.87,
+        "cheb_match_fresh_db": 71.16,
+        "cheb_match_alu": 125,
+        "cheb_high_fp32_db": 86.46,
+        "cheb_high_fresh_db": 87.35,
+        "cheb_high_alu": 323,
+        "lut_fp32_db": 86.36,
+        "lut_fresh_db": 86.86,
+        "lut_alu": 72,
+        "lut_sram_kb": 9.38,
+        "lut_build_ms": 12785.9,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 2,
+        "scenarios": [
+          {
+            "scenario": "steeper_climb",
+            "regime": "Steeper Birkebeiner climb grade in [0.038, 0.060] (strictly outside training box [0, 0.035])",
+            "ours_fp32_db": 87.71,
+            "classical_fp32_db": 45.63,
+            "cheb_match_fp32_db": 49.72,
+            "cheb_high_fp32_db": 49.59,
+            "lut_fp32_db": 44.94
+          },
+          {
+            "scenario": "higher_aero_drag",
+            "regime": "Higher aero drag kaero in [0.0060, 0.0085] (strictly outside training box [0.0028, 0.0058])",
+            "ours_fp32_db": 105.46,
+            "classical_fp32_db": 38.66,
+            "cheb_match_fp32_db": 65.57,
+            "cheb_high_fp32_db": 67.66,
+            "lut_fp32_db": 60.97
+          }
+        ],
+        "mean_ours_fp32_db": 96.58,
+        "mean_classical_fp32_db": 42.14,
+        "mean_cheb_match_fp32_db": 57.64,
+        "mean_cheb_high_fp32_db": 58.62,
+        "mean_lut_fp32_db": 52.95
+      },
+      "semantic_name": "Skate-Skiing Periodic Balance Power",
+      "permissive_spdx": true,
+      "alu_cut_x": 12558.85,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D7",
+      "domain_name": "Circuits, Biomechanics & Acoustics",
+      "table2_short_name": "Circuits, Bio & Acoustics",
+      "domain_slot": 3
+    },
+    {
+      "kernel_id": "K8.2",
+      "candidate_id": "N49",
+      "wave": "Wave-3B",
+      "source_artifact": "neon_novel_wave3_B.json",
+      "repo": "jaydensui1/Halcyon-HX-4",
+      "enclosing_fn": "Convective Mach-Doppler + Atmospheric Absorption Flyover SEL Integral J(M, kap)",
+      "license": "None/Unlicensed",
+      "d_raw": 2,
+      "d_inv": 2,
+      "orig_alu": 7000,
+      "ours_alu": 108,
+      "loop32_db": 42.28,
+      "loop64_db": 42.28,
+      "classical_db": 20.96,
+      "raw_sr_db": 44.61,
+      "pysr_phi0_db": 49.9,
+      "ours_fp64_db": 141.09,
+      "ours_fp32_db": 138.77,
+      "fresh_xte_fp32_db": 139.33,
+      "binary32_certified": true,
+      "domain_box": {
+        "M_v": [
+          0.05,
+          0.8
+        ],
+        "kap": [
+          0.02,
+          3.0
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 86.12,
+        "cheb_match_fresh_db": 85.14,
+        "cheb_match_alu": 98,
+        "cheb_high_fp32_db": 120.1,
+        "cheb_high_fresh_db": 120.39,
+        "cheb_high_alu": 190,
+        "lut_fp32_db": 96.72,
+        "lut_fresh_db": 95.76,
+        "lut_alu": 36,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 97.7,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "Transonic M in (0.805, 0.88] & higher optical depth kap in (3.05, 4.50]",
+            "regime": "Transonic M in (0.805, 0.88] & higher optical depth kap in (3.05, 4.50]",
+            "ours_fp32_db": 83.77,
+            "classical_fp32_db": 10.27,
+            "cheb_match_fp32_db": 48.71,
+            "cheb_high_fp32_db": 70.15,
+            "lut_fp32_db": 17.47
+          }
+        ],
+        "mean_ours_fp32_db": 83.77,
+        "mean_classical_fp32_db": 10.27,
+        "mean_cheb_match_fp32_db": 48.71,
+        "mean_cheb_high_fp32_db": 70.15,
+        "mean_lut_fp32_db": 17.47
+      },
+      "semantic_name": "Mach-Doppler Flyover Sound Exposure",
+      "permissive_spdx": false,
+      "alu_cut_x": 64.81,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D7",
+      "domain_name": "Circuits, Biomechanics & Acoustics",
+      "table2_short_name": "Circuits, Bio & Acoustics",
+      "domain_slot": 4
+    },
+    {
+      "kernel_id": "N22a",
+      "candidate_id": "N22a",
+      "wave": "Wave-2E",
+      "source_artifact": "neon_boost_wave5_floor.json",
+      "repo": "JesusGalindez/threejs-ocean-simulator-skills",
+      "enclosing_fn": "3-Species Spherical Sky Radiance (Blue/Rayleigh-Dominated Channel)",
+      "license": "MIT",
+      "d_raw": 3,
+      "d_inv": 3,
+      "orig_alu": 3856,
+      "ours_alu": 313,
+      "loop32_db": 63.92,
+      "loop64_db": 63.92,
+      "classical_db": 26.52,
+      "raw_sr_db": 40.32,
+      "pysr_phi0_db": 36.64,
+      "ours_fp64_db": 121.92,
+      "ours_fp32_db": 121.92,
+      "fresh_xte_fp32_db": 121.63,
+      "binary32_certified": true,
+      "domain_box": {
+        "dy": [
+          0.08,
+          1.0
+        ],
+        "sy": [
+          0.1,
+          1.0
+        ],
+        "cth": [
+          -0.7,
+          0.85
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 68.66,
+        "cheb_match_fresh_db": 67.82,
+        "cheb_match_alu": 378,
+        "cheb_high_fp32_db": 68.66,
+        "cheb_high_fresh_db": 67.82,
+        "cheb_high_alu": 378,
+        "lut_fp32_db": 59.52,
+        "lut_fresh_db": 59.25,
+        "lut_alu": 24,
+        "lut_sram_kb": 31.25,
+        "lut_build_ms": 1067.3,
+        "aaa_spurious_pole": false
+      },
+      "true_ood": null,
+      "semantic_name": "Three-Species Atmospheric Sky Blue",
+      "permissive_spdx": true,
+      "alu_cut_x": 12.32,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D8",
+      "domain_name": "Photonics, Ion Physics & Molecular Quantum",
+      "table2_short_name": "Photonics, Ion & QED",
+      "domain_slot": 1
+    },
+    {
+      "kernel_id": "K9.4",
+      "candidate_id": "N66",
+      "wave": "Wave-4B",
+      "source_artifact": "neon_novel_wave4_B.json",
+      "repo": "tiangroup-ysu/AREtrans",
+      "enclosing_fn": "vib(p, add) + spectrum(x, y, add).weight(mu) [Thermally-Broadened Franck-Condon / Huang-Rhys Tunneling]",
+      "license": "MIT",
+      "d_raw": 3,
+      "d_inv": 3,
+      "orig_alu": 296461,
+      "ours_alu": 459,
+      "loop32_db": 46.52,
+      "loop64_db": 46.52,
+      "classical_db": 24.04,
+      "raw_sr_db": 28.15,
+      "pysr_phi0_db": 37.99,
+      "ours_fp64_db": 137.77,
+      "ours_fp32_db": 137.36,
+      "fresh_xte_fp32_db": 136.07,
+      "binary32_certified": true,
+      "domain_box": {
+        "S_HR": [
+          0.2,
+          4.0
+        ],
+        "gamma_freq": [
+          0.75,
+          1.35
+        ],
+        "v_max": [
+          12,
+          12
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 51.49,
+        "cheb_match_fresh_db": 52.14,
+        "cheb_match_alu": 434,
+        "cheb_high_fp32_db": 54.97,
+        "cheb_high_fresh_db": 55.37,
+        "cheb_high_alu": 674,
+        "lut_fp32_db": 49.49,
+        "lut_fresh_db": 49.87,
+        "lut_alu": 50,
+        "lut_sram_kb": 25.63,
+        "lut_build_ms": 79.5,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "K9.4_true_ood",
+            "ours_fp32_db": 120.48,
+            "classical_fp32_db": 24.53,
+            "cheb_match_fp32_db": 30.78,
+            "cheb_high_fp32_db": 20.56,
+            "lut_fp32_db": 27.05
+          }
+        ],
+        "mean_ours_fp32_db": 120.48,
+        "mean_classical_fp32_db": 24.53,
+        "mean_cheb_match_fp32_db": 30.78,
+        "mean_cheb_high_fp32_db": 20.56,
+        "mean_lut_fp32_db": 27.05
+      },
+      "semantic_name": "Franck-Condon Vibronic Tunneling Rate",
+      "permissive_spdx": true,
+      "alu_cut_x": 645.88,
+      "regime": "Regime_I",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D8",
+      "domain_name": "Photonics, Ion Physics & Molecular Quantum",
+      "table2_short_name": "Photonics, Ion & QED",
+      "domain_slot": 2
+    },
+    {
+      "kernel_id": "K9.5",
+      "candidate_id": "N56",
+      "wave": "Wave-4B",
+      "source_artifact": "neon_novel_wave4_B.json",
+      "repo": "obayrak/Molecular-Physics",
+      "enclosing_fn": "watsonLevels(p, Jmax=8, order=4) + LA.jacobi(H) [5x5 Wang E+ Asymmetric-Top Eigenvalue]",
+      "license": "MIT",
+      "d_raw": 3,
+      "d_inv": 3,
+      "orig_alu": 105922,
+      "ours_alu": 114,
+      "loop32_db": 152.51,
+      "loop64_db": 302.21,
+      "classical_db": 4.8,
+      "raw_sr_db": 51.41,
+      "pysr_phi0_db": 64.75,
+      "ours_fp64_db": 145.91,
+      "ours_fp32_db": 143.49,
+      "fresh_xte_fp32_db": 142.75,
+      "binary32_certified": true,
+      "domain_box": {
+        "A_GHz": [
+          12.0,
+          40.0
+        ],
+        "C_over_A": [
+          0.15,
+          0.5
+        ],
+        "kappa_Ray": [
+          -0.92,
+          0.92
+        ],
+        "dJK_over_dE": [
+          -0.0015,
+          0.0015
+        ],
+        "dK_over_dE": [
+          0.0005,
+          0.005
+        ],
+        "dk_over_dE": [
+          0.0,
+          0.0005
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 39.07,
+        "cheb_match_fresh_db": 39.0,
+        "cheb_match_alu": 90,
+        "cheb_high_fp32_db": 51.27,
+        "cheb_high_fresh_db": 51.54,
+        "cheb_high_alu": 272,
+        "lut_fp32_db": 42.75,
+        "lut_fresh_db": 43.1,
+        "lut_alu": 56,
+        "lut_sram_kb": 25.63,
+        "lut_build_ms": 167.4,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "K9.5_true_ood",
+            "ours_fp32_db": 115.28,
+            "classical_fp32_db": -1.11,
+            "cheb_match_fp32_db": 29.19,
+            "cheb_high_fp32_db": 29.85,
+            "lut_fp32_db": 27.35
+          }
+        ],
+        "mean_ours_fp32_db": 115.28,
+        "mean_classical_fp32_db": -1.11,
+        "mean_cheb_match_fp32_db": 29.19,
+        "mean_cheb_high_fp32_db": 29.85,
+        "mean_lut_fp32_db": 27.35
+      },
+      "semantic_name": "Asymmetric-Top Rotational Eigenvalue",
+      "permissive_spdx": true,
+      "alu_cut_x": 929.14,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D8",
+      "domain_name": "Photonics, Ion Physics & Molecular Quantum",
+      "table2_short_name": "Photonics, Ion & QED",
+      "domain_slot": 3
+    },
+    {
+      "kernel_id": "K10.5",
+      "candidate_id": "N91",
+      "wave": "Wave-6B",
+      "source_artifact": "neon_novel_wave6_B.json",
+      "repo": "maxmudov19960917-blip/IonSil",
+      "enclosing_fn": "energyForRp(ionKey, RpTarget_cm) [50-step log-bisection x 601-step ZBL+Lindhard quadrature]",
+      "license": "MIT",
+      "d_raw": 2,
+      "d_inv": 2,
+      "orig_alu": 1442400,
+      "ours_alu": 114,
+      "loop32_db": 91.48,
+      "loop64_db": 91.49,
+      "classical_db": 29.85,
+      "raw_sr_db": 83.16,
+      "pysr_phi0_db": 79.04,
+      "ours_fp64_db": 152.06,
+      "ours_fp32_db": 148.34,
+      "fresh_xte_fp32_db": 149.73,
+      "binary32_certified": true,
+      "domain_box": {
+        "rho": [
+          0.2,
+          200.0
+        ],
+        "k": [
+          0.08,
+          0.4
+        ]
+      },
+      "killer_baselines": {
+        "cheb_match_fp32_db": 90.39,
+        "cheb_match_fresh_db": 90.53,
+        "cheb_match_alu": 98,
+        "cheb_high_fp32_db": 118.58,
+        "cheb_high_fresh_db": 118.62,
+        "cheb_high_alu": 190,
+        "lut_fp32_db": 121.15,
+        "lut_fresh_db": 122.75,
+        "lut_alu": 31,
+        "lut_sram_kb": 16.0,
+        "lut_build_ms": 1794.9,
+        "aaa_spurious_pole": null
+      },
+      "true_ood": {
+        "n_scenarios": 1,
+        "scenarios": [
+          {
+            "scenario": "Deeper semiconductor ion implantation rho in [205, 450] (strictly outside training box [0.2, 200])",
+            "ours_fp32_db": 124.58,
+            "classical_fp32_db": 34.44,
+            "cheb_match_fp32_db": 74.27,
+            "cheb_high_fp32_db": 93.25,
+            "lut_fp32_db": 76.74
+          }
+        ],
+        "mean_ours_fp32_db": 124.58,
+        "mean_classical_fp32_db": 34.44,
+        "mean_cheb_match_fp32_db": 74.27,
+        "mean_cheb_high_fp32_db": 93.25,
+        "mean_lut_fp32_db": 76.74
+      },
+      "semantic_name": "Inverse Ion-Implantation Target Energy",
+      "permissive_spdx": true,
+      "alu_cut_x": 12652.63,
+      "regime": "Regime_II",
+      "novelty_pre_2026_12_30_certified": true,
+      "domain_code": "D8",
+      "domain_name": "Photonics, Ion Physics & Molecular Quantum",
+      "table2_short_name": "Photonics, Ion & QED",
+      "domain_slot": 4
+    }
+  ]
+}
