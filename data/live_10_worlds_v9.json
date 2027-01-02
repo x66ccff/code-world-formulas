@@ -1,0 +1,1008 @@
+{
+  "suite": "Master-v12 Live Real-World Drop-In Speedup & Visual Parity Suite (v9, Zero-PySR, 10 Master-v12 Worlds, Wave-5AH Synced)",
+  "master_v10p_synced": true,
+  "zero_dekker_verified": true,
+  "world_count": 10,
+  "permissive_spdx_count": 8,
+  "n_trials_per_benchmark": 30,
+  "total_wall_sec": 1.11,
+  "safety_summary": {
+    "total_nan": 0,
+    "total_inf": 0,
+    "total_webgl_errors": 0,
+    "max_amdahl_abs_err_pct": 0.5
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu_model": "AMD Ryzen 9 8945HX with Radeon Graphics",
+    "logical_cores": 32,
+    "nvidia_smi_gpu_driver": "NVIDIA GeForce RTX 5070 Laptop GPU, 581.42",
+    "python_version": "3.13.11",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "node_version": "v26.15.0",
+    "v8_version": "14.6.202.34-node.58",
+    "browser_executable": "Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "browser_version": "159.0.8154.113"
+  },
+  "gpu_webgl2_summary": {
+    "available": true,
+    "unmasked_renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "hw_timer_used": true,
+    "timer_query_bits": 64,
+    "total_webgl_errors": 0
+  },
+  "worlds": {
+    "W1_caustic_volume": {
+      "world_id": "W1",
+      "repo": "ScottieFox/caustic-volume",
+      "license": "MIT",
+      "kernels": [
+        "F2.1"
+      ],
+      "master_v6_primary_kernel": "F2.1",
+      "master_v6_metrics": {
+        "orig_alu": 87,
+        "ours_alu": 74,
+        "alu_cut_x": 1.2,
+        "loop32_db": 47.97,
+        "ours_fp32_db": 149.97,
+        "fresh_xte_fp32_db": 150.31
+      },
+      "primary_runtime": "Headless Browser 159.0.8154.113 WebGL2 1280x720 + Node V8",
+      "alu_orig": 87,
+      "alu_ours": 74,
+      "alu_cut_x": 1.2,
+      "kernel_timing_v8": {
+        "sweep_evals": 1048576,
+        "orig_median_ms": 38.64915,
+        "orig_iqr_ms": 1.88585,
+        "ours_median_ms": 16.49535,
+        "ours_iqr_ms": 1.1714,
+        "kernel_speedup_median_x": 2.34,
+        "checksum_rel_diff": 0.00337
+      },
+      "kernel_timing_gpu": {
+        "orig_median_ms": 2.82253,
+        "orig_iqr_ms": 0.33446,
+        "ours_median_ms": 0.94308,
+        "ours_iqr_ms": 0.29057,
+        "kernel_speedup_median_x": 2.99
+      },
+      "e2e_timing": {
+        "resolution": "1280x720",
+        "e2e_orig_ms": 5.02098,
+        "e2e_orig_iqr_ms": 0.76761,
+        "e2e_ours_ms": 3.07246,
+        "e2e_ours_iqr_ms": 0.48245,
+        "e2e_stub_ms": 2.11951,
+        "e2e_speedup_x": 1.63,
+        "stub_frac_pct": 57.79,
+        "amdahl_implied_frac_pct": 58.07,
+        "amdahl_abs_err_pct": 0.28,
+        "amdahl_implied_frac_v8_pct": 67.49,
+        "kernel_frac_pct": 57.79,
+        "estimated_orig_fps": 199.2,
+        "estimated_ours_fps": 325.5,
+        "center_rgb_u8_parity": {
+          "orig": [
+            194,
+            226,
+            232
+          ],
+          "closed": [
+            194,
+            226,
+            232
+          ],
+          "stub": [
+            202.13,
+            232,
+            237
+          ]
+        }
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": 49.04,
+        "ours_vs_oracle_db": 149.48
+      },
+      "visual_parity": {
+        "orig_vs_oracle": {
+          "srgb8_psnr_db": 54.7,
+          "srgb_float_psnr_db": 57.42,
+          "ssim": 0.998612,
+          "hdr16_psnr_db": 47.54,
+          "cielab_dE_mean": 0.08469,
+          "cielab_dE_p99": 0.30766,
+          "max_abs_u8_diff": 2,
+          "px_diff_ge1_u8_pct": 38.937
+        },
+        "ours_vs_oracle": {
+          "srgb8_psnr_db": 101.58,
+          "srgb_float_psnr_db": 150.53,
+          "ssim": 1.0,
+          "hdr16_psnr_db": 122.7,
+          "cielab_dE_mean": 0.0,
+          "cielab_dE_p99": 1e-05,
+          "max_abs_u8_diff": 1,
+          "px_diff_ge1_u8_pct": 0.0014
+        }
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED Wave-5P F2.1 (74 ALU, 3 cleared fixed-point updates, 149.97 dB Master-v6 box / 160.35 dB TIR OOD) inside 64-step x 3-lamp volumetric caustic raymarch."
+    },
+    "W2_sky_islands": {
+      "world_id": "W2",
+      "repo": "StarKnightt/sky-islands",
+      "license": "Unknown/GitHub",
+      "kernels": [
+        "F3.1"
+      ],
+      "primary_runtime": "Headless Browser 159.0.8154.113 WebGL2 1280x720 + Node V8",
+      "alu_orig": 260,
+      "alu_ours": 112,
+      "alu_cut_x": 2.3,
+      "kernel_timing_v8": {
+        "sweep_evals": 1310720,
+        "orig_median_ms": 98.2196,
+        "orig_iqr_ms": 5.25012,
+        "ours_median_ms": 45.7292,
+        "ours_iqr_ms": 3.57115,
+        "kernel_speedup_median_x": 2.15,
+        "checksum_rel_diff": 0.018645
+      },
+      "kernel_timing_gpu": {
+        "orig_median_ms": 0.83587,
+        "orig_iqr_ms": 0.06664,
+        "ours_median_ms": 0.54615,
+        "ours_iqr_ms": 0.04498,
+        "kernel_speedup_median_x": 1.53
+      },
+      "e2e_timing": {
+        "resolution": "1280x720",
+        "e2e_orig_ms": 1.04488,
+        "e2e_orig_iqr_ms": 0.07051,
+        "e2e_ours_ms": 0.75749,
+        "e2e_ours_iqr_ms": 0.04831,
+        "e2e_stub_ms": 0.20911,
+        "e2e_speedup_x": 1.38,
+        "stub_frac_pct": 79.99,
+        "amdahl_implied_frac_pct": 79.49,
+        "amdahl_abs_err_pct": 0.5,
+        "amdahl_implied_frac_v8_pct": 51.48,
+        "kernel_frac_pct": 79.99,
+        "estimated_orig_fps": 957.0,
+        "estimated_ours_fps": 1320.1,
+        "center_rgb_u8_parity": {
+          "orig": [
+            255,
+            246.31,
+            255
+          ],
+          "closed": [
+            255,
+            246,
+            255
+          ],
+          "stub": [
+            255,
+            255,
+            255
+          ]
+        }
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": 33.81,
+        "ours_vs_oracle_db": 147.12
+      },
+      "visual_parity": {
+        "orig_vs_oracle": {
+          "srgb8_psnr_db": 50.99,
+          "srgb_float_psnr_db": 53.02,
+          "ssim": 0.997799,
+          "hdr16_psnr_db": 60.62,
+          "cielab_dE_mean": 0.26273,
+          "cielab_dE_p99": 0.80136,
+          "max_abs_u8_diff": 3,
+          "px_diff_ge1_u8_pct": 80.4138
+        },
+        "ours_vs_oracle": {
+          "srgb8_psnr_db": 88.51,
+          "srgb_float_psnr_db": 124.2,
+          "ssim": 0.999999,
+          "hdr16_psnr_db": 119.87,
+          "cielab_dE_mean": 8e-05,
+          "cielab_dE_p99": 0.0003,
+          "max_abs_u8_diff": 1,
+          "px_diff_ge1_u8_pct": 0.0275
+        }
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED Wave-5O F3.1 Zero-Transcendental Spherical Ozone (112 ALU, 149.37 dB) in StarKnightt/sky-islands; full 3-species GPU frame also logged under e2e_full_3species_gpu.",
+      "e2e_full_3species_gpu": {
+        "resolution": "1280x720",
+        "timing_method": "EXT_disjoint_timer_query_webgl2 (gl.TIME_ELAPSED_EXT, 30 interleaved A/B/C)",
+        "passes_per_query": {
+          "orig": 12,
+          "closed": 12,
+          "stub": 12
+        },
+        "total_measured_frames": 360,
+        "webgl_errors": 0,
+        "e2e_orig_ms": 2.78574,
+        "e2e_orig_iqr_ms": 0.28577,
+        "e2e_ours_ms": 2.271,
+        "e2e_ours_iqr_ms": 0.23151,
+        "e2e_stub_ms": 0.79789,
+        "e2e_speedup_x": 1.23,
+        "e2e_speedup_detail": {
+          "speedup_median_x": 1.23,
+          "speedup_paired_median_x": 1.22,
+          "speedup_paired_iqr_x": 0.02,
+          "speedup_mean_x": 1.22
+        },
+        "stub_frac_pct": 71.36,
+        "amdahl_implied_frac_pct": 72.13,
+        "kernel_frac_pct": 71.36,
+        "gpu_kernel_orig_median_ms": 1.9978,
+        "gpu_kernel_orig_iqr_ms": 0.18721,
+        "gpu_kernel_ours_median_ms": 1.47921,
+        "gpu_kernel_ours_iqr_ms": 0.12549,
+        "gpu_kernel_speedup_median_x": 1.35,
+        "estimated_orig_fps": 359.0,
+        "estimated_ours_fps": 440.3,
+        "center_rgb_u8_parity": {
+          "orig": [
+            237,
+            228,
+            200
+          ],
+          "closed": [
+            237,
+            228,
+            199
+          ],
+          "stub": [
+            245,
+            247,
+            247
+          ]
+        }
+      },
+      "master_v6_primary_kernel": "F3.1",
+      "master_v6_metrics": {
+        "orig_alu": 260,
+        "ours_alu": 112,
+        "alu_cut_x": 2.3,
+        "loop32_db": 35.18,
+        "ours_fp32_db": 149.37,
+        "fresh_xte_fp32_db": 148.87
+      }
+    },
+    "W3_airfoil_bench": {
+      "world_id": "W3",
+      "repo": "VishwakVemuru/Airfoil_Bench",
+      "license": "MIT",
+      "kernels": [
+        "K5.1",
+        "K5.2"
+      ],
+      "primary_runtime": "Node.js v26.15.0 (V8 14.6.202.34-node.58)",
+      "alu_orig": 139040,
+      "alu_ours": 422,
+      "alu_cut_x": 329.5,
+      "kernel_timing": {
+        "orig_median_ms": 8.45975,
+        "orig_iqr_ms": 0.1229,
+        "ours_median_ms": 0.01736,
+        "ours_iqr_ms": 0.00047,
+        "kernel_speedup_median_x": 487.28,
+        "checksum_rel_diff": 0.001426
+      },
+      "e2e_timing": {
+        "e2e_orig_ms": 8.81155,
+        "e2e_orig_iqr_ms": 0.44197,
+        "e2e_ours_ms": 0.08858,
+        "e2e_ours_iqr_ms": 0.00672,
+        "e2e_stub_ms": 0.0694,
+        "e2e_speedup_x": 99.48,
+        "stub_frac_pct": 99.21,
+        "amdahl_implied_frac_pct": 99.2,
+        "amdahl_abs_err_pct": 0.01,
+        "kernel_frac_pct": 99.21
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": {
+          "K5.1_CL": 66.92,
+          "K5.2_CM": 62.44
+        },
+        "ours_vs_oracle_db": {
+          "K5.1_CL": 155.59,
+          "K5.2_CM": 107.43
+        }
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED Wave-5AF K5.1 DyadSplit12.5_47_34_48_34 (310 ALU, 155.59 dB FP32 / 135.25 dB OOD) + Wave-5B K5.2 (112 ALU, 107.43 dB) replacing 44x44 panel solver over 200-pt polar sweep + estStats/contour E2E.",
+      "visual_parity": {
+        "orig_vs_oracle": {
+          "srgb8_psnr_db": 64.31,
+          "srgb_float_psnr_db": 75.9,
+          "ssim": 0.999928,
+          "hdr16_psnr_db": 75.82,
+          "cielab_dE_mean": 0.02858,
+          "cielab_dE_p99": 0.06748,
+          "max_abs_u8_diff": 1,
+          "px_diff_ge1_u8_pct": 7.1289
+        },
+        "ours_vs_oracle": {
+          "srgb8_psnr_db": 300.0,
+          "srgb_float_psnr_db": 153.45,
+          "ssim": 1.0,
+          "hdr16_psnr_db": 128.19,
+          "cielab_dE_mean": 0.0,
+          "cielab_dE_p99": 1e-05,
+          "max_abs_u8_diff": 0,
+          "px_diff_ge1_u8_pct": 0.0
+        },
+        "grid_psnr": {
+          "grid_cl_loop_vs_oracle_db": 76.8,
+          "grid_cl_ours_vs_oracle_db": 155.36,
+          "grid_cm_loop_vs_oracle_db": 63.67,
+          "grid_cm_ours_vs_oracle_db": 105.66
+        }
+      },
+      "master_v6_primary_kernel": "K5.1",
+      "master_v6_metrics": {
+        "orig_alu": 139040,
+        "ours_alu": 208,
+        "alu_cut_x": 668.5,
+        "loop32_db": 66.92,
+        "ours_fp32_db": 153.31,
+        "fresh_xte_fp32_db": 153.66
+      },
+      "master_v10p_primary_kernel": "K5.1",
+      "master_v10p_metrics": {
+        "orig_alu": 139040,
+        "ours_alu": 310,
+        "alu_cut_x": 448.5,
+        "loop32_db": 66.92,
+        "ours_fp32_db": 155.59,
+        "fresh_xte_fp32_db": 155.49,
+        "ood_fp32_db": 135.25,
+        "pure_native_fp32": true
+      }
+    },
+    "W4_schrodinger_solver": {
+      "world_id": "W4",
+      "repo": "debo-flow/Schrodinger-Equation-Solver",
+      "license": "BSD-3-Clause",
+      "kernels": [
+        "K4.1",
+        "K4.3"
+      ],
+      "primary_runtime": "Node.js v26.15.0 (V8 14.6.202.34-node.58)",
+      "alu_orig": 23074,
+      "alu_ours": 259,
+      "alu_cut_x": 89.1,
+      "kernel_timing": {
+        "orig_median_ms": 3.99575,
+        "orig_iqr_ms": 0.14395,
+        "ours_median_ms": 0.02569,
+        "ours_iqr_ms": 0.00045,
+        "kernel_speedup_median_x": 155.52,
+        "checksum_rel_diff": 0.044438
+      },
+      "e2e_timing": {
+        "e2e_orig_ms": 4.15385,
+        "e2e_orig_iqr_ms": 0.15225,
+        "e2e_ours_ms": 0.03388,
+        "e2e_ours_iqr_ms": 0.00067,
+        "e2e_stub_ms": 0.00447,
+        "e2e_speedup_x": 122.6,
+        "stub_frac_pct": 99.89,
+        "amdahl_implied_frac_pct": 99.83,
+        "amdahl_abs_err_pct": 0.06,
+        "kernel_frac_pct": 99.89
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": {
+          "K4.1_yukawa": 30.01,
+          "K4.3_dqpt": 149.71
+        },
+        "ours_vs_oracle_db": {
+          "K4.1_yukawa": 150.51,
+          "K4.3_dqpt": 151.82
+        }
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED Wave-5AH K4.1 TSplit_Cheb_5x9_f32_r8 (259 ALU, 150.51 dB FP32 / 133.4 dB OOD, in-box + OOD certified) + Wave-5W K4.3 (297 ALU, 151.82 dB FP32) over 400-pt scattering/quench sweep.",
+      "subkernel_K4_3_dqpt": {
+        "alu_orig": 17600,
+        "alu_ours": 297,
+        "alu_cut_x": 59.3,
+        "ours_fp32_db": 151.82,
+        "fresh_fp32_db": 149.86,
+        "kernel_timing": {
+          "orig_median_ms": 4.359,
+          "orig_iqr_ms": 0.0784,
+          "ours_median_ms": 0.03974,
+          "ours_iqr_ms": 0.00095,
+          "kernel_speedup_median_x": 109.7,
+          "checksum_rel_diff": 9e-06
+        },
+        "e2e_timing": {
+          "e2e_orig_ms": 4.48415,
+          "e2e_orig_iqr_ms": 0.17087,
+          "e2e_ours_ms": 0.04579,
+          "e2e_ours_iqr_ms": 0.00243,
+          "e2e_stub_ms": 0.00191,
+          "e2e_speedup_x": 97.94,
+          "stub_frac_pct": 99.96,
+          "amdahl_implied_frac_pct": 99.89,
+          "amdahl_abs_err_pct": 0.07,
+          "kernel_frac_pct": 99.96
+        }
+      },
+      "master_v6_primary_kernel": "K4.1",
+      "master_v6_metrics": {
+        "orig_alu": 23074,
+        "ours_alu": 119,
+        "alu_cut_x": 193.9,
+        "loop32_db": 30.01,
+        "ours_fp32_db": 145.73,
+        "fresh_xte_fp32_db": 145.83
+      },
+      "master_v9_primary_kernel": "K4.1",
+      "master_v9_metrics": {
+        "orig_alu": 23074,
+        "ours_alu": 187,
+        "alu_cut_x": 123.4,
+        "loop32_db": 30.01,
+        "ours_fp32_db": 148.72,
+        "fresh_xte_fp32_db": 149.01,
+        "ood_fp32_db": 130.25
+      },
+      "master_v12_primary_kernel": "K4.1",
+      "master_v12_metrics": {
+        "orig_alu": 23074,
+        "ours_alu": 259,
+        "alu_cut_x": 89.1,
+        "loop32_db": 30.01,
+        "ours_fp32_db": 150.51,
+        "fresh_xte_fp32_db": 150.57,
+        "ood_fp32_db": 133.4,
+        "pure_native_fp32": true,
+        "binary32_cert_inbox_and_ood_pass": true
+      }
+    },
+    "W5_plasma_transport": {
+      "world_id": "W5",
+      "repo": "mgobbim/Plasma-transport-Explorer-",
+      "license": "Unknown/GitHub",
+      "kernels": [
+        "K6.1",
+        "K6.2"
+      ],
+      "master_v6_primary_kernel": "K6.1",
+      "master_v6_metrics": {
+        "orig_alu": 1764000,
+        "ours_alu": 193,
+        "alu_cut_x": 9139.9,
+        "loop32_db": 76.42,
+        "ours_fp32_db": 152.55,
+        "fresh_xte_fp32_db": 152.58
+      },
+      "primary_runtime": "Node.js v26.15.0 (V8 14.6.202.34-node.58)",
+      "alu_orig": 1764000,
+      "alu_ours": 391,
+      "alu_cut_x": 4511.5,
+      "kernel_timing": {
+        "orig_median_ms": 21.31445,
+        "orig_iqr_ms": 2.00565,
+        "ours_median_ms": 0.00289,
+        "ours_iqr_ms": 0.00036,
+        "kernel_speedup_median_x": 7387.9,
+        "checksum_rel_diff": 3e-06
+      },
+      "e2e_timing": {
+        "e2e_orig_ms": 21.82735,
+        "e2e_orig_iqr_ms": 1.5329,
+        "e2e_ours_ms": 0.0572,
+        "e2e_ours_iqr_ms": 0.0042,
+        "e2e_stub_ms": 0.05514,
+        "e2e_speedup_x": 381.62,
+        "stub_frac_pct": 99.75,
+        "amdahl_implied_frac_pct": 99.75,
+        "amdahl_abs_err_pct": 0.0,
+        "kernel_frac_pct": 99.75
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": {
+          "K6.1_dr": 76.42,
+          "K6.2_Tb": 78.31
+        },
+        "ours_vs_oracle_db": {
+          "K6.1_dr": 152.55,
+          "K6.2_Tb": 114.75
+        }
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED Wave-5Q K6.1 Chebyshev-Cubic (193 ALU, 152.55 dB FP32, 145.22 dB OOD) + K6.2 (198 ALU) replacing 900-step/period 3D gcRK4 over 24-orbit sweep + 3D torus camera projection E2E."
+    },
+    "W6_gw_observatory": {
+      "world_id": "W6",
+      "repo": "SrijaDasgupta/gw-observatory",
+      "license": "MIT",
+      "kernels": [
+        "K11.1"
+      ],
+      "primary_runtime": "Node.js v26.15.0 (V8 14.6.202.34-node.58)",
+      "alu_orig": 613880,
+      "alu_ours": 131,
+      "alu_cut_x": 4686.1,
+      "kernel_timing": {
+        "orig_median_ms": 6.2771,
+        "orig_iqr_ms": 0.4455,
+        "ours_median_ms": 0.00069,
+        "ours_iqr_ms": 6e-05,
+        "kernel_speedup_median_x": 9043.51,
+        "checksum_rel_diff": 1.4e-05
+      },
+      "e2e_timing": {
+        "e2e_orig_ms": 6.3438,
+        "e2e_orig_iqr_ms": 0.37752,
+        "e2e_ours_ms": 0.06008,
+        "e2e_ours_iqr_ms": 0.0024,
+        "e2e_stub_ms": 0.06005,
+        "e2e_speedup_x": 105.58,
+        "stub_frac_pct": 99.05,
+        "amdahl_implied_frac_pct": 99.06,
+        "amdahl_abs_err_pct": 0.01,
+        "kernel_frac_pct": 99.05
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": 84.54,
+        "ours_vs_oracle_db": 146.99
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED MIT World (Wave-5Z K11.1 Dyad1296_Horner_P75, 131 ALU, 146.99 dB FP32 / 147.68 dB OOD) replacing 4,000-step 3.5PN TaylorT4 BBH GW inspiral RK4 loop (613,880 ALU).",
+      "visual_parity": {
+        "ours_vs_oracle": {
+          "srgb8_psnr_db": 300.0,
+          "srgb_float_psnr_db": 146.25,
+          "ssim": 1.0,
+          "hdr16_psnr_db": 123.42,
+          "cielab_dE_mean": 1e-05,
+          "cielab_dE_p99": 2e-05,
+          "max_abs_u8_diff": 0,
+          "px_diff_ge1_u8_pct": 0.0
+        },
+        "grid_ours_vs_oracle_db": 147.14
+      },
+      "master_v6_primary_kernel": "K11.1",
+      "master_v6_metrics": {
+        "orig_alu": 613880,
+        "ours_alu": 112,
+        "alu_cut_x": 5481.1,
+        "loop32_db": 84.54,
+        "ours_fp32_db": 141.69,
+        "fresh_xte_fp32_db": 141.83
+      },
+      "master_v9_primary_kernel": "K11.1",
+      "master_v9_metrics": {
+        "orig_alu": 613880,
+        "ours_alu": 131,
+        "alu_cut_x": 4686.1,
+        "loop32_db": 84.54,
+        "ours_fp32_db": 146.99,
+        "fresh_xte_fp32_db": 147.44,
+        "ood_fp32_db": 147.68
+      }
+    },
+    "W7_reliability_lab": {
+      "world_id": "W7",
+      "repo": "Murtaza-omr/lab-reliability-maintainability",
+      "license": "MIT",
+      "kernels": [
+        "K12.3"
+      ],
+      "primary_runtime": "Node.js v26.15.0 (V8 14.6.202.34-node.58)",
+      "alu_orig": 22000,
+      "alu_ours": 126,
+      "alu_cut_x": 174.6,
+      "kernel_timing": {
+        "orig_median_ms": 7.09965,
+        "orig_iqr_ms": 0.2561,
+        "ours_median_ms": 0.00484,
+        "ours_iqr_ms": 0.00014,
+        "kernel_speedup_median_x": 1467.76,
+        "checksum_rel_diff": 0.0
+      },
+      "e2e_timing": {
+        "e2e_orig_ms": 7.0551,
+        "e2e_orig_iqr_ms": 0.05682,
+        "e2e_ours_ms": 0.06077,
+        "e2e_ours_iqr_ms": 0.00098,
+        "e2e_stub_ms": 0.05665,
+        "e2e_speedup_x": 116.1,
+        "stub_frac_pct": 99.2,
+        "amdahl_implied_frac_pct": 99.21,
+        "amdahl_abs_err_pct": 0.01,
+        "kernel_frac_pct": 99.2
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": 16.57,
+        "ours_vs_oracle_db": 159.74
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "NEW MIT World (Wave-8B K12.3, 126 ALU, 159.74 dB FP32) replacing 200-step golden-section + incomplete-gamma pmCalc loop (22,000 ALU) over 100-asset sweep + MTTF/cost-curve KPI E2E.",
+      "visual_parity": {
+        "ours_vs_oracle": {
+          "srgb8_psnr_db": 300.0,
+          "srgb_float_psnr_db": 154.38,
+          "ssim": 1.0,
+          "hdr16_psnr_db": 126.43,
+          "cielab_dE_mean": 0.0,
+          "cielab_dE_p99": 1e-05,
+          "max_abs_u8_diff": 0,
+          "px_diff_ge1_u8_pct": 0.0
+        },
+        "grid_ours_vs_oracle_db": 155.15
+      },
+      "master_v6_primary_kernel": "K12.3",
+      "master_v6_metrics": {
+        "orig_alu": 22000,
+        "ours_alu": 126,
+        "alu_cut_x": 174.6,
+        "loop32_db": 16.57,
+        "ours_fp32_db": 159.74,
+        "fresh_xte_fp32_db": 156.93
+      }
+    },
+    "W8_ocean_sky": {
+      "world_id": "W8",
+      "repo": "JesusGalindez/threejs-ocean-simulator-skills",
+      "license": "MIT",
+      "kernels": [
+        "N22a",
+        "N22b"
+      ],
+      "primary_runtime": "Headless Browser 159.0.8154.113 WebGL2 1280x720 + Node V8",
+      "alu_orig": 4816,
+      "alu_ours": 886,
+      "alu_cut_x": 5.4,
+      "kernel_timing_v8": {
+        "sweep_evals": 65536,
+        "orig_median_ms": 134.15105,
+        "orig_iqr_ms": 12.7476,
+        "ours_median_ms": 11.60277,
+        "ours_iqr_ms": 1.3393,
+        "kernel_speedup_median_x": 11.56,
+        "checksum_rel_diff": 0.038414
+      },
+      "kernel_timing_gpu": {
+        "orig_median_ms": 0.34344,
+        "orig_iqr_ms": 0.00875,
+        "ours_median_ms": 0.047,
+        "ours_iqr_ms": 0.00127,
+        "kernel_speedup_median_x": 7.31
+      },
+      "e2e_timing": {
+        "resolution": "1280x720",
+        "e2e_orig_ms": 0.37911,
+        "e2e_orig_iqr_ms": 0.00724,
+        "e2e_ours_ms": 0.08219,
+        "e2e_ours_iqr_ms": 0.00166,
+        "e2e_stub_ms": 0.03516,
+        "e2e_speedup_x": 4.61,
+        "stub_frac_pct": 90.73,
+        "amdahl_implied_frac_pct": 90.72,
+        "amdahl_abs_err_pct": 0.01,
+        "amdahl_implied_frac_v8_pct": 85.72,
+        "kernel_frac_pct": 90.73,
+        "estimated_orig_fps": 2637.8,
+        "estimated_ours_fps": 12166.9,
+        "center_rgb_u8_parity": {
+          "orig": [
+            143.38,
+            182.56,
+            220.06
+          ],
+          "closed": [
+            145.5,
+            182.5,
+            218.25
+          ],
+          "stub": [
+            183.25,
+            238.56,
+            255
+          ]
+        }
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": {
+          "N22a_blue": 45.28,
+          "N22b_red": 53.75
+        },
+        "ours_vs_oracle_db": {
+          "N22a_blue": 148.57,
+          "N22b_red": 120.69
+        }
+      },
+      "visual_parity": {
+        "orig_vs_oracle": {
+          "srgb8_psnr_db": 58.75,
+          "srgb_float_psnr_db": 67.92,
+          "ssim": 0.998894,
+          "hdr16_psnr_db": 65.65,
+          "cielab_dE_mean": 0.04485,
+          "cielab_dE_p99": 0.14116,
+          "max_abs_u8_diff": 1,
+          "px_diff_ge1_u8_pct": 24.0845
+        },
+        "ours_vs_oracle": {
+          "srgb8_psnr_db": 89.03,
+          "srgb_float_psnr_db": 126.29,
+          "ssim": 0.999999,
+          "hdr16_psnr_db": 114.6,
+          "cielab_dE_mean": 5e-05,
+          "cielab_dE_p99": 0.00018,
+          "max_abs_u8_diff": 1,
+          "px_diff_ge1_u8_pct": 0.0244
+        },
+        "hemisphere_psnr": {
+          "N22a_blue_loop_vs_oracle_db": 62.14,
+          "N22a_blue_ours_vs_oracle_db": 146.35,
+          "N22b_red_loop_vs_oracle_db": 62.29,
+          "N22b_red_ours_vs_oracle_db": 121.41
+        }
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED Wave-5AE N22a (574 ALU, 148.57 dB FP32 / 100.88 dB Grazing OOD) + Wave-5C N22b (312 ALU, 120.69 dB) replacing 16-step 3-species skyRadiance at 1280x720 WebGL2.",
+      "master_v6_primary_kernel": "N22a",
+      "master_v6_metrics": {
+        "orig_alu": 3856,
+        "ours_alu": 311,
+        "alu_cut_x": 12.4,
+        "loop32_db": 63.92,
+        "ours_fp32_db": 136.0,
+        "fresh_xte_fp32_db": 135.88
+      },
+      "master_v9_primary_kernel": "N22a",
+      "master_v9_metrics": {
+        "orig_alu": 3856,
+        "ours_alu": 520,
+        "alu_cut_x": 7.42,
+        "loop32_db": 45.28,
+        "ours_fp32_db": 147.54,
+        "fresh_xte_fp32_db": 147.74,
+        "ood_fp32_db": 98.23
+      },
+      "master_v10p_primary_kernel": "N22a",
+      "master_v10p_metrics": {
+        "orig_alu": 3856,
+        "ours_alu": 574,
+        "alu_cut_x": 6.72,
+        "loop32_db": 45.28,
+        "ours_fp32_db": 148.57,
+        "fresh_xte_fp32_db": 148.16,
+        "ood_fp32_db": 100.88,
+        "pure_native_fp32": true
+      }
+    },
+    "W9_simulacion_orbital": {
+      "world_id": "W9",
+      "repo": "hectorolivella23-cmyk/Simulaci-n-Orbital",
+      "license": "MIT",
+      "kernels": [
+        "K10.2"
+      ],
+      "primary_runtime": "Node.js v26.15.0 (V8 14.6.202.34-node.58)",
+      "alu_orig": 246000,
+      "alu_ours": 190,
+      "alu_cut_x": 1294.7,
+      "kernel_timing": {
+        "orig_median_ms": 5.28755,
+        "orig_iqr_ms": 0.80515,
+        "ours_median_ms": 0.00202,
+        "ours_iqr_ms": 0.00027,
+        "kernel_speedup_median_x": 2614.82,
+        "checksum_rel_diff": 1e-06
+      },
+      "e2e_timing": {
+        "e2e_orig_ms": 5.5511,
+        "e2e_orig_iqr_ms": 0.10038,
+        "e2e_ours_ms": 0.09929,
+        "e2e_ours_iqr_ms": 0.00279,
+        "e2e_stub_ms": 0.09707,
+        "e2e_speedup_x": 55.91,
+        "stub_frac_pct": 98.25,
+        "amdahl_implied_frac_pct": 98.25,
+        "amdahl_abs_err_pct": 0.0,
+        "kernel_frac_pct": 98.25
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": 108.16,
+        "ours_vs_oracle_db": 146.1
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED MIT World (Wave-5AE K10.2 MobiusTan2_Cheb75_rd1e-09_b25, 190 ALU, 146.1 dB FP32 / 128.83 dB High-e OOD) replacing adaptive velocity-Verlet orbital apsidal-precession loop (246,000 ALU) over 64-orbit rosette sweep + 64-vertex analytical trail E2E.",
+      "visual_parity": {
+        "ours_vs_oracle": {
+          "srgb8_psnr_db": 300.0,
+          "srgb_float_psnr_db": 147.85,
+          "ssim": 1.0,
+          "hdr16_psnr_db": 128.19,
+          "cielab_dE_mean": 1e-05,
+          "cielab_dE_p99": 3e-05,
+          "max_abs_u8_diff": 0,
+          "px_diff_ge1_u8_pct": 0.0
+        },
+        "grid_ours_vs_oracle_db": 147.81
+      },
+      "master_v6_primary_kernel": "K10.2",
+      "master_v6_metrics": {
+        "orig_alu": 246000,
+        "ours_alu": 104,
+        "alu_cut_x": 2365.4,
+        "loop32_db": 108.16,
+        "ours_fp32_db": 145.5,
+        "fresh_xte_fp32_db": 144.8
+      },
+      "master_v10p_primary_kernel": "K10.2",
+      "master_v10p_metrics": {
+        "orig_alu": 246000,
+        "ours_alu": 190,
+        "alu_cut_x": 1294.7,
+        "loop32_db": 108.16,
+        "ours_fp32_db": 146.1,
+        "fresh_xte_fp32_db": 145.61,
+        "ood_fp32_db": 128.83,
+        "pure_native_fp32": true
+      }
+    },
+    "W10_ionsil": {
+      "world_id": "W10",
+      "repo": "maxmudov19960917-blip/IonSil",
+      "license": "MIT",
+      "kernels": [
+        "K10.5"
+      ],
+      "primary_runtime": "Node.js v26.15.0 (V8 14.6.202.34-node.58)",
+      "alu_orig": 1442400,
+      "alu_ours": 190,
+      "alu_cut_x": 7591.6,
+      "kernel_timing": {
+        "orig_median_ms": 23.88475,
+        "orig_iqr_ms": 1.30873,
+        "ours_median_ms": 0.00101,
+        "ours_iqr_ms": 0.00011,
+        "kernel_speedup_median_x": 23551.73,
+        "checksum_rel_diff": 8.6e-05
+      },
+      "e2e_timing": {
+        "e2e_orig_ms": 23.67755,
+        "e2e_orig_iqr_ms": 1.86328,
+        "e2e_ours_ms": 0.00939,
+        "e2e_ours_iqr_ms": 0.00121,
+        "e2e_stub_ms": 0.00846,
+        "e2e_speedup_x": 2520.77,
+        "stub_frac_pct": 99.96,
+        "amdahl_implied_frac_pct": 99.96,
+        "amdahl_abs_err_pct": 0.0,
+        "kernel_frac_pct": 99.96
+      },
+      "continuum_parity": {
+        "loop_vs_oracle_db": 91.48,
+        "ours_vs_oracle_db": 152.26
+      },
+      "safety": {
+        "nan_count": 0,
+        "inf_count": 0,
+        "webgl_errors": 0
+      },
+      "note": "UPGRADED MIT World (Wave-5AG K10.5 HornerPade_9_6_c30, 190 ALU, 152.26 dB FP32 / 141.73 dB OOD, in-box + OOD certified) replacing 50-bisection x 601-step ZBL/Lindhard energyForRp loop (1,442,400 ALU) over 24-recipe sweep + 64-bin depth-profile E2E.",
+      "visual_parity": {
+        "ours_vs_oracle": {
+          "srgb8_psnr_db": 300.0,
+          "srgb_float_psnr_db": 133.82,
+          "ssim": 1.0,
+          "hdr16_psnr_db": 118.9,
+          "cielab_dE_mean": 2e-05,
+          "cielab_dE_p99": 9e-05,
+          "max_abs_u8_diff": 0,
+          "px_diff_ge1_u8_pct": 0.0
+        },
+        "grid_ours_vs_oracle_db": 159.95
+      },
+      "master_v6_primary_kernel": "K10.5",
+      "master_v6_metrics": {
+        "orig_alu": 1442400,
+        "ours_alu": 114,
+        "alu_cut_x": 12652.6,
+        "loop32_db": 91.48,
+        "ours_fp32_db": 148.34,
+        "fresh_xte_fp32_db": 149.73
+      },
+      "master_v11_primary_kernel": "K10.5",
+      "master_v11_metrics": {
+        "orig_alu": 1442400,
+        "ours_alu": 190,
+        "alu_cut_x": 7591.6,
+        "loop32_db": 91.48,
+        "ours_fp32_db": 152.26,
+        "fresh_xte_fp32_db": 152.51,
+        "ood_fp32_db": 141.73,
+        "pure_native_fp32": true,
+        "binary32_cert_inbox_and_ood_pass": true
+      }
+    }
+  },
+  "rebenchmarked_upgraded_worlds_v8": [
+    "W3_airfoil_bench",
+    "W8_ocean_sky",
+    "W9_simulacion_orbital",
+    "W10_ionsil"
+  ],
+  "preserved_unchanged_worlds_from_v7": [
+    "W1_caustic_volume",
+    "W2_sky_islands",
+    "W4_schrodinger_solver",
+    "W5_plasma_transport",
+    "W6_gw_observatory",
+    "W7_reliability_lab"
+  ],
+  "master_v11_synced": true,
+  "master_v12_synced": true,
+  "rebenchmarked_upgraded_worlds_v9": [
+    "W4_schrodinger_solver"
+  ],
+  "preserved_unchanged_worlds_from_v8": [
+    "W1_caustic_volume",
+    "W2_sky_islands",
+    "W3_airfoil_bench",
+    "W5_plasma_transport",
+    "W6_gw_observatory",
+    "W7_reliability_lab",
+    "W8_ocean_sky",
+    "W9_simulacion_orbital",
+    "W10_ionsil"
+  ]
+}
