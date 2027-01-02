@@ -4,17 +4,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 
-Official code, pure native single-precision certified closed-form surrogates, purified corpus summaries, demo video, and 32-loop multi-physics benchmark for [**Discovering Efficient Formulas from Code World Models**](https://arxiv.org/abs/2612.47064) (Kai Ruan, Hao Sun).
-
-## Demo Video (1080p · 60fps)
+Official code, single-precision certified closed-form surrogates, purified corpus summaries, and 32-loop multi-physics benchmark for [**Discovering Efficient Formulas from Code World Models**](https://arxiv.org/abs/2612.47064) (Kai Ruan, Hao Sun).
 
 <p align="center">
-  <a href="https://github.com/x66ccff/code-world-formulas/raw/main/assets/demo_video.mp4">
-    <img src="assets/demo_cover.png" width="100%" alt="Watch the 54-second 1080p 60fps Demo Video — Discovering Efficient Formulas from Code World Models">
-  </a>
+  <img src="assets/demo.gif" width="100%" alt="Discovering Efficient Formulas from Code World Models demo">
 </p>
 
-> **Watch / Download:** [`assets/demo_video.mp4`](assets/demo_video.mp4) (`1920×1080`, `60 fps`, `54 s`, H.264 + AAC) — click the cover image above or [download directly](https://github.com/x66ccff/code-world-formulas/raw/main/assets/demo_video.mp4).
+<p align="center">
+  <a href="https://github.com/x66ccff/code-world-formulas/raw/main/assets/demo_video.mp4">Full video with audio</a>
+</p>
 
 ## Overview
 
@@ -100,8 +98,8 @@ tau_mars = ozone_shell_chord(h_obs=10.0, mu=0.05, h_oz=20.0, dh=10.0, RE=3389.5)
 ```text
 code-world-formulas/
 ├── assets/
-│   ├── demo_video.mp4                 # 54s 1080p 60fps project demo video
-│   ├── demo_cover.png                 # High-resolution video cover image
+│   ├── demo.gif                       # Inline auto-playing project demo preview
+│   ├── demo_video.mp4                 # Full project demo video with audio
 │   ├── overview.png                   # Continuum-grounded distillation overview figure
 │   ├── corpus_landscape.png           # Purified standalone-world corpus landscape
 │   └── code_to_formula_demo.png       # Verbatim HTML loops distilled to closed-form code
