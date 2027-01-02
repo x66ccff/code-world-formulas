@@ -7,7 +7,7 @@
 Official code, single-precision certified closed-form surrogates, purified corpus summaries, and 32-loop multi-physics benchmark for [**Discovering Efficient Formulas from Code World Models**](https://arxiv.org/abs/2612.47064) (Kai Ruan, Hao Sun).
 
 <p align="center">
-  <img src="assets/demo.gif" width="100%" alt="Discovering Efficient Formulas from Code World Models demo">
+  <img src="assets/demo.webp" width="100%" alt="Discovering Efficient Formulas from Code World Models demo">
 </p>
 
 <p align="center">
@@ -98,7 +98,7 @@ tau_mars = ozone_shell_chord(h_obs=10.0, mu=0.05, h_oz=20.0, dh=10.0, RE=3389.5)
 ```text
 code-world-formulas/
 ├── assets/
-│   ├── demo.gif                       # Inline auto-playing project demo preview
+│   ├── demo.webp                      # Inline auto-playing project demo preview
 │   ├── demo_video.mp4                 # Full project demo video with audio
 │   ├── overview.png                   # Continuum-grounded distillation overview figure
 │   ├── corpus_landscape.png           # Purified standalone-world corpus landscape
